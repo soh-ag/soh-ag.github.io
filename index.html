@@ -103,7 +103,7 @@ const bn=x=>String(x).replace(/[0-9]/g,d=>BD[d]);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let answers=Array(N).fill(0), submitted=false, subAt=null;
-const WEBHOOK_URL="Yhttps://script.google.com/macros/s/AKfycbzZ8x2zy3H3-EKEBKtA46Kgrbf5bIYfgM8vPbWa6SUHAvQ7pNmSqp_4PqQwBU0KsqzEnQ/exec";
+const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbzZ8x2zy3H3-EKEBKtA46Kgrbf5bIYfgM8vPbWa6SUHAvQ7pNmSqp_4PqQwBU0KsqzEnQ/exec";
 const LS="irabQuizState_v1";
 function load(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s&&s.answers&&s.answers.length===N){answers=s.answers;document.getElementById("nm").value=s.name||"";submitted=!!s.submitted;subAt=s.at||null}}catch(e){}}
 function save(){try{localStorage.setItem(LS,JSON.stringify({answers,name:document.getElementById("nm").value,submitted,at:subAt}))}catch(e){}}
