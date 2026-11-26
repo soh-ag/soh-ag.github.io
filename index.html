@@ -4,87 +4,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F6F9F8;--ink:#0F2922;--teal:#0F766E;--amber:#D97706;--slate:#475569;--cream:#FDF8F0;--cream-b:#D4B483;--mint:#EEF6F5;--mint-b:#8AB6B0;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tiro Bangla','NikoshBAN','Nikosh','Kalpurush','Noto Sans Bengali',serif;font-size:15px;line-height:1.5}
-.ar{font-family:'KFGQPC Uthman Taha Naskh','Amiri','Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl;unicode-bidi:isolate}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
-header h1{margin:0 0 4px;font-size:26px;color:var(--ink)}
-header p{margin:0;color:var(--slate)}
-.meta{display:flex;gap:24px;margin:10px 0 0;color:var(--slate)}
-.meta span{border-bottom:1px solid var(--slate);min-width:160px;display:inline-block}
-.toolbar{position:sticky;top:0;background:var(--bg);padding:8px 0;margin-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
-.toolbar button{font:inherit;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
-.toolbar small{color:var(--slate)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
-.q{background:var(--card);border:1.5px solid var(--mint-b);border-radius:12px;padding:8px 10px 9px;break-inside:avoid;page-break-inside:avoid}
-.qh{display:flex;align-items:baseline;gap:8px}
-.no{background:var(--mint);color:var(--ink);border:1px solid var(--mint-b);border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:0 6px;font-size:13.5px}
-.sent{font-size:23px;font-weight:700;flex:1;text-align:right;line-height:1.7}
-.tr{color:var(--slate);font-size:13.5px;margin:0 0 4px 0;text-align:right}
-.ask{margin:2px 0 6px;font-size:14.5px}
-.term{color:var(--amber);font-weight:700;font-size:17px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.opt{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--cream-b);background:var(--cream);border-radius:9px;padding:3px 4px;min-height:36px}
-/* .opt:nth-child(2){background:var(--mint);border-color:var(--mint-b)} */
-.opt i{font-style:normal;color:var(--slate);background:rgba(15,118,110,0.08);border:1px solid rgba(15,41,34,0.16);border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.opt b{font-size:20px}
-.list{column-count:2;column-gap:14px;margin-top:12px}
-.a{display:flex;align-items:center;gap:8px;margin-bottom:6px;background:var(--card);border:1.5px solid var(--mint-b);border-radius:10px;padding:4px 8px;break-inside:avoid;page-break-inside:avoid}
-.a .no{flex:none}
-.a .pick{background:var(--teal);color:#fff;border-radius:8px;padding:0 9px;font-weight:700;flex:none}
-.a .w{font-size:20px;font-weight:700;min-width:90px}
-.legend{margin:8px 0 0;color:var(--slate);font-size:13px}.a .pick{background:var(--amber)!important}.a .t{color:var(--amber);font-size:14px;flex:1;text-align:right}
-[contenteditable]:focus{outline:2px dashed var(--amber);outline-offset:2px;border-radius:4px}
-@page{size:A4;margin:10mm}
-@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12.5px}.toolbar{display:none}.wrap{max-width:none;padding:0}.grid{gap:6px 10px}.sent{font-size:19px}.opt b{font-size:17px}.a .w{font-size:17px}}
-@media screen and (max-width:720px){.grid{grid-template-columns:1fr}.list{column-count:1}}
-
-.top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:12px 0}
-.top label{display:block;color:var(--slate);font-size:13px}
-.top input{font:inherit;width:100%;max-width:340px;padding:7px 10px;border:1.5px solid var(--mint-b);border-radius:10px;background:#fff;color:var(--ink)}
-.prog{color:var(--slate);text-align:right}
-.bar{height:8px;border-radius:99px;background:var(--mint);overflow:hidden;margin-top:4px;min-width:160px}
-.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
-button.opt{font:inherit;cursor:pointer;color:var(--ink)}
-button.opt:hover{filter:brightness(.97)}
-button.opt.sel{outline:3px solid var(--teal);outline-offset:1px}
-.q.ok{border-color:#16a34a;background:#f0fdf4}
-.q.bad{border-color:#dc2626;background:#fef2f2}
-button.opt.right{background:#dcfce7;border-color:#16a34a}
-button.opt.wrong{background:#fee2e2;border-color:#dc2626}
-.fb{margin-top:5px;font-size:13.5px}
-.fb.ok{color:#15803d}.fb.bad{color:#b91c1c}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.actions button,.teacher button{font:inherit;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
-.actions button.alt,.teacher button.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
-.score{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:18px}
-.score b{color:var(--teal);font-size:26px}
-.msg{color:#b91c1c;min-height:1.4em}
-.teacher{margin-top:28px;background:#fff;border:1.5px solid var(--mint-b);border-radius:12px;padding:10px 14px}
-.teacher summary{cursor:pointer;font-weight:700;color:var(--teal)}
-.teacher textarea{width:100%;min-height:70px;font:13px monospace;border:1.5px solid var(--mint-b);border-radius:8px;padding:6px}
-.teacher table{border-collapse:collapse;width:100%;margin-top:10px}
-.teacher th,.teacher td{border-bottom:1px solid var(--mint-b);padding:5px 8px;text-align:left;font-size:14px}
-.teacher td.wr{color:#b91c1c;font-size:13px}
-.hint{color:var(--slate);font-size:13px}
-@media print{.top,.actions,.teacher{display:none}}
-
-.q.unanswered{border-color:#D97706;background:#FFFBEB;box-shadow:0 0 0 3px rgba(217,119,6,0.25)}
-.q.unanswered .no{background:#D97706}
-.unans-tag{display:inline-block;margin-left:8px;font-size:12px;color:#B45309;background:#FEF3C7;border:1px solid #F59E0B;border-radius:6px;padding:1px 7px;font-weight:700}
-.teacher-wrap{max-width:1100px;margin:20px auto 40px;padding:0 16px}
-.teacher-card{background:#fff;border:1.5px solid var(--mint-b);border-radius:14px;padding:14px 18px}
-.teacher-card summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:17px}
-.teacher-card textarea{width:100%;min-height:70px;font:13px monospace;border:1.5px solid var(--mint-b);border-radius:8px;padding:6px}
-.teacher-card table{border-collapse:collapse;width:100%;margin-top:10px}
-.teacher-card th,.teacher-card td{border-bottom:1px solid var(--mint-b);padding:5px 8px;text-align:left;font-size:14px}
-.teacher-card td.wr{color:#b91c1c;font-size:13px}
-.teacher-card button{font:inherit;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
-.teacher-card button.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
-@media print{.teacher-wrap{display:none}}
-</style></head>
+<link rel="stylesheet" href="styles.css">
+</head>
 <body><div class="wrap">
 <header><h1>ই'রাব কুইজ</h1><p>প্রতিটি বাক্যে জিজ্ঞাসিত টার্মটি কোন শব্দ, তা বেছে নাও। শেষে নাম লিখে "জমা দাও" চাপলে ফলাফল ও সঠিক উত্তর দেখতে পাবে।</p></header>
 <div class="top"><div><label for="nm">তোমার নাম</label><input id="nm" placeholder="নাম লেখো" autocomplete="name"></div>
