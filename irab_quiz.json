@@ -1,0 +1,851 @@
+{
+  "quiz_title": "ই'রাব কুইজ",
+  "quiz_subtitle": "প্রতিটি বাক্যে জিজ্ঞাসিত টার্মটি কোন শব্দ, তা বেছে নাও। শেষে নাম লিখে \"জমা দাও\" চাপলে ফলাফল ও সঠিক উত্তর দেখতে পাবে।",
+  "questions": [
+    {
+      "id": 1,
+      "arabic_sentence": "سَكَنَ الرَّجُلُ فِي قَرْيَةٍ صَغِيرَةٍ",
+      "bangla_meaning": "লোকটি একটি ছোট গ্রামে বাস করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "صَغِيرَةٍ",
+        "الرَّجُلُ",
+        "قَرْيَةٍ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 2,
+      "arabic_sentence": "ذَهَبَ الطَّالِبُ إِلَى قَرْيَةِ الْجَدِّ",
+      "bangla_meaning": "ছাত্রটি দাদার গ্রামে গেল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الطَّالِبُ",
+        "الْجَدِّ",
+        "قَرْيَةِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 3,
+      "arabic_sentence": "عَاصِمَةُ السُّعُودِيَّةِ الرِّيَاضُ",
+      "bangla_meaning": "সৌদি আরবের রাজধানী রিয়াদ।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "عَاصِمَةُ",
+        "الرِّيَاضُ",
+        "السُّعُودِيَّةِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 4,
+      "arabic_sentence": "دَخَلَ الْمُسَافِرُ الْعَاصِمَةَ",
+      "bangla_meaning": "যাত্রী রাজধানীতে প্রবেশ করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْعَاصِمَةَ",
+        "الْمُسَافِرُ",
+        "دَخَلَ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 5,
+      "arabic_sentence": "كَسَبَ الْمُزَارِعُ مَالًا مِنَ الْمَزْرَعَةِ",
+      "bangla_meaning": "কৃষক খামার থেকে অর্থ আয় করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْمُزَارِعُ",
+        "مَالًا",
+        "الْمَزْرَعَةِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 6,
+      "arabic_sentence": "مَزْرَعَةُ الْفَلَّاحِ كَبِيرَةٌ",
+      "bangla_meaning": "কৃষকের খামার বড়।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "مَزْرَعَةُ",
+        "كَبِيرَةٌ",
+        "الْفَلَّاحِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 7,
+      "arabic_sentence": "جَمَعَ الْفَلَّاحُ الْقَمْحَ الْجَدِيدَ",
+      "bangla_meaning": "কৃষক নতুন গম জমা করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْقَمْحَ",
+        "الْفَلَّاحُ",
+        "الْجَدِيدَ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 8,
+      "arabic_sentence": "جَمَعَ الْفَلَّاحُ الْقَمْحَ الْجَدِيدَ",
+      "bangla_meaning": "কৃষক নতুন গম জমা করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الْفَلَّاحُ",
+        "الْجَدِيدَ",
+        "الْقَمْحَ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 9,
+      "arabic_sentence": "يَحْمِلُ الْعَامِلُ الْقَمْحَ إِلَى السُّوقِ",
+      "bangla_meaning": "শ্রমিক গম বাজারে বহন করে।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْعَامِلُ",
+        "السُّوقِ",
+        "الْقَمْحَ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 10,
+      "arabic_sentence": "ثِيَابُ الْقُطْنِ مُرِيحَةٌ",
+      "bangla_meaning": "তুলার কাপড় আরামদায়ক।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْقُطْنِ",
+        "ثِيَابُ",
+        "مُرِيحَةٌ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 11,
+      "arabic_sentence": "طَلَبَ الْوَلَدُ عِنَبًا مِنَ الْبَائِعِ",
+      "bangla_meaning": "ছেলেটি বিক্রেতার কাছে আঙ্গুর চাইল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْوَلَدُ",
+        "عِنَبًا",
+        "الْبَائِعِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 12,
+      "arabic_sentence": "سَأَلَ الْحَاجُّ الْإِمَامَ عَنِ الطَّوَافِ",
+      "bangla_meaning": "হাজি ইমামকে তাওয়াফ সম্পর্কে জিজ্ঞেস করলেন।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْحَاجُّ",
+        "الطَّوَافِ",
+        "الْإِمَامَ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 13,
+      "arabic_sentence": "حَمَلَتِ السَّفِينَةُ الْكَبِيرَةُ الْبَضَائِعَ",
+      "bangla_meaning": "বড় জাহাজটি পণ্য বহন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْبَضَائِعَ",
+        "السَّفِينَةُ",
+        "الْكَبِيرَةُ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 14,
+      "arabic_sentence": "حَمَلَتِ السَّفِينَةُ الْكَبِيرَةُ الْبَضَائِعَ",
+      "bangla_meaning": "বড় জাহাজটি পণ্য বহন করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "السَّفِينَةُ",
+        "الْكَبِيرَةُ",
+        "الْبَضَائِعَ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 15,
+      "arabic_sentence": "عُطْلَةُ الصَّيْفِ طَوِيلَةٌ",
+      "bangla_meaning": "গ্রীষ্মের ছুটি দীর্ঘ।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "عُطْلَةُ",
+        "طَوِيلَةٌ",
+        "الصَّيْفِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 16,
+      "arabic_sentence": "دَرَسَ الطَّالِبُ الدَّرْسَ فِي الْعُطْلَةِ",
+      "bangla_meaning": "ছাত্রটি ছুটিতে পাঠ অধ্যয়ন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الدَّرْسَ",
+        "الطَّالِبُ",
+        "الْعُطْلَةِ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 17,
+      "arabic_sentence": "فَتَحَ الْمُوَظَّفُ صُنْدُوقَ الْبَرِيدِ",
+      "bangla_meaning": "কর্মকর্তা ডাকবাক্স খুলল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْمُوَظَّفُ",
+        "صُنْدُوقَ",
+        "الْبَرِيدِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 18,
+      "arabic_sentence": "فَتَحَ الْمُوَظَّفُ صُنْدُوقَ الْبَرِيدِ",
+      "bangla_meaning": "কর্মকর্তা ডাকবাক্স খুলল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْمُوَظَّفُ",
+        "صُنْدُوقَ",
+        "الْبَرِيدِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 19,
+      "arabic_sentence": "صُنْدُوقُ الْبَرِيدِ فِي الشَّارِعِ",
+      "bangla_meaning": "ডাকবাক্সটি রাস্তায় (আছে)।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْبَرِيدِ",
+        "صُنْدُوقُ",
+        "الشَّارِعِ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 20,
+      "arabic_sentence": "شَهِدَ الرَّجُلُ الْحَادِثَ فِي الطَّرِيقِ",
+      "bangla_meaning": "লোকটি রাস্তায় দুর্ঘটনাটি প্রত্যক্ষ করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الرَّجُلُ",
+        "الْحَادِثَ",
+        "الطَّرِيقِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 21,
+      "arabic_sentence": "سَمِعَ الْجِيرَانُ خَبَرَ الْحَادِثِ",
+      "bangla_meaning": "প্রতিবেশীরা দুর্ঘটনার খবর শুনল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْجِيرَانُ",
+        "الْحَادِثِ",
+        "خَبَرَ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 22,
+      "arabic_sentence": "سَمِعَ الْجِيرَانُ خَبَرَ الْحَادِثِ",
+      "bangla_meaning": "প্রতিবেশীরা দুর্ঘটনার খবর শুনল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْحَادِثِ",
+        "الْجِيرَانُ",
+        "خَبَرَ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 23,
+      "arabic_sentence": "رَفَعَ الْعَامِلُ السُّلَّمَ",
+      "bangla_meaning": "শ্রমিক সিঁড়িটি উঁচু করে তুলল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْعَامِلُ",
+        "السُّلَّمَ",
+        "رَفَعَ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 24,
+      "arabic_sentence": "تَرَكَ الْعَامِلُ السُّلَّمَ فِي الْمَزْرَعَةِ",
+      "bangla_meaning": "শ্রমিক সিঁড়িটি খামারে রেখে গেল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْعَامِلُ",
+        "الْمَزْرَعَةِ",
+        "السُّلَّمَ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 25,
+      "arabic_sentence": "التَّمْرُ غِذَاءٌ مُفِيدٌ",
+      "bangla_meaning": "খেজুর উপকারী খাদ্য।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "مُفِيدٌ",
+        "التَّمْرُ",
+        "غِذَاءٌ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 26,
+      "arabic_sentence": "شَكَرَ الضَّيْفُ صَاحِبَ الْبَيْتِ عَلَى التَّمْرِ",
+      "bangla_meaning": "অতিথি খেজুরের জন্য গৃহকর্তাকে ধন্যবাদ জানাল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الضَّيْفُ",
+        "صَاحِبَ",
+        "الْبَيْتِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 27,
+      "arabic_sentence": "شَكَرَ الضَّيْفُ صَاحِبَ الْبَيْتِ عَلَى التَّمْرِ",
+      "bangla_meaning": "অতিথি খেজুরের জন্য গৃহকর্তাকে ধন্যবাদ জানাল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الضَّيْفُ",
+        "صَاحِبَ",
+        "الْبَيْتِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 28,
+      "arabic_sentence": "الْفَرَسُ حَيَوَانٌ سَرِيعٌ",
+      "bangla_meaning": "ঘোড়া দ্রুতগামী প্রাণী।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "سَرِيعٌ",
+        "الْفَرَسُ",
+        "حَيَوَانٌ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 29,
+      "arabic_sentence": "يَسْمَعُ الْفَرَسُ صَوْتَ الْفَارِسِ",
+      "bangla_meaning": "ঘোড়া অশ্বারোহীর কণ্ঠ শোনে।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْفَرَسُ",
+        "صَوْتَ",
+        "الْفَارِسِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 30,
+      "arabic_sentence": "يَسْمَعُ الْفَرَسُ صَوْتَ الْفَارِسِ",
+      "bangla_meaning": "ঘোড়া অশ্বারোহীর কণ্ঠ শোনে।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْفَرَسُ",
+        "صَوْتَ",
+        "الْفَارِسِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 31,
+      "arabic_sentence": "صَبَرَ الْمُسَافِرُ عَلَى حَرِّ الصَّحْرَاءِ",
+      "bangla_meaning": "পথিক মরুভূমির গরমে ধৈর্য ধরল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الصَّحْرَاءِ",
+        "الْمُسَافِرُ",
+        "حَرِّ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 32,
+      "arabic_sentence": "فَتَحَ الرَّجُلُ الْبَابَ بِالْمِفْتَاحِ",
+      "bangla_meaning": "লোকটি চাবি দিয়ে দরজা খুলল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الرَّجُلُ",
+        "الْبَابَ",
+        "الْمِفْتَاحِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 33,
+      "arabic_sentence": "مِفْتَاحُ الْبَيْتِ فِي الْحَقِيبَةِ",
+      "bangla_meaning": "বাড়ির চাবি ব্যাগে (আছে)।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "مِفْتَاحُ",
+        "الْحَقِيبَةِ",
+        "الْبَيْتِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 34,
+      "arabic_sentence": "حَمَلَتِ الْمَرْأَةُ مِنْدِيلًا نَظِيفًا",
+      "bangla_meaning": "মহিলা একটি পরিষ্কার ন্যাপকিন বহন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "مِنْدِيلًا",
+        "الْمَرْأَةُ",
+        "نَظِيفًا"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 35,
+      "arabic_sentence": "حَمَلَتِ الْمَرْأَةُ مِنْدِيلًا نَظِيفًا",
+      "bangla_meaning": "মহিলা একটি পরিষ্কার ন্যাপকিন বহন করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الْمَرْأَةُ",
+        "نَظِيفًا",
+        "مِنْدِيلًا"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 36,
+      "arabic_sentence": "طَلَبَ الضَّيْفُ مِنْدِيلًا مِنَ الْخَادِمِ",
+      "bangla_meaning": "অতিথি খাদেমের কাছে ন্যাপকিন চাইল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الضَّيْفُ",
+        "الْخَادِمِ",
+        "مِنْدِيلًا"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 37,
+      "arabic_sentence": "طَقْسُ الصَّحْرَاءِ حَارٌّ",
+      "bangla_meaning": "মরুভূমির আবহাওয়া গরম।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الصَّحْرَاءِ",
+        "طَقْسُ",
+        "حَارٌّ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 38,
+      "arabic_sentence": "سَمِعَ الرَّجُلُ خَبَرَ الطَّقْسِ",
+      "bangla_meaning": "লোকটি আবহাওয়ার খবর শুনল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الرَّجُلُ",
+        "خَبَرَ",
+        "الطَّقْسِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 39,
+      "arabic_sentence": "سَمِعَ الرَّجُلُ خَبَرَ الطَّقْسِ",
+      "bangla_meaning": "লোকটি আবহাওয়ার খবর শুনল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الرَّجُلُ",
+        "خَبَرَ",
+        "الطَّقْسِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 40,
+      "arabic_sentence": "صَبَرَ الْمُسَافِرُ عَلَى الْجَوِّ الْحَارِّ",
+      "bangla_meaning": "পথিক গরম আবহাওয়ায় ধৈর্য ধরল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الْحَارِّ",
+        "الْمُسَافِرُ",
+        "الْجَوِّ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 41,
+      "arabic_sentence": "لَبِسَ الطِّفْلُ مِعْطَفًا فِي الْجَوِّ الْبَارِدِ",
+      "bangla_meaning": "বাচ্চাটি ঠান্ডা আবহাওয়ায় কোট পরল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الطِّفْلُ",
+        "مِعْطَفًا",
+        "الْجَوِّ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 42,
+      "arabic_sentence": "لَبِسَ الطِّفْلُ مِعْطَفًا فِي الْجَوِّ الْبَارِدِ",
+      "bangla_meaning": "বাচ্চাটি ঠান্ডা আবহাওয়ায় কোট পরল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الطِّفْلُ",
+        "مِعْطَفًا",
+        "الْبَارِدِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 43,
+      "arabic_sentence": "رَفَعَتِ الرِّيحُ الْغُبَارَ",
+      "bangla_meaning": "বাতাস ধুলো উড়িয়ে নিল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْغُبَارَ",
+        "الرِّيحُ",
+        "رَفَعَتِ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 44,
+      "arabic_sentence": "فَتَحَتِ الرِّيحُ بَابَ الْغُرْفَةِ",
+      "bangla_meaning": "বাতাস ঘরের দরজা খুলে দিল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الرِّيحُ",
+        "بَابَ",
+        "الْغُرْفَةِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 45,
+      "arabic_sentence": "فَتَحَتِ الرِّيحُ بَابَ الْغُرْفَةِ",
+      "bangla_meaning": "বাতাস ঘরের দরজা খুলে দিল।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الرِّيحُ",
+        "بَابَ",
+        "الْغُرْفَةِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 46,
+      "arabic_sentence": "حَمِدَ الْفَلَّاحُ اللهَ عَلَى الْمَطَرِ",
+      "bangla_meaning": "কৃষক বৃষ্টির জন্য আল্লাহর প্রশংসা করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "اللهَ",
+        "الْفَلَّاحُ",
+        "الْمَطَرِ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 47,
+      "arabic_sentence": "قَرَأَ رَجُلٌ صَالِحٌ الْقُرْآنَ",
+      "bangla_meaning": "একজন নেককার পুরুষ কুরআন পড়ল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "رَجُلٌ",
+        "الْقُرْآنَ",
+        "صَالِحٌ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 48,
+      "arabic_sentence": "قَرَأَ رَجُلٌ صَالِحٌ الْقُرْآنَ",
+      "bangla_meaning": "একজন নেককার পুরুষ কুরআন পড়ল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "رَجُلٌ",
+        "الْقُرْآنَ",
+        "صَالِحٌ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 49,
+      "arabic_sentence": "امْرَأَةُ الْفَلَّاحِ كَرِيمَةٌ",
+      "bangla_meaning": "কৃষকের স্ত্রী দানশীলা।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْفَلَّاحِ",
+        "امْرَأَةُ",
+        "كَرِيمَةٌ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 50,
+      "arabic_sentence": "فَهِمَ الطِّفْلُ الدَّرْسَ",
+      "bangla_meaning": "বাচ্চাটি পাঠ বুঝল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الطِّفْلُ",
+        "الدَّرْسَ",
+        "فَهِمَ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 51,
+      "arabic_sentence": "يَقْرَأُ الطِّفْلُ كِتَابًا جَدِيدًا",
+      "bangla_meaning": "বাচ্চাটি নতুন বই পড়ে।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الطِّفْلُ",
+        "جَدِيدًا",
+        "كِتَابًا"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 52,
+      "arabic_sentence": "يَقْرَأُ الطِّفْلُ كِتَابًا جَدِيدًا",
+      "bangla_meaning": "বাচ্চাটি নতুন বই পড়ে।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "جَدِيدًا",
+        "الطِّفْلُ",
+        "كِتَابًا"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 53,
+      "arabic_sentence": "حَمَلَ الشَّابُّ صُنْدُوقًا ثَقِيلًا",
+      "bangla_meaning": "যুবকটি ভারী বাক্স বহন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الشَّابُّ",
+        "صُنْدُوقًا",
+        "ثَقِيلًا"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 54,
+      "arabic_sentence": "حَمَلَ الشَّابُّ صُنْدُوقًا ثَقِيلًا",
+      "bangla_meaning": "যুবকটি ভারী বাক্স বহন করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الشَّابُّ",
+        "صُنْدُوقًا",
+        "ثَقِيلًا"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 55,
+      "arabic_sentence": "شَكَرَ الْوَلَدُ الْعَجُوزَ",
+      "bangla_meaning": "ছেলেটি বৃদ্ধাকে ধন্যবাদ জানাল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْعَجُوزَ",
+        "الْوَلَدُ",
+        "شَكَرَ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 56,
+      "arabic_sentence": "كَسَبَ الطَّالِبُ دَرَجَةً عَالِيَةً",
+      "bangla_meaning": "ছাত্রটি উঁচু নম্বর অর্জন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الطَّالِبُ",
+        "دَرَجَةً",
+        "عَالِيَةً"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 57,
+      "arabic_sentence": "كَسَبَ الطَّالِبُ دَرَجَةً عَالِيَةً",
+      "bangla_meaning": "ছাত্রটি উঁচু নম্বর অর্জন করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الطَّالِبُ",
+        "دَرَجَةً",
+        "عَالِيَةً"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 58,
+      "arabic_sentence": "دَرَجَةُ الْحَرَارَةِ عَالِيَةٌ",
+      "bangla_meaning": "তাপমাত্রা উঁচু।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "الْحَرَارَةِ",
+        "دَرَجَةُ",
+        "عَالِيَةٌ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 59,
+      "arabic_sentence": "حَمَلَ الرَّاعِي خَرُوفًا صَغِيرًا",
+      "bangla_meaning": "রাখাল একটি ছোট ভেড়া বহন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الرَّاعِي",
+        "خَرُوفًا",
+        "صَغِيرًا"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 60,
+      "arabic_sentence": "حَمَلَ الرَّاعِي خَرُوفًا صَغِيرًا",
+      "bangla_meaning": "রাখাল একটি ছোট ভেড়া বহন করল।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الرَّاعِي",
+        "خَرُوفًا",
+        "صَغِيرًا"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 61,
+      "arabic_sentence": "الْخَرُوفُ حَيَوَانٌ هَادِئٌ",
+      "bangla_meaning": "ভেড়া শান্ত প্রাণী।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "هَادِئٌ",
+        "الْخَرُوفُ",
+        "حَيَوَانٌ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 62,
+      "arabic_sentence": "حَمَلَ الْحِمَارُ الْقَمْحَ إِلَى الْقَرْيَةِ",
+      "bangla_meaning": "গাধা গম গ্রামে বহন করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْحِمَارُ",
+        "الْقَمْحَ",
+        "الْقَرْيَةِ"
+      ],
+      "correct_option": 2
+    },
+    {
+      "id": 63,
+      "arabic_sentence": "يَصْبِرُ الْحِمَارُ عَلَى الْحِمْلِ الثَّقِيلِ",
+      "bangla_meaning": "গাধা ভারী বোঝায় ধৈর্য ধরে।",
+      "target_term_arabic": "صِفَةٌ",
+      "target_term_bangla": "সিফা",
+      "options": [
+        "الْحِمَارُ",
+        "الْحِمْلِ",
+        "الثَّقِيلِ"
+      ],
+      "correct_option": 3
+    },
+    {
+      "id": 64,
+      "arabic_sentence": "دَخَلَ الْمُسَافِرُ الْغَارَ",
+      "bangla_meaning": "পথিক গুহায় প্রবেশ করল।",
+      "target_term_arabic": "مَفْعُولٌ",
+      "target_term_bangla": "মাফ'উল",
+      "options": [
+        "الْغَارَ",
+        "الْمُسَافِرُ",
+        "دَخَلَ"
+      ],
+      "correct_option": 1
+    },
+    {
+      "id": 65,
+      "arabic_sentence": "غَارُ الْجَبَلِ بَارِدٌ",
+      "bangla_meaning": "পাহাড়ের গুহা ঠান্ডা।",
+      "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+      "target_term_bangla": "মুদফ ইলাইহি",
+      "options": [
+        "غَارُ",
+        "الْجَبَلِ",
+        "بَارِدٌ"
+      ],
+      "correct_option": 2
+    }
+  ]
+}

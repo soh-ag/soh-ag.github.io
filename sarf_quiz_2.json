@@ -1,0 +1,782 @@
+[
+  {
+    "id": 1,
+    "arabic_sentence": "سَمِعَ الْوَلَدُ الْأَذَانَ",
+    "bangla_meaning": "ছেলেটি আযান শুনল।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الْأَذَانَ",
+      "الْوَلَدُ",
+      "سَمِعَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 2,
+    "arabic_sentence": "سَمِعَ الْوَلَدُ الْأَذَانَ",
+    "bangla_meaning": "ছেলেটি আযান শুনল।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْأَذَانَ",
+      "الْوَلَدُ",
+      "سَمِعَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 3,
+    "arabic_sentence": "سَمِعَتْ فَاطِمَةُ صَوْتَ أُمِّهَا",
+    "bangla_meaning": "ফাতিমা তার মায়ের আওয়াজ শুনল।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "صَوْتَ",
+      "أُمِّهَا",
+      "فَاطِمَةُ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 4,
+    "arabic_sentence": "سَمِعَتْ فَاطِمَةُ صَوْتَ أُمِّهَا",
+    "bangla_meaning": "ফাতিমা তার মায়ের আওয়াজ শুনল।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "صَوْتَ",
+      "أُمِّهَا",
+      "فَاطِمَةُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 5,
+    "arabic_sentence": "سَمِعَتْ فَاطِمَةُ صَوْتَ أُمِّهَا",
+    "bangla_meaning": "ফাতিমা তার মায়ের আওয়াজ শুনল।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "فَاطِمَةُ",
+      "صَوْتَ",
+      "أُمِّهَا"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 6,
+    "arabic_sentence": "سَمِعَ الطُّلَّابُ كَلَامَ الْمُعَلِّمِ",
+    "bangla_meaning": "ছাত্ররা শিক্ষকের কথা শুনল।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الْمُعَلِّمِ",
+      "الطُّلَّابُ",
+      "كَلَامَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 7,
+    "arabic_sentence": "سَمِعَ الطُّلَّابُ كَلَامَ الْمُعَلِّمِ",
+    "bangla_meaning": "ছাত্ররা শিক্ষকের কথা শুনল।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَلَامَ",
+      "الْمُعَلِّمِ",
+      "الطُّلَّابُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 8,
+    "arabic_sentence": "سَمِعَ الطُّلَّابُ كَلَامَ الْمُعَلِّمِ",
+    "bangla_meaning": "ছাত্ররা শিক্ষকের কথা শুনল।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "الطُّلَّابُ",
+      "كَلَامَ",
+      "الْمُعَلِّمِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 9,
+    "arabic_sentence": "سَمِعْتُ خَبَرًا جَدِيدًا",
+    "bangla_meaning": "আমি একটি নতুন খবর শুনলাম।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "جَدِيدًا",
+      "خَبَرًا",
+      "سَمِعْتُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 10,
+    "arabic_sentence": "سَمِعْتُ خَبَرًا جَدِيدًا",
+    "bangla_meaning": "আমি একটি নতুন খবর শুনলাম।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "خَبَرًا",
+      "جَدِيدًا",
+      "سَمِعْتُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 11,
+    "arabic_sentence": "هَلْ سَمِعْتَ الْأَذَانَ؟",
+    "bangla_meaning": "তুমি কি আযান শুনেছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْأَذَانَ",
+      "سَمِعْتَ",
+      "هَلْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 12,
+    "arabic_sentence": "سَمِعْنَا الْقُرْآنَ فِي الْمَسْجِدِ",
+    "bangla_meaning": "আমরা মসজিদে কুরআন শুনলাম।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْمَسْجِدِ",
+      "سَمِعْنَا",
+      "الْقُرْآنَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 13,
+    "arabic_sentence": "فَتَحَ أَبِي الْبَابَ",
+    "bangla_meaning": "বাবা দরজা খুললেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "أَبِي",
+      "الْبَابَ",
+      "فَتَحَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 14,
+    "arabic_sentence": "فَتَحَ أَبِي الْبَابَ",
+    "bangla_meaning": "বাবা দরজা খুললেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "أَبِي",
+      "الْبَابَ",
+      "فَتَحَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 15,
+    "arabic_sentence": "فَتَحَتْ أُمِّي الثَّلَّاجَةَ",
+    "bangla_meaning": "মা ফ্রিজ খুললেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الثَّلَّاجَةَ",
+      "فَتَحَتْ",
+      "أُمِّي"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 16,
+    "arabic_sentence": "فَتَحَتْ أُمِّي الثَّلَّاجَةَ",
+    "bangla_meaning": "মা ফ্রিজ খুললেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الثَّلَّاجَةَ",
+      "أُمِّي",
+      "فَتَحَتْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 17,
+    "arabic_sentence": "فَتَحَ التَّاجِرُ دُكَّانَهُ",
+    "bangla_meaning": "ব্যবসায়ী তার দোকান খুলল।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "دُكَّانَهُ",
+      "فَتَحَ",
+      "التَّاجِرُ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 18,
+    "arabic_sentence": "فَتَحَ التَّاجِرُ دُكَّانَهُ",
+    "bangla_meaning": "ব্যবসায়ী তার দোকান খুলল।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "التَّاجِرُ",
+      "دُكَّانَهُ",
+      "فَتَحَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 19,
+    "arabic_sentence": "فَتَحْتُ نَافِذَةَ الْغُرْفَةِ",
+    "bangla_meaning": "আমি ঘরের জানালা খুললাম।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "نَافِذَةَ",
+      "الْغُرْفَةِ",
+      "فَتَحْتُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 20,
+    "arabic_sentence": "فَتَحْتُ نَافِذَةَ الْغُرْفَةِ",
+    "bangla_meaning": "আমি ঘরের জানালা খুললাম।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "نَافِذَةَ",
+      "فَتَحْتُ",
+      "الْغُرْفَةِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 21,
+    "arabic_sentence": "الطُّلَّابُ فَتَحُوا كُتُبَهُمْ",
+    "bangla_meaning": "ছাত্ররা তাদের বই খুলল।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الطُّلَّابُ",
+      "كُتُبَهُمْ",
+      "فَتَحُوا"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 22,
+    "arabic_sentence": "هَلْ فَتَحْتِ الْحَقِيبَةَ؟",
+    "bangla_meaning": "তুমি (মেয়ে) কি ব্যাগ খুলেছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْحَقِيبَةَ",
+      "فَتَحْتِ",
+      "هَلْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 23,
+    "arabic_sentence": "يَسْمَعُ جَدِّي الْأَخْبَارَ",
+    "bangla_meaning": "দাদা খবর শোনেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الْأَخْبَارَ",
+      "يَسْمَعُ",
+      "جَدِّي"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 24,
+    "arabic_sentence": "يَسْمَعُ جَدِّي الْأَخْبَارَ",
+    "bangla_meaning": "দাদা খবর শোনেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "جَدِّي",
+      "الْأَخْبَارَ",
+      "يَسْمَعُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 25,
+    "arabic_sentence": "تَسْمَعُ أُخْتِي الْقُرْآنَ",
+    "bangla_meaning": "আমার বোন কুরআন শোনে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "أُخْتِي",
+      "الْقُرْآنَ",
+      "تَسْمَعُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 26,
+    "arabic_sentence": "تَسْمَعُ أُخْتِي الْقُرْآنَ",
+    "bangla_meaning": "আমার বোন কুরআন শোনে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "أُخْتِي",
+      "تَسْمَعُ",
+      "الْقُرْآنَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 27,
+    "arabic_sentence": "أَسْمَعُ صَوْتًا غَرِيبًا",
+    "bangla_meaning": "আমি একটা অদ্ভুত আওয়াজ শুনছি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "غَرِيبًا",
+      "صَوْتًا",
+      "أَسْمَعُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 28,
+    "arabic_sentence": "أَسْمَعُ صَوْتًا غَرِيبًا",
+    "bangla_meaning": "আমি একটা অদ্ভুত আওয়াজ শুনছি।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "صَوْتًا",
+      "غَرِيبًا",
+      "أَسْمَعُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 29,
+    "arabic_sentence": "هَلْ تَسْمَعُ صَوْتِي؟",
+    "bangla_meaning": "তুমি কি আমার কথা শুনতে পাচ্ছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "تَسْمَعُ",
+      "هَلْ",
+      "صَوْتِي"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 30,
+    "arabic_sentence": "نَسْمَعُ الدَّرْسَ فِي الْفَصْلِ",
+    "bangla_meaning": "আমরা ক্লাসে পাঠ শুনি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الدَّرْسَ",
+      "الْفَصْلِ",
+      "نَسْمَعُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 31,
+    "arabic_sentence": "الْأَوْلَادُ يَسْمَعُونَ الْقِصَّةَ",
+    "bangla_meaning": "ছেলেরা গল্প শুনছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "يَسْمَعُونَ",
+      "الْأَوْلَادُ",
+      "الْقِصَّةَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 32,
+    "arabic_sentence": "الْبِنْتَانِ تَسْمَعَانِ الْقِصَّةَ",
+    "bangla_meaning": "মেয়ে দুটি গল্প শুনছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "تَسْمَعَانِ",
+      "الْقِصَّةَ",
+      "الْبِنْتَانِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 33,
+    "arabic_sentence": "يَفْتَحُ الْمُدِيرُ بَابَ الْمَدْرَسَةِ",
+    "bangla_meaning": "প্রধান শিক্ষক স্কুলের দরজা খোলেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الْمُدِيرُ",
+      "الْمَدْرَسَةِ",
+      "بَابَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 34,
+    "arabic_sentence": "يَفْتَحُ الْمُدِيرُ بَابَ الْمَدْرَسَةِ",
+    "bangla_meaning": "প্রধান শিক্ষক স্কুলের দরজা খোলেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْمَدْرَسَةِ",
+      "بَابَ",
+      "الْمُدِيرُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 35,
+    "arabic_sentence": "يَفْتَحُ الْمُدِيرُ بَابَ الْمَدْرَسَةِ",
+    "bangla_meaning": "প্রধান শিক্ষক স্কুলের দরজা খোলেন।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "الْمَدْرَسَةِ",
+      "بَابَ",
+      "الْمُدِيرُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 36,
+    "arabic_sentence": "تَفْتَحُ الْبِنْتُ النَّافِذَةَ",
+    "bangla_meaning": "মেয়েটি জানালা খুলছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "النَّافِذَةَ",
+      "تَفْتَحُ",
+      "الْبِنْتُ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 37,
+    "arabic_sentence": "تَفْتَحُ الْبِنْتُ النَّافِذَةَ",
+    "bangla_meaning": "মেয়েটি জানালা খুলছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْبِنْتُ",
+      "تَفْتَحُ",
+      "النَّافِذَةَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 38,
+    "arabic_sentence": "أَفْتَحُ كِتَابَ اللُّغَةِ الْعَرَبِيَّةِ",
+    "bangla_meaning": "আমি আরবি ভাষার বই খুলি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كِتَابَ",
+      "الْعَرَبِيَّةِ",
+      "اللُّغَةِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 39,
+    "arabic_sentence": "أَفْتَحُ كِتَابَ اللُّغَةِ الْعَرَبِيَّةِ",
+    "bangla_meaning": "আমি আরবি ভাষার বই খুলি।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "كِتَابَ",
+      "اللُّغَةِ",
+      "الْعَرَبِيَّةِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 40,
+    "arabic_sentence": "أَفْتَحُ كِتَابَ اللُّغَةِ الْعَرَبِيَّةِ",
+    "bangla_meaning": "আমি আরবি ভাষার বই খুলি।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "كِتَابَ",
+      "الْعَرَبِيَّةِ",
+      "اللُّغَةِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 41,
+    "arabic_sentence": "نَفْتَحُ الدُّكَّانَ فِي الصَّبَاحِ",
+    "bangla_meaning": "আমরা সকালে দোকান খুলি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "نَفْتَحُ",
+      "الصَّبَاحِ",
+      "الدُّكَّانَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 42,
+    "arabic_sentence": "الطَّالِبَاتُ يَفْتَحْنَ الْكُتُبَ",
+    "bangla_meaning": "ছাত্রীরা বই খুলছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْكُتُبَ",
+      "الطَّالِبَاتُ",
+      "يَفْتَحْنَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 43,
+    "arabic_sentence": "فُتِحَ بَابُ الْمَسْجِدِ",
+    "bangla_meaning": "মসজিদের দরজা খোলা হলো।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "الْمَسْجِدِ",
+      "فُتِحَ",
+      "بَابُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 44,
+    "arabic_sentence": "اِسْمَعْ كَلَامَ أُمِّكَ",
+    "bangla_meaning": "তোমার মায়ের কথা শোনো।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "أُمِّكَ",
+      "اِسْمَعْ",
+      "كَلَامَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 45,
+    "arabic_sentence": "اِسْمَعْ كَلَامَ أُمِّكَ",
+    "bangla_meaning": "তোমার মায়ের কথা শোনো।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "كَلَامَ",
+      "أُمِّكَ",
+      "اِسْمَعْ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 46,
+    "arabic_sentence": "اِسْمَعِي نَصِيحَةَ الْمُعَلِّمَةِ",
+    "bangla_meaning": "(মেয়ে) শিক্ষিকার উপদেশ শোনো।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْمُعَلِّمَةِ",
+      "اِسْمَعِي",
+      "نَصِيحَةَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 47,
+    "arabic_sentence": "اِسْمَعِي نَصِيحَةَ الْمُعَلِّمَةِ",
+    "bangla_meaning": "(মেয়ে) শিক্ষিকার উপদেশ শোনো।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "الْمُعَلِّمَةِ",
+      "نَصِيحَةَ",
+      "اِسْمَعِي"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 48,
+    "arabic_sentence": "لَا تَسْمَعْ كَلَامَ الْكَذَّابِ",
+    "bangla_meaning": "মিথ্যাবাদীর কথা শুনো না।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْكَذَّابِ",
+      "كَلَامَ",
+      "تَسْمَعْ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 49,
+    "arabic_sentence": "لَا تَسْمَعْ كَلَامَ الْكَذَّابِ",
+    "bangla_meaning": "মিথ্যাবাদীর কথা শুনো না।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "الْكَذَّابِ",
+      "كَلَامَ",
+      "تَسْمَعْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 50,
+    "arabic_sentence": "لَا تَسْمَعِي كَلَامَ النَّاسِ",
+    "bangla_meaning": "(মেয়ে) লোকের কথায় কান দিও না।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "النَّاسِ",
+      "كَلَامَ",
+      "تَسْمَعِي"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 51,
+    "arabic_sentence": "لَا تَسْمَعِي كَلَامَ النَّاسِ",
+    "bangla_meaning": "(মেয়ে) লোকের কথায় কান দিও না।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "كَلَامَ",
+      "تَسْمَعِي",
+      "النَّاسِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 52,
+    "arabic_sentence": "لَا تَفْتَحِ الْبَابَ لِلْغَرِيبِ",
+    "bangla_meaning": "অপরিচিত লোককে দরজা খুলে দিও না।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "تَفْتَحِ",
+      "الْبَابَ",
+      "لِلْغَرِيبِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 53,
+    "arabic_sentence": "لَا تَفْتَحُوا النَّوَافِذَ",
+    "bangla_meaning": "তোমরা জানালাগুলো খুলো না।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "تَفْتَحُوا",
+      "لَا",
+      "النَّوَافِذَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 54,
+    "arabic_sentence": "لَا تَفْتَحِي الثَّلَّاجَةَ",
+    "bangla_meaning": "(মেয়ে) ফ্রিজ খুলো না।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الثَّلَّاجَةَ",
+      "تَفْتَحِي",
+      "لَا"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 55,
+    "arabic_sentence": "السَّامِعُ الْجَيِّدُ قَلِيلٌ",
+    "bangla_meaning": "ভালো শ্রোতা কম।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "السَّامِعُ",
+      "قَلِيلٌ",
+      "الْجَيِّدُ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 56,
+    "arabic_sentence": "طَارِقٌ فَاتِحُ الْأَنْدَلُسِ",
+    "bangla_meaning": "তারিক আন্দালুস-বিজয়ী।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "الْأَنْدَلُسِ",
+      "فَاتِحُ",
+      "طَارِقٌ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 57,
+    "arabic_sentence": "لَوْنُ الْقَمِيصِ فَاتِحٌ",
+    "bangla_meaning": "জামার রংটি হালকা।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "لَوْنُ",
+      "الْقَمِيصِ",
+      "فَاتِحٌ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 58,
+    "arabic_sentence": "صَوْتُ الْمُعَلِّمِ مَسْمُوعٌ",
+    "bangla_meaning": "শিক্ষকের আওয়াজ শোনা যাচ্ছে।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "مَسْمُوعٌ",
+      "الْمُعَلِّمِ",
+      "صَوْتُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 59,
+    "arabic_sentence": "دَخَلَ الْقِطُّ مِنَ الْبَابِ الْمَفْتُوحِ",
+    "bangla_meaning": "বিড়ালটি খোলা দরজা দিয়ে ঢুকল।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الْقِطُّ",
+      "الْمَفْتُوحِ",
+      "دَخَلَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 60,
+    "arabic_sentence": "دَخَلَ الْقِطُّ مِنَ الْبَابِ الْمَفْتُوحِ",
+    "bangla_meaning": "বিড়ালটি খোলা দরজা দিয়ে ঢুকল।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "الْقِطُّ",
+      "دَخَلَ",
+      "الْمَفْتُوحِ"
+    ],
+    "correct_option": 3
+  }
+]

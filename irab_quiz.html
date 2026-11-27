@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ই'রাব কুইজ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body><div class="wrap">
+<header><h1>ই'রাব কুইজ</h1><p>প্রতিটি বাক্যে জিজ্ঞাসিত টার্মটি কোন শব্দ, তা বেছে নাও। শেষে নাম লিখে "জমা দাও" চাপলে ফলাফল ও সঠিক উত্তর দেখতে পাবে।</p></header>
+<div class="top"><div><label for="nm">তোমার নাম</label><input id="nm" placeholder="নাম লেখো" autocomplete="name"></div>
+<div class="prog"><span id="pc"></span><div class="bar"><i id="pb"></i></div></div></div>
+<div id="res" style="display:none"></div>
+<div class="grid" id="quiz"></div>
+<div class="actions" id="bottom-actions"><button id="sub">জমা দাও</button><span id="bottom-dl-wrap" style="display:inline-flex;gap:10px;flex-wrap:wrap"></span></div><div class="msg" id="msg"></div>
+</div>
+<script>
+let QUIZ=[];
+let KEY=[];
+let N=0;
+const DATA_URL="irab_quiz.json";
+const BD="০১২৩৪৫৬৭৮৯";
+const bn=x=>String(x).replace(/[0-9]/g,d=>BD[d]);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let answers=Array(N).fill(0), submitted=false, subAt=null;
+const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbzZ8x2zy3H3-EKEBKtA46Kgrbf5bIYfgM8vPbWa6SUHAvQ7pNmSqp_4PqQwBU0KsqzEnQ/exec";
+const LS="irabQuizState_v1";
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s&&s.answers&&s.answers.length===N){answers=s.answers;document.getElementById("nm").value=s.name||"";submitted=!!s.submitted;subAt=s.at||null}}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify({answers,name:document.getElementById("nm").value,submitted,at:subAt}))}catch(e){}}
+function renderQuiz(host,ans,mode){ // mode: "take" | "review"
+  host.innerHTML="";
+  QUIZ.forEach((q,i)=>{
+    const card=el("div","q");card.id=(mode==="take"?"q":"r")+(i+1);
+    const qh=el("div","qh");qh.append(el("span","no",bn(i+1)),el("div","sent ar",esc(q.s)));
+    const ask=el("div","ask",`এই বাক্যে <span class="term ar">${esc(q.t)}</span> (${esc(q.r)}) কোনটি?`);
+    const opts=el("div","opts");
+    q.o.forEach((w,k)=>{
+      const b=el("button","opt",`<i>${bn(k+1)}</i><b class="ar">${esc(w)}</b>`);b.type="button";
+      if(mode==="take"&&!submitted)b.onclick=()=>pick(i,k+1);
+      b.dataset.k=k+1;opts.append(b)
+    });
+    card.append(qh,el("div","tr","অর্থ: "+esc(q.b)),ask,opts);
+    host.append(card);
+    paint(card,i,ans,mode==="review"||submitted);
+  });
+}
+function paint(card,i,ans,reveal){
+  const chosen=ans[i],right=KEY[i];
+  card.classList.remove("ok","bad");
+  card.querySelectorAll(".fb").forEach(e=>e.remove());
+  card.querySelectorAll("button.opt").forEach(b=>{
+    const k=+b.dataset.k;b.classList.remove("sel","right","wrong");
+    if(!reveal){if(k===chosen)b.classList.add("sel");return}
+    if(k===right)b.classList.add("right");
+    else if(k===chosen)b.classList.add("wrong");
+    else b.disabled=false;
+  });
+  if(reveal){
+    const ok=chosen===right;card.classList.add(ok?"ok":"bad");
+    card.append(el("div","fb "+(ok?"ok":"bad"),ok?"✔ সঠিক":(chosen?`✘ ভুল — সঠিক উত্তর: ${bn(right)}`:`— উত্তর দেওয়া হয়নি — সঠিক উত্তর: ${bn(right)}`)));
+  }
+}
+function clearUnansweredHighlight(card){
+  if(!card)return;
+  card.classList.remove("unanswered");
+  card.querySelectorAll(".unans-tag").forEach(e=>e.remove());
+}
+function highlightUnanswered(){
+  let firstCard=null;
+  answers.forEach((a,i)=>{
+    const card=document.getElementById("q"+(i+1));
+    if(!card)return;
+    clearUnansweredHighlight(card);
+    if(!a){
+      card.classList.add("unanswered");
+      const ask=card.querySelector(".ask");
+      if(ask)ask.append(el("span","unans-tag","উত্তর বাকি আছে"));
+      if(!firstCard)firstCard=card;
+    }
+  });
+  return firstCard;
+}
+function pick(i,k){
+  answers[i]=(answers[i]===k?0:k);
+  const card=document.getElementById("q"+(i+1));
+  if(answers[i])clearUnansweredHighlight(card);
+  paint(card,i,answers,false);progress();save();
+}
+function progress(){const d=answers.filter(Boolean).length;document.getElementById("pc").textContent=`${bn(d)}/${bn(N)} উত্তর দেওয়া হয়েছে`;document.getElementById("pb").style.width=(d/N*100)+"%"}
+function score(ans){return ans.reduce((s,a,i)=>s+(a===KEY[i]?1:0),0)}
+function mkResult(){const nm=document.getElementById("nm").value.trim();return{v:1,name:nm,time:subAt||new Date().toISOString(),score:score(answers),total:N,answers:answers.slice()}}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+function downloadResultFile(r){
+  const b=new Blob([JSON.stringify(r)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(b);
+  a.download="irab-quiz-result-"+(r.name||"student").replace(/[^\p{L}\p{M}\p{N}_-]+/gu,"_")+".json";
+  a.click();
+}
+function sendToSheet(r){
+  if(!WEBHOOK_URL || WEBHOOK_URL.indexOf("YOUR_APPS_SCRIPT_WEB_APP_URL")!==-1)return;
+  const payload = Object.assign({}, r, {
+    percent: Math.round((r.score / r.total) * 100),
+    answersText: r.answers.map((a, idx) => "প্রশ্ন " + (idx + 1) + ": " + (a ? a : "উত্তর বাকি")).join(" | ")
+  });
+  fetch(WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(payload)
+  }).catch(()=>{});
+}
+
+function submit(){
+  const nm=document.getElementById("nm").value.trim(),msg=document.getElementById("msg");msg.textContent="";
+  if(!nm){msg.textContent="আগে উপরে তোমার নাম লেখো।";document.getElementById("nm").focus();return}
+  const left=answers.filter(a=>!a).length;
+  if(left){
+    const firstUnans=highlightUnanswered();
+    msg.textContent=`${bn(left)}টি প্রশ্নের উত্তর দেওয়া বাকি আছে (হলুদ রঙে চিহ্নিত করা হয়েছে)।`;
+    if(firstUnans)firstUnans.scrollIntoView({behavior:"smooth",block:"center"});
+    if(!confirm(`${bn(left)}টি প্রশ্নের উত্তর দাওনি। হাইলাইট করা প্রশ্নগুলো দেখে নিতে পারো, অথবা এখনই জমা দিতে পারো। তবুও জমা দেবে?`))return;
+  }
+  msg.textContent="";
+  submitted=true;subAt=new Date().toISOString();save();sendToSheet(mkResult());renderQuiz(document.getElementById("quiz"),answers,"take");showResult();
+  document.getElementById("res").scrollIntoView({behavior:"smooth"});
+}
+function showResult(){
+  const r=mkResult(),pc=Math.round(r.score/N*100);
+  const box=document.getElementById("res");box.style.display="block";
+  box.innerHTML=`<div class="score">${esc(r.name)}, তোমার স্কোর: <b>${bn(r.score)}/${bn(N)}</b> (${bn(pc)}%)</div>
+  <div class="actions"><button id="cp" class="alt">ফলাফল কোড কপি করো</button><button id="rt" class="alt">আবার চেষ্টা করো</button></div>
+  <p class="hint">নিচে "জমা দাও" বাটনের পাশে থাকা "ফলাফল ফাইল ডাউনলোড করো" বাটন থেকে ফাইলটি ডাউনলোড করে (বা কোড কপি করে) শিক্ষককে পাঠিয়ে দাও। প্রতিটি প্রশ্নের সঠিক উত্তর নিচে দেখানো হয়েছে।</p>`;
+  const bottomDlWrap=document.getElementById("bottom-dl-wrap");
+  if(bottomDlWrap){
+    bottomDlWrap.innerHTML='<button id="dl">ফলাফল ফাইল ডাউনলোড করো</button>';
+    document.getElementById("dl").onclick=()=>downloadResultFile(r);
+  }
+  document.getElementById("cp").onclick=async()=>{const c=enc(r);try{await navigator.clipboard.writeText(c);alert("কোড কপি হয়েছে। শিক্ষককে পাঠাও।")}catch(e){prompt("এই কোড কপি করে শিক্ষককে পাঠাও:",c)}};
+  document.getElementById("rt").onclick=()=>{if(!confirm("আগের উত্তর মুছে আবার শুরু করবে?"))return;answers=Array(N).fill(0);submitted=false;subAt=null;save();box.style.display="none";if(bottomDlWrap)bottomDlWrap.innerHTML="";renderQuiz(document.getElementById("quiz"),answers,"take");progress();window.scrollTo({top:0,behavior:"smooth"})};
+}
+async function initQuizApp(){
+  try{
+    const resp=await fetch(DATA_URL+"?v="+Date.now());
+    if(!resp.ok)throw new Error("HTTP "+resp.status);
+    const db=await resp.json();
+    if(db.quiz_title)document.querySelector("header h1").textContent=db.quiz_title;
+    if(db.quiz_subtitle)document.querySelector("header p").textContent=db.quiz_subtitle;
+    const qs=Array.isArray(db)?db:(db.questions||[]);
+    QUIZ=qs.map(item=>({
+      s:item.arabic_sentence||item.s||"",
+      b:item.bangla_meaning||item.b||"",
+      t:item.target_term_arabic||item.t||"",
+      r:item.target_term_bangla||item.r||"",
+      o:item.options||item.o||[]
+    }));
+    KEY=qs.map(item=>Number(item.correct_option||item.a||1));
+    N=QUIZ.length;
+    answers=Array(N).fill(0);
+    load();
+    document.getElementById("nm").oninput=save;
+    renderQuiz(document.getElementById("quiz"),answers,"take");
+    progress();
+    document.getElementById("sub").onclick=submit;
+    if(submitted)showResult();
+  }catch(err){
+    document.getElementById("quiz").innerHTML='<div style="grid-column:1/-1;background:#FEF2F2;border:1.5px solid #DC2626;color:#991B1B;padding:14px 16px;border-radius:12px"><b>প্রশ্ন ডাটাবেজ (questions.json) লোড করা যায়নি!</b><br>অনলাইনে (GitHub Pages / Netlify) হোস্ট করলে এটি স্বয়ংক্রিয়ভাবে কাজ করবে। কম্পিউটারে লোকালভাবে দেখতে চাইলে একটি লোকাল সার্ভার (যেমন VS Code Live Server বা Python http.server) দিয়ে খুলুন এবং নিশ্চিত করুন <code>questions.json</code> ফাইলটি একই ফোল্ডারে আছে।</div>';
+  }
+}
+document.addEventListener("DOMContentLoaded",initQuizApp);
+</script></body></html>
