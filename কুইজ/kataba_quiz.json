@@ -1,0 +1,847 @@
+[
+  {
+    "id": 1,
+    "arabic_sentence": "كَتَبْتُ رِسَالَةً إِلَى أَبِي",
+    "bangla_meaning": "আমি বাবাকে একটি চিঠি লিখেছি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَتَبْتُ",
+      "أَبِي",
+      "رِسَالَةً"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 2,
+    "arabic_sentence": "كَتَبْنَا الدَّرْسَ فِي الدَّفْتَرِ",
+    "bangla_meaning": "আমরা খাতায় পাঠটি লিখেছি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَتَبْنَا",
+      "الدَّرْسَ",
+      "الدَّفْتَرِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 3,
+    "arabic_sentence": "هَلْ كَتَبْتَ اسْمَكَ؟",
+    "bangla_meaning": "তুমি কি তোমার নাম লিখেছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "اسْمَكَ",
+      "كَتَبْتَ",
+      "هَلْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 4,
+    "arabic_sentence": "هَلْ كَتَبْتُمَا الْوَاجِبَ؟",
+    "bangla_meaning": "তোমরা দুজন কি বাড়ির কাজ লিখেছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَتَبْتُمَا",
+      "هَلْ",
+      "الْوَاجِبَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 5,
+    "arabic_sentence": "كَتَبْتُمْ جُمَلًا جَمِيلَةً",
+    "bangla_meaning": "তোমরা সুন্দর বাক্য লিখেছ।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "جُمَلًا",
+      "جَمِيلَةً",
+      "كَتَبْتُمْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 6,
+    "arabic_sentence": "كَتَبْتُمْ جُمَلًا جَمِيلَةً",
+    "bangla_meaning": "তোমরা সুন্দর বাক্য লিখেছ।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "جُمَلًا",
+      "جَمِيلَةً",
+      "كَتَبْتُمْ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 7,
+    "arabic_sentence": "هَلْ كَتَبْتِ رِسَالَةً لِأُمِّكِ؟",
+    "bangla_meaning": "তুমি (নারী) কি তোমার মাকে চিঠি লিখেছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "لِأُمِّكِ",
+      "كَتَبْتِ",
+      "رِسَالَةً"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 8,
+    "arabic_sentence": "هَلْ كَتَبْتُمَا أَسْمَاءَكُمَا؟",
+    "bangla_meaning": "তোমরা দুজন (নারী) কি তোমাদের নাম লিখেছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَتَبْتُمَا",
+      "أَسْمَاءَكُمَا",
+      "هَلْ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 9,
+    "arabic_sentence": "كَتَبْتُنَّ الْكَلِمَاتِ الْجَدِيدَةَ",
+    "bangla_meaning": "তোমরা (নারীরা) নতুন শব্দগুলো লিখেছ।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْكَلِمَاتِ",
+      "الْجَدِيدَةَ",
+      "كَتَبْتُنَّ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 10,
+    "arabic_sentence": "كَتَبْتُنَّ الْكَلِمَاتِ الْجَدِيدَةَ",
+    "bangla_meaning": "তোমরা (নারীরা) নতুন শব্দগুলো লিখেছ।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "الْكَلِمَاتِ",
+      "كَتَبْتُنَّ",
+      "الْجَدِيدَةَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 11,
+    "arabic_sentence": "كَتَبَ الْمُعَلِّمُ الدَّرْسَ عَلَى السَّبُّورَةِ",
+    "bangla_meaning": "শিক্ষক বোর্ডে পাঠটি লিখেছেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الْمُعَلِّمُ",
+      "الدَّرْسَ",
+      "السَّبُّورَةِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 12,
+    "arabic_sentence": "كَتَبَ الْمُعَلِّمُ الدَّرْسَ عَلَى السَّبُّورَةِ",
+    "bangla_meaning": "শিক্ষক বোর্ডে পাঠটি লিখেছেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْمُعَلِّمُ",
+      "الدَّرْسَ",
+      "كَتَبَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 13,
+    "arabic_sentence": "الطَّالِبَانِ كَتَبَا الدَّرْسَ",
+    "bangla_meaning": "ছাত্র দুজন পাঠটি লিখেছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الدَّرْسَ",
+      "الطَّالِبَانِ",
+      "كَتَبَا"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 14,
+    "arabic_sentence": "الْأَوْلَادُ كَتَبُوا أَسْمَاءَهُمْ",
+    "bangla_meaning": "ছেলেরা তাদের নাম লিখেছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَتَبُوا",
+      "الْأَوْلَادُ",
+      "أَسْمَاءَهُمْ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 15,
+    "arabic_sentence": "كَتَبَتْ فَاطِمَةُ رِسَالَةً قَصِيرَةً",
+    "bangla_meaning": "ফাতিমা একটি ছোট চিঠি লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "رِسَالَةً",
+      "فَاطِمَةُ",
+      "قَصِيرَةً"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 16,
+    "arabic_sentence": "كَتَبَتْ فَاطِمَةُ رِسَالَةً قَصِيرَةً",
+    "bangla_meaning": "ফাতিমা একটি ছোট চিঠি লিখেছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "فَاطِمَةُ",
+      "قَصِيرَةً",
+      "رِسَالَةً"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 17,
+    "arabic_sentence": "كَتَبَتْ فَاطِمَةُ رِسَالَةً قَصِيرَةً",
+    "bangla_meaning": "ফাতিমা একটি ছোট চিঠি লিখেছে।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "قَصِيرَةً",
+      "رِسَالَةً",
+      "فَاطِمَةُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 18,
+    "arabic_sentence": "الْبِنْتَانِ كَتَبَتَا قِصَّةً",
+    "bangla_meaning": "মেয়ে দুটি একটি গল্প লিখেছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "كَتَبَتَا",
+      "قِصَّةً",
+      "الْبِنْتَانِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 19,
+    "arabic_sentence": "الطَّالِبَاتُ كَتَبْنَ الْوَاجِبَ",
+    "bangla_meaning": "ছাত্রীরা বাড়ির কাজ লিখেছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْوَاجِبَ",
+      "كَتَبْنَ",
+      "الطَّالِبَاتُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 20,
+    "arabic_sentence": "أَكْتُبُ بِالْقَلَمِ الْأَزْرَقِ",
+    "bangla_meaning": "আমি নীল কলম দিয়ে লিখি।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "بِالْقَلَمِ",
+      "أَكْتُبُ",
+      "الْأَزْرَقِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 21,
+    "arabic_sentence": "نَكْتُبُ الْوَاجِبَ فِي الْبَيْتِ",
+    "bangla_meaning": "আমরা ঘরে বাড়ির কাজ লিখি।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْبَيْتِ",
+      "الْوَاجِبَ",
+      "نَكْتُبُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 22,
+    "arabic_sentence": "هَلْ تَكْتُبُ رِسَالَةً؟",
+    "bangla_meaning": "তুমি কি চিঠি লিখছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "تَكْتُبُ",
+      "رِسَالَةً",
+      "هَلْ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 23,
+    "arabic_sentence": "هَلْ تَكْتُبَانِ الدَّرْسَ؟",
+    "bangla_meaning": "তোমরা দুজন কি পাঠ লিখছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "تَكْتُبَانِ",
+      "هَلْ",
+      "الدَّرْسَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 24,
+    "arabic_sentence": "هَلْ تَكْتُبُونَ الْأَسْئِلَةَ؟",
+    "bangla_meaning": "তোমরা কি প্রশ্নগুলো লিখছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الْأَسْئِلَةَ",
+      "تَكْتُبُونَ",
+      "هَلْ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 25,
+    "arabic_sentence": "هَلْ تَكْتُبِينَ قِصَّةً جَدِيدَةً؟",
+    "bangla_meaning": "তুমি (নারী) কি নতুন গল্প লিখছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "جَدِيدَةً",
+      "قِصَّةً",
+      "تَكْتُبِينَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 26,
+    "arabic_sentence": "هَلْ تَكْتُبِينَ قِصَّةً جَدِيدَةً؟",
+    "bangla_meaning": "তুমি (নারী) কি নতুন গল্প লিখছ?",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "جَدِيدَةً",
+      "قِصَّةً",
+      "تَكْتُبِينَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 27,
+    "arabic_sentence": "أَنْتُمَا تَكْتُبَانِ بِقَلَمِ الرَّصَاصِ",
+    "bangla_meaning": "তোমরা দুজন (নারী) পেন্সিল দিয়ে লিখছ।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "تَكْتُبَانِ",
+      "أَنْتُمَا",
+      "الرَّصَاصِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 28,
+    "arabic_sentence": "هَلْ تَكْتُبْنَ كَلِمَاتِ الدَّرْسِ؟",
+    "bangla_meaning": "তোমরা (নারীরা) কি পাঠের শব্দগুলো লিখছ?",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الدَّرْسِ",
+      "تَكْتُبْنَ",
+      "كَلِمَاتِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 29,
+    "arabic_sentence": "هَلْ تَكْتُبْنَ كَلِمَاتِ الدَّرْسِ؟",
+    "bangla_meaning": "তোমরা (নারীরা) কি পাঠের শব্দগুলো লিখছ?",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "كَلِمَاتِ",
+      "الدَّرْسِ",
+      "تَكْتُبْنَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 30,
+    "arabic_sentence": "يَكْتُبُ التَّاجِرُ الْحِسَابَ فِي الدَّفْتَرِ",
+    "bangla_meaning": "ব্যবসায়ী খাতায় হিসাব লেখেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "التَّاجِرُ",
+      "الْحِسَابَ",
+      "يَكْتُبُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 31,
+    "arabic_sentence": "يَكْتُبُ التَّاجِرُ الْحِسَابَ فِي الدَّفْتَرِ",
+    "bangla_meaning": "ব্যবসায়ী খাতায় হিসাব লেখেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "التَّاجِرُ",
+      "الدَّفْتَرِ",
+      "الْحِسَابَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 32,
+    "arabic_sentence": "الرَّجُلَانِ يَكْتُبَانِ طَلَبًا",
+    "bangla_meaning": "লোক দুজন একটি দরখাস্ত লিখছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "طَلَبًا",
+      "الرَّجُلَانِ",
+      "يَكْتُبَانِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 33,
+    "arabic_sentence": "تَكْتُبُ أُخْتِي بِخَطٍّ جَمِيلٍ",
+    "bangla_meaning": "আমার বোন সুন্দর হাতের লেখায় লেখে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "جَمِيلٍ",
+      "أُخْتِي",
+      "تَكْتُبُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 34,
+    "arabic_sentence": "تَكْتُبُ أُخْتِي بِخَطٍّ جَمِيلٍ",
+    "bangla_meaning": "আমার বোন সুন্দর হাতের লেখায় লেখে।",
+    "target_term_arabic": "صِفَةٌ",
+    "target_term_bangla": "সিফা",
+    "options": [
+      "أُخْتِي",
+      "تَكْتُبُ",
+      "جَمِيلٍ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 35,
+    "arabic_sentence": "الْأُخْتَانِ تَكْتُبَانِ رِسَالَةً",
+    "bangla_meaning": "বোন দুটি একটি চিঠি লিখছে।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "رِسَالَةً",
+      "الْأُخْتَانِ",
+      "تَكْتُبَانِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 36,
+    "arabic_sentence": "الْمُعَلِّمَاتُ يَكْتُبْنَ أَسْمَاءَ الطَّالِبَاتِ",
+    "bangla_meaning": "শিক্ষিকারা ছাত্রীদের নাম লিখছেন।",
+    "target_term_arabic": "مَفْعُولٌ بِهِ",
+    "target_term_bangla": "মাফ'উল",
+    "options": [
+      "الطَّالِبَاتِ",
+      "أَسْمَاءَ",
+      "الْمُعَلِّمَاتُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 37,
+    "arabic_sentence": "الْمُعَلِّمَاتُ يَكْتُبْنَ أَسْمَاءَ الطَّالِبَاتِ",
+    "bangla_meaning": "শিক্ষিকারা ছাত্রীদের নাম লিখছেন।",
+    "target_term_arabic": "مُضَافٌ إِلَيْهِ",
+    "target_term_bangla": "মুযাফ ইলাইহি",
+    "options": [
+      "أَسْمَاءَ",
+      "يَكْتُبْنَ",
+      "الطَّالِبَاتِ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 38,
+    "arabic_sentence": "كَتَبْتُ رِسَالَةً إِلَى أَبِي",
+    "bangla_meaning": "আমি বাবাকে একটি চিঠি লিখেছি।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "أَبِي",
+      "رِسَالَةً",
+      "تُ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 39,
+    "arabic_sentence": "كَتَبْنَا الدَّرْسَ فِي الدَّفْتَرِ",
+    "bangla_meaning": "আমরা খাতায় পাঠটি লিখেছি।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الدَّفْتَرِ",
+      "نَا",
+      "الدَّرْسَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 40,
+    "arabic_sentence": "هَلْ كَتَبْتَ اسْمَكَ؟",
+    "bangla_meaning": "তুমি কি তোমার নাম লিখেছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "تَ",
+      "كَتَبْتَ",
+      "اسْمَكَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 41,
+    "arabic_sentence": "هَلْ كَتَبْتُمَا الْوَاجِبَ؟",
+    "bangla_meaning": "তোমরা দুজন কি বাড়ির কাজ লিখেছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "تُمَا",
+      "الْوَاجِبَ",
+      "كَتَبْتُمَا"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 42,
+    "arabic_sentence": "كَتَبْتُمْ جُمَلًا جَمِيلَةً",
+    "bangla_meaning": "তোমরা সুন্দর বাক্য লিখেছ।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "جَمِيلَةً",
+      "جُمَلًا",
+      "تُمْ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 43,
+    "arabic_sentence": "هَلْ كَتَبْتِ رِسَالَةً لِأُمِّكِ؟",
+    "bangla_meaning": "তুমি (নারী) কি তোমার মাকে চিঠি লিখেছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "لِأُمِّكِ",
+      "تِ",
+      "رِسَالَةً"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 44,
+    "arabic_sentence": "هَلْ كَتَبْتُمَا أَسْمَاءَكُمَا؟",
+    "bangla_meaning": "তোমরা দুজন (নারী) কি তোমাদের নাম লিখেছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "كَتَبْتُمَا",
+      "أَسْمَاءَكُمَا",
+      "تُمَا"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 45,
+    "arabic_sentence": "كَتَبْتُنَّ الْكَلِمَاتِ الْجَدِيدَةَ",
+    "bangla_meaning": "তোমরা (নারীরা) নতুন শব্দগুলো লিখেছ।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "تُنَّ",
+      "الْجَدِيدَةَ",
+      "الْكَلِمَاتِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 46,
+    "arabic_sentence": "الطَّالِبَانِ كَتَبَا الدَّرْسَ",
+    "bangla_meaning": "ছাত্র দুজন পাঠটি লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الدَّرْسَ",
+      "ا",
+      "الطَّالِبَانِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 47,
+    "arabic_sentence": "الْأَوْلَادُ كَتَبُوا أَسْمَاءَهُمْ",
+    "bangla_meaning": "ছেলেরা তাদের নাম লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "و",
+      "أَسْمَاءَهُمْ",
+      "الْأَوْلَادُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 48,
+    "arabic_sentence": "الْبِنْتَانِ كَتَبَتَا قِصَّةً",
+    "bangla_meaning": "মেয়ে দুটি একটি গল্প লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "قِصَّةً",
+      "الْبِنْتَانِ",
+      "ا"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 49,
+    "arabic_sentence": "الطَّالِبَاتُ كَتَبْنَ الْوَاجِبَ",
+    "bangla_meaning": "ছাত্রীরা বাড়ির কাজ লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الطَّالِبَاتُ",
+      "نَ",
+      "الْوَاجِبَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 50,
+    "arabic_sentence": "هَلْ تَكْتُبَانِ الدَّرْسَ؟",
+    "bangla_meaning": "তোমরা দুজন কি পাঠ লিখছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "ا",
+      "تَكْتُبَانِ",
+      "الدَّرْسَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 51,
+    "arabic_sentence": "هَلْ تَكْتُبُونَ الْأَسْئِلَةَ؟",
+    "bangla_meaning": "তোমরা কি প্রশ্নগুলো লিখছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "تَكْتُبُونَ",
+      "الْأَسْئِلَةَ",
+      "و"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 52,
+    "arabic_sentence": "هَلْ تَكْتُبِينَ قِصَّةً جَدِيدَةً؟",
+    "bangla_meaning": "তুমি (নারী) কি নতুন গল্প লিখছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "جَدِيدَةً",
+      "ي",
+      "قِصَّةً"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 53,
+    "arabic_sentence": "أَنْتُمَا تَكْتُبَانِ بِقَلَمِ الرَّصَاصِ",
+    "bangla_meaning": "তোমরা দুজন (নারী) পেন্সিল দিয়ে লিখছ।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "أَنْتُمَا",
+      "الرَّصَاصِ",
+      "ا"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 54,
+    "arabic_sentence": "هَلْ تَكْتُبْنَ كَلِمَاتِ الدَّرْسِ؟",
+    "bangla_meaning": "তোমরা (নারীরা) কি পাঠের শব্দগুলো লিখছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "نَ",
+      "الدَّرْسِ",
+      "كَلِمَاتِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 55,
+    "arabic_sentence": "الرَّجُلَانِ يَكْتُبَانِ طَلَبًا",
+    "bangla_meaning": "লোক দুজন একটি দরখাস্ত লিখছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "طَلَبًا",
+      "ا",
+      "الرَّجُلَانِ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 56,
+    "arabic_sentence": "الطُّلَّابُ يَكْتُبُونَ فِي دَفَاتِرِهِمْ",
+    "bangla_meaning": "ছাত্ররা তাদের খাতায় লিখছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "دَفَاتِرِهِمْ",
+      "و",
+      "الطُّلَّابُ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 57,
+    "arabic_sentence": "الْأُخْتَانِ تَكْتُبَانِ رِسَالَةً",
+    "bangla_meaning": "বোন দুটি একটি চিঠি লিখছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "ا",
+      "رِسَالَةً",
+      "الْأُخْتَانِ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 58,
+    "arabic_sentence": "الْمُعَلِّمَاتُ يَكْتُبْنَ أَسْمَاءَ الطَّالِبَاتِ",
+    "bangla_meaning": "শিক্ষিকারা ছাত্রীদের নাম লিখছেন।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "ফা'ইল",
+    "options": [
+      "الطَّالِبَاتِ",
+      "الْمُعَلِّمَاتُ",
+      "نَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 59,
+    "arabic_sentence": "أَكْتُبُ بِالْقَلَمِ الْأَزْرَقِ",
+    "bangla_meaning": "আমি নীল কলম দিয়ে লিখি।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "هُوَ",
+      "نَحْنُ",
+      "أَنَا"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 60,
+    "arabic_sentence": "نَكْتُبُ الْوَاجِبَ فِي الْبَيْتِ",
+    "bangla_meaning": "আমরা ঘরে বাড়ির কাজ লিখি।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "أَنَا",
+      "نَحْنُ",
+      "أَنْتَ"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 61,
+    "arabic_sentence": "هَلْ تَكْتُبُ رِسَالَةً؟",
+    "bangla_meaning": "তুমি কি চিঠি লিখছ?",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "أَنْتَ",
+      "أَنَا",
+      "نَحْنُ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 62,
+    "arabic_sentence": "خَالِدٌ كَتَبَ الدَّرْسَ",
+    "bangla_meaning": "খালিদ পাঠটি লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "هِيَ",
+      "هُوَ",
+      "أَنَا"
+    ],
+    "correct_option": 2
+  },
+  {
+    "id": 63,
+    "arabic_sentence": "مَرْيَمُ كَتَبَتِ الْوَاجِبَ",
+    "bangla_meaning": "মারইয়াম বাড়ির কাজ লিখেছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "أَنْتَ",
+      "هُوَ",
+      "هِيَ"
+    ],
+    "correct_option": 3
+  },
+  {
+    "id": 64,
+    "arabic_sentence": "الْوَلَدُ يَكْتُبُ اسْمَهُ",
+    "bangla_meaning": "ছেলেটি তার নাম লিখছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "هُوَ",
+      "أَنَا",
+      "هِيَ"
+    ],
+    "correct_option": 1
+  },
+  {
+    "id": 65,
+    "arabic_sentence": "فَاطِمَةُ تَكْتُبُ رِسَالَةً",
+    "bangla_meaning": "ফাতিমা একটি চিঠি লিখছে।",
+    "target_term_arabic": "فَاعِلٌ",
+    "target_term_bangla": "লুকানো ফা'ইল",
+    "options": [
+      "نَحْنُ",
+      "هِيَ",
+      "هُوَ"
+    ],
+    "correct_option": 2
+  }
+]
