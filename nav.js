@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <a class="nav-brand" href="index.html"><span class="ar">ع</span> আরবি কুইজ</a>
         <div class="nav-links">
           <a href="index.html">হোম</a>
-          <a href="irab-quiz.html">ই'রাব কুইজ</a>
+          <a href="irab_quiz.html">ই'রাব কুইজ</a>
           <a href="kataba_quiz.html">কা-তা-বা কুইজ</a>
           <a href="sarf_quiz_2.html">সরফ কুইজ ২</a>
           <a href="teacher_results.html" class="nav-teacher">শিক্ষক ফলাফল</a>
@@ -16,9 +16,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.body.insertAdjacentHTML("afterbegin", navHTML);
 
-  const currentFile = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const normalizeSlug = (str) =>
+    (str || "")
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\/+$/, "")
+      .split("/")
+      .pop()
+      .toLowerCase()
+      .replace(/\.html$/, "")
+      .replace(/-/g, "_");
+
+  let currentSlug = normalizeSlug(location.pathname);
+  if (!currentSlug) currentSlug = "index";
+
   document.querySelectorAll(".top-nav .nav-links a").forEach((link) => {
-    const targetFile = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
-    link.classList.toggle("active", targetFile === currentFile);
+    const targetSlug = normalizeSlug(link.getAttribute("href"));
+    link.classList.toggle("active", targetSlug === currentSlug);
   });
 });
