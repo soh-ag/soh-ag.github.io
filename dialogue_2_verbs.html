@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>সংলাপ ২: ভার্ব তালিকা (فِعْلٌ) — স্কুল, ক্লাস ও পড়াশোনা</title>
+  <title>সংলাপ ২: ভার্ব তালিকা, সরফ সগির ও কুইজ — স্কুল, ক্লাস ও পড়াশোনা</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
@@ -11,37 +11,42 @@
 </head>
 <body>
   <div class="dlg-wrap">
-    
     <div class="sub-tabs" aria-label="সংলাপ ২ নেভিগেশন">
-      <a href="dialogue_2.html" class="">১. সম্পূর্ণ সংলাপ</a>
-      <a href="dialogue_2_nouns.html" class="">২. নাউন তালিকা (اِسْمٌ)</a>
-      <a href="dialogue_2_verbs.html" class="cur">৩. ভার্ব তালিকা (فِعْلٌ)</a>
+      <a href="dialogue_2.html">১. সম্পূর্ণ সংলাপ</a>
+      <a href="dialogue_2_nouns.html">২. নাউন তালিকা (اِسْمٌ)</a>
+      <a href="dialogue_2_verbs.html" class="cur">৩. ভার্ব, সরফ সগির ও কুইজ</a>
     </div>
-    
-    
+
     <header class="dlg-hero">
       <div>
-        <span class="dlg-badge">সংলাপ ২ • ক্রিয়াপদ</span>
-        <h1>ব্যবহৃত ভার্ব তালিকা (ক্রিয়া)</h1>
-        <p>আরবি বা বাংলা যেকোনো একটি লুকিয়ে নিজে নিজে মুখস্থ যাচাই করুন—প্রয়োজনে কার্ডে ট্যাপ করলে উত্তর দেখা যাবে।</p>
+        <span class="dlg-badge">সংলাপ ২ • ক্রিয়াপদ ও সরফ</span>
+        <h1>ব্যবহৃত ভার্ব তালিকা, সরফ সগির ও কুইজ</h1>
+        <p>আরবি বা বাংলা লুকিয়ে ভার্ব মুখস্থ করুন, প্রতিটি ভার্বের সরফ সগির দেখুন এবং সাথে সাথেই কুইজে অনুশীলন করুন।</p>
       </div>
-      <div class="dlg-hero-ar ar">قَائِمَةُ الْأَفْعَالِ</div>
+      <div class="dlg-hero-ar ar">الصَّرْفُ الصَّغِيرُ وَالتَّدْرِيبُ</div>
     </header>
 
-    <div class="dlg-controls">
-      <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
-      <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
-      <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
+    <div class="view-switch" role="tablist" aria-label="সেকশন নির্বাচন">
+      <button type="button" class="on" data-sec="secVocab">১. ভার্ব তালিকা (১৫টি)</button>
+      <button type="button" data-sec="secSarf">২. সরফ সগির (الصرف الصغير)</button>
+      <button type="button" data-sec="secQuiz">৩. ভার্ব সরফ কুইজ (৪৫ প্রশ্ন)</button>
     </div>
 
-    <div class="vocab-tools">
-      <input type="search" id="vocabSearch" class="vocab-search" placeholder="বাংলা বা আরবি ক্রিয়া লিখে খুঁজুন...">
-      <span class="vocab-count" id="vocabCount">মোট ভার্ব: ১৫টি</span>
-    </div>
+    <section id="secVocab" class="sec-panel active">
+      <div class="dlg-controls">
+        <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
+        <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
+        <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
+      </div>
 
-    <section class="vocab-grid" id="vocabGrid">
-      
-      <div class="v-card verb-card" data-search="تَدْخُلُونَ তোমরা প্রবেশ করো">
+      <div class="vocab-tools">
+        <input type="search" id="vocabSearch" class="vocab-search" placeholder="বাংলা বা আরবি ক্রিয়া লিখে খুঁজুন...">
+        <span class="vocab-count" id="vocabCount">মোট ভার্ব: ১৫টি</span>
+      </div>
+
+      <div class="vocab-grid" id="vocabGrid">
+        
+      <div class="v-card verb-card" data-search="تَدْخُلُونَ তোমরা প্রবেশ করো د - خ - ل دَخَلَ يَدْخُلُ دُخُولًا دَاخِلٌ مَدْخُولٌ اُدْخُلْ لَا تَدْخُلْ">
         <div class="v-top">
           <span class="v-idx">১</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -51,7 +56,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="تَبْدَأُ শুরু হয়">
+      <div class="v-card verb-card" data-search="تَبْدَأُ শুরু হয় ب - د - أ بَدَأَ يَبْدَأُ بَدْءًا بَادِئٌ مَبْدُوءٌ اِبْدَأْ لَا تَبْدَأْ">
         <div class="v-top">
           <span class="v-idx">২</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -61,7 +66,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="تَفْهَمُونَ তোমরা বোঝো">
+      <div class="v-card verb-card" data-search="تَفْهَمُونَ তোমরা বোঝো ف - هـ - م فَهِمَ يَفْهَمُ فَهْمًا فَاهِمٌ مَفْهُومٌ اِفْهَمْ لَا تَفْهَمْ">
         <div class="v-top">
           <span class="v-idx">৩</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -71,7 +76,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="تَكْتُبُ তুমি লেখো">
+      <div class="v-card verb-card" data-search="تَكْتُبُ তুমি লেখো ك - ت - ب كَتَبَ يَكْتُبُ كِتَابَةً كَاتِبٌ مَكْتُوبٌ اُكْتُبْ لَا تَكْتُبْ">
         <div class="v-top">
           <span class="v-idx">৪</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -81,7 +86,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أَكْتُبُ আমি লিখি">
+      <div class="v-card verb-card" data-search="أَكْتُبُ আমি লিখি ك - ت - ب كَتَبَ يَكْتُبُ كِتَابَةً كَاتِبٌ مَكْتُوبٌ اُكْتُبْ لَا تَكْتُبْ">
         <div class="v-top">
           <span class="v-idx">৫</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -91,7 +96,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="تَقْرَئِينَ তুমি পড়ো (নারী)">
+      <div class="v-card verb-card" data-search="تَقْرَئِينَ তুমি পড়ো (নারী) ق - ر - أ قَرَأَ يَقْرَأُ قِرَاءَةً قَارِئٌ مَقْرُوءٌ اِقْرَأْ لَا تَقْرَأْ">
         <div class="v-top">
           <span class="v-idx">৬</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -101,7 +106,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أَقْرَأُ আমি পড়ি">
+      <div class="v-card verb-card" data-search="أَقْرَأُ আমি পড়ি ق - ر - أ قَرَأَ يَقْرَأُ قِرَاءَةً قَارِئٌ مَقْرُوءٌ اِقْرَأْ لَا تَقْرَأْ">
         <div class="v-top">
           <span class="v-idx">৭</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -111,7 +116,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="تَذْهَبِينَ তুমি যাও (নারী)">
+      <div class="v-card verb-card" data-search="تَذْهَبِينَ তুমি যাও (নারী) ذ - هـ - ب ذَهَبَ يَذْهَبُ ذَهَابًا ذَاهِبٌ مَذْهُوبٌ إِلَيْهِ اِذْهَبْ لَا تَذْهَبْ">
         <div class="v-top">
           <span class="v-idx">৮</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -121,7 +126,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أَذْهَبُ আমি যাই">
+      <div class="v-card verb-card" data-search="أَذْهَبُ আমি যাই ذ - هـ - ب ذَهَبَ يَذْهَبُ ذَهَابًا ذَاهِبٌ مَذْهُوبٌ إِلَيْهِ اِذْهَبْ لَا تَذْهَبْ">
         <div class="v-top">
           <span class="v-idx">৯</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -131,7 +136,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أَسْتَمِعُ আমি শুনি">
+      <div class="v-card verb-card" data-search="أَسْتَمِعُ আমি শুনি س - م - ع اِسْتَمَعَ يَسْتَمِعُ اِسْتِمَاعًا مُسْتَمِعٌ مُسْتَمَعٌ اِسْتَمِعْ لَا تَسْتَمِعْ">
         <div class="v-top">
           <span class="v-idx">১০</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -141,7 +146,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أُمَارِسُ আমি অনুশীলন করি">
+      <div class="v-card verb-card" data-search="أُمَارِسُ আমি অনুশীলন করি م - ر - س مَارَسَ يُمَارِسُ مُمَارَسَةً مُمَارِسٌ مُمَارَسٌ مَارِسْ لَا تُمَارِسْ">
         <div class="v-top">
           <span class="v-idx">১১</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -151,7 +156,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أَدْرُسُ আমি পড়াশোনা করি">
+      <div class="v-card verb-card" data-search="أَدْرُسُ আমি পড়াশোনা করি د - ر - س دَرَسَ يَدْرُسُ دِرَاسَةً دَارِسٌ مَدْرُوسٌ اُدْرُسْ لَا تَدْرُسْ">
         <div class="v-top">
           <span class="v-idx">১২</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -161,7 +166,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="أُرَاجِعُ আমি পুনরায় পড়ি">
+      <div class="v-card verb-card" data-search="أُرَاجِعُ আমি পুনরায় পড়ি ر - ج - ع رَاجَعَ يُرَاجِعُ مُرَاجَعَةً مُرَاجِعٌ مُرَاجَعٌ رَاجِعْ لَا تُرَاجِعْ">
         <div class="v-top">
           <span class="v-idx">১৩</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -171,7 +176,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="اجْتَهِدُوا তোমরা পরিশ্রম করো">
+      <div class="v-card verb-card" data-search="اجْتَهِدُوا তোমরা পরিশ্রম করো ج - هـ - د اِجْتَهَدَ يَجْتَهِدُ اِجْتِهَادًا مُجْتَهِدٌ مُجْتَهَدٌ اِجْتَهِدْ لَا تَجْتَهِدْ">
         <div class="v-top">
           <span class="v-idx">১৪</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -181,7 +186,7 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
-      <div class="v-card verb-card" data-search="احْفَظُوا তোমরা মুখস্থ করো">
+      <div class="v-card verb-card" data-search="احْفَظُوا তোমরা মুখস্থ করো ح - ف - ظ حَفِظَ يَحْفَظُ حِفْظًا حَافِظٌ مَحْفُوظٌ اِحْفَظْ لَا تَحْفَظْ">
         <div class="v-top">
           <span class="v-idx">১৫</span>
           <span class="v-tag ar">فِعْلٌ</span>
@@ -191,27 +196,409 @@
         <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
+      </div>
+    </section>
+
+    <section id="secSarf" class="sec-panel">
+      <div class="vocab-tools">
+        <input type="search" id="sarfSearch" class="vocab-search" placeholder="মাজি, মুদারি, মাসদার, মূল ধাতু বা অর্থ দিয়ে খুঁজুন...">
+        <span class="vocab-count" id="sarfCount">সরফ সগির: ১৫টি ভার্ব</span>
+      </div>
+
+      <div class="sarf-list" id="sarfList">
+        
+      <div class="sarf-card" data-search="تَدْخُلُونَ তোমরা প্রবেশ করো د - خ - ل نَصَرَ يَنْصُرُ دَخَلَ يَدْخُلُ دُخُولًا دَاخِلٌ مَدْخُولٌ اُدْخُلْ لَا تَدْخُلْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১</span>
+          <span class="sarf-root ar">مَادَّة: (د - خ - ل)</span>
+          <span class="sarf-bab ar">نَصَرَ يَنْصُرُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">تَدْخُلُونَ</div>
+            <div class="sarf-bn">তোমরা প্রবেশ করো <small>(মুদারি জাম' মুজাক্কার মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">دَخَلَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَدْخُلُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">دُخُولًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">دَاخِلٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَدْخُولٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اُدْخُلْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَدْخُلْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="تَبْدَأُ শুরু হয় ب - د - أ فَتَحَ يَفْتَحُ بَدَأَ يَبْدَأُ بَدْءًا بَادِئٌ مَبْدُوءٌ اِبْدَأْ لَا تَبْدَأْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">২</span>
+          <span class="sarf-root ar">مَادَّة: (ب - د - أ)</span>
+          <span class="sarf-bab ar">فَتَحَ يَفْتَحُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">تَبْدَأُ</div>
+            <div class="sarf-bn">শুরু হয় <small>(মুদারি ওয়াহিদ মুয়ান্নাস গায়িব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">بَدَأَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَبْدَأُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">بَدْءًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">بَادِئٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَبْدُوءٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِبْدَأْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَبْدَأْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="تَفْهَمُونَ তোমরা বোঝো ف - هـ - م عَلِمَ يَعْلَمُ فَهِمَ يَفْهَمُ فَهْمًا فَاهِمٌ مَفْهُومٌ اِفْهَمْ لَا تَفْهَمْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৩</span>
+          <span class="sarf-root ar">مَادَّة: (ف - هـ - م)</span>
+          <span class="sarf-bab ar">عَلِمَ يَعْلَمُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">تَفْهَمُونَ</div>
+            <div class="sarf-bn">তোমরা বোঝো <small>(মুদারি জাম' মুজাক্কার মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">فَهِمَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَفْهَمُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">فَهْمًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">فَاهِمٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَفْهُومٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِفْهَمْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَفْهَمْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="تَكْتُبُ তুমি লেখো ك - ت - ب نَصَرَ يَنْصُرُ كَتَبَ يَكْتُبُ كِتَابَةً كَاتِبٌ مَكْتُوبٌ اُكْتُبْ لَا تَكْتُبْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৪</span>
+          <span class="sarf-root ar">مَادَّة: (ك - ت - ب)</span>
+          <span class="sarf-bab ar">نَصَرَ يَنْصُرُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">تَكْتُبُ</div>
+            <div class="sarf-bn">তুমি লেখো <small>(মুদারি ওয়াহিদ মুজাক্কার মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">كَتَبَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَكْتُبُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">كِتَابَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">كَاتِبٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَكْتُوبٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اُكْتُبْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَكْتُبْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أَكْتُبُ আমি লিখি ك - ت - ب نَصَرَ يَنْصُرُ كَتَبَ يَكْتُبُ كِتَابَةً كَاتِبٌ مَكْتُوبٌ اُكْتُبْ لَا تَكْتُبْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৫</span>
+          <span class="sarf-root ar">مَادَّة: (ك - ت - ب)</span>
+          <span class="sarf-bab ar">نَصَرَ يَنْصُرُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أَكْتُبُ</div>
+            <div class="sarf-bn">আমি লিখি <small>(মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">كَتَبَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَكْتُبُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">كِتَابَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">كَاتِبٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَكْتُوبٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اُكْتُبْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَكْتُبْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="تَقْرَئِينَ তুমি পড়ো (নারী) ق - ر - أ فَتَحَ يَفْتَحُ قَرَأَ يَقْرَأُ قِرَاءَةً قَارِئٌ مَقْرُوءٌ اِقْرَأْ لَا تَقْرَأْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৬</span>
+          <span class="sarf-root ar">مَادَّة: (ق - ر - أ)</span>
+          <span class="sarf-bab ar">فَتَحَ يَفْتَحُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">تَقْرَئِينَ</div>
+            <div class="sarf-bn">তুমি পড়ো (নারী) <small>(মুদারি ওয়াহিদ মুয়ান্নাস মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">قَرَأَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَقْرَأُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">قِرَاءَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">قَارِئٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَقْرُوءٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِقْرَأْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَقْرَأْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أَقْرَأُ আমি পড়ি ق - ر - أ فَتَحَ يَفْتَحُ قَرَأَ يَقْرَأُ قِرَاءَةً قَارِئٌ مَقْرُوءٌ اِقْرَأْ لَا تَقْرَأْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৭</span>
+          <span class="sarf-root ar">مَادَّة: (ق - ر - أ)</span>
+          <span class="sarf-bab ar">فَتَحَ يَفْتَحُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أَقْرَأُ</div>
+            <div class="sarf-bn">আমি পড়ি <small>(মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">قَرَأَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَقْرَأُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">قِرَاءَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">قَارِئٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَقْرُوءٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِقْرَأْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَقْرَأْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="تَذْهَبِينَ তুমি যাও (নারী) ذ - هـ - ب فَتَحَ يَفْتَحُ ذَهَبَ يَذْهَبُ ذَهَابًا ذَاهِبٌ مَذْهُوبٌ إِلَيْهِ اِذْهَبْ لَا تَذْهَبْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৮</span>
+          <span class="sarf-root ar">مَادَّة: (ذ - هـ - ب)</span>
+          <span class="sarf-bab ar">فَتَحَ يَفْتَحُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">تَذْهَبِينَ</div>
+            <div class="sarf-bn">তুমি যাও (নারী) <small>(মুদারি ওয়াহিদ মুয়ান্নাস মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">ذَهَبَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَذْهَبُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">ذَهَابًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">ذَاهِبٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَذْهُوبٌ إِلَيْهِ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِذْهَبْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَذْهَبْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أَذْهَبُ আমি যাই ذ - هـ - ب فَتَحَ يَفْتَحُ ذَهَبَ يَذْهَبُ ذَهَابًا ذَاهِبٌ مَذْهُوبٌ إِلَيْهِ اِذْهَبْ لَا تَذْهَبْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">৯</span>
+          <span class="sarf-root ar">مَادَّة: (ذ - هـ - ب)</span>
+          <span class="sarf-bab ar">فَتَحَ يَفْتَحُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أَذْهَبُ</div>
+            <div class="sarf-bn">আমি যাই <small>(মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">ذَهَبَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَذْهَبُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">ذَهَابًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">ذَاهِبٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَذْهُوبٌ إِلَيْهِ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِذْهَبْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَذْهَبْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أَسْتَمِعُ আমি শুনি س - م - ع اِفْتَعَلَ يَفْتَعِلُ اِسْتَمَعَ يَسْتَمِعُ اِسْتِمَاعًا مُسْتَمِعٌ مُسْتَمَعٌ اِسْتَمِعْ لَا تَسْتَمِعْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১০</span>
+          <span class="sarf-root ar">مَادَّة: (س - م - ع)</span>
+          <span class="sarf-bab ar">اِفْتَعَلَ يَفْتَعِلُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أَسْتَمِعُ</div>
+            <div class="sarf-bn">আমি শুনি <small>(বাব ইফতি'আল • মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">اِسْتَمَعَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَسْتَمِعُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">اِسْتِمَاعًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">مُسْتَمِعٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مُسْتَمَعٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِسْتَمِعْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَسْتَمِعْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أُمَارِسُ আমি অনুশীলন করি م - ر - س فَاعَلَ يُفَاعِلُ مَارَسَ يُمَارِسُ مُمَارَسَةً مُمَارِسٌ مُمَارَسٌ مَارِسْ لَا تُمَارِسْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১১</span>
+          <span class="sarf-root ar">مَادَّة: (م - ر - س)</span>
+          <span class="sarf-bab ar">فَاعَلَ يُفَاعِلُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أُمَارِسُ</div>
+            <div class="sarf-bn">আমি অনুশীলন করি <small>(বাব মুফা'আলাহ • মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">مَارَسَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يُمَارِسُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">مُمَارَسَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">مُمَارِسٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مُمَارَسٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">مَارِسْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تُمَارِسْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أَدْرُسُ আমি পড়াশোনা করি د - ر - س نَصَرَ يَنْصُرُ دَرَسَ يَدْرُسُ دِرَاسَةً دَارِسٌ مَدْرُوسٌ اُدْرُسْ لَا تَدْرُسْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১২</span>
+          <span class="sarf-root ar">مَادَّة: (د - ر - س)</span>
+          <span class="sarf-bab ar">نَصَرَ يَنْصُرُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أَدْرُسُ</div>
+            <div class="sarf-bn">আমি পড়াশোনা করি <small>(মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">دَرَسَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَدْرُسُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">دِرَاسَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">دَارِسٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَدْرُوسٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اُدْرُسْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَدْرُسْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="أُرَاجِعُ আমি পুনরায় পড়ি ر - ج - ع فَاعَلَ يُفَاعِلُ رَاجَعَ يُرَاجِعُ مُرَاجَعَةً مُرَاجِعٌ مُرَاجَعٌ رَاجِعْ لَا تُرَاجِعْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১৩</span>
+          <span class="sarf-root ar">مَادَّة: (ر - ج - ع)</span>
+          <span class="sarf-bab ar">فَاعَلَ يُفَاعِلُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">أُرَاجِعُ</div>
+            <div class="sarf-bn">আমি পুনরায় পড়ি <small>(বাব মুফা'আলাহ • মুদারি ওয়াহিদ মুতাকাল্লিম)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">رَاجَعَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يُرَاجِعُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">مُرَاجَعَةً</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">مُرَاجِعٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مُرَاجَعٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">رَاجِعْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تُرَاجِعْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="اجْتَهِدُوا তোমরা পরিশ্রম করো ج - هـ - د اِفْتَعَلَ يَفْتَعِلُ اِجْتَهَدَ يَجْتَهِدُ اِجْتِهَادًا مُجْتَهِدٌ مُجْتَهَدٌ اِجْتَهِدْ لَا تَجْتَهِدْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১৪</span>
+          <span class="sarf-root ar">مَادَّة: (ج - هـ - د)</span>
+          <span class="sarf-bab ar">اِفْتَعَلَ يَفْتَعِلُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">اجْتَهِدُوا</div>
+            <div class="sarf-bn">তোমরা পরিশ্রম করো <small>(বাব ইফতি'আল • আমর জাম' মুজাক্কার মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">اِجْتَهَدَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَجْتَهِدُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">اِجْتِهَادًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">مُجْتَهِدٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مُجْتَهَدٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِجْتَهِدْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَجْتَهِدْ</b></div>
+        </div>
+      </div>
+    
+      <div class="sarf-card" data-search="احْفَظُوا তোমরা মুখস্থ করো ح - ف - ظ فَتَحَ يَفْتَحُ حَفِظَ يَحْفَظُ حِفْظًا حَافِظٌ مَحْفُوظٌ اِحْفَظْ لَا تَحْفَظْ">
+        <div class="sarf-card-top">
+          <span class="v-idx">১৫</span>
+          <span class="sarf-root ar">مَادَّة: (ح - ف - ظ)</span>
+          <span class="sarf-bab ar">فَتَحَ يَفْتَحُ</span>
+        </div>
+        <div class="sarf-main-row">
+          <div>
+            <div class="sarf-verb ar">احْفَظُوا</div>
+            <div class="sarf-bn">তোমরা মুখস্থ করো <small>(আমর জাম' মুজাক্কার মুখাতাব)</small></div>
+          </div>
+        </div>
+        <div class="sarf-grid">
+          <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">حَفِظَ</b></div>
+          <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">يَحْفَظُ</b></div>
+          <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">حِفْظًا</b></div>
+          <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">حَافِظٌ</b></div>
+          <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">مَحْفُوظٌ</b></div>
+          <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">اِحْفَظْ</b></div>
+          <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">لَا تَحْفَظْ</b></div>
+        </div>
+      </div>
+    
+      </div>
+    </section>
+
+    <section id="secQuiz" class="sec-panel">
+      <div class="vq-top">
+        <div>
+          <h2 class="vq-title">সংলাপ ২ — ভার্ব ও সরফ সগির কুইজ</h2>
+          <p class="vq-sub">মাজি, মাসদার ও আমর যাচাইয়ের ৪৫টি প্রশ্ন। উত্তর বাছাই করে নিচে স্কোর দেখুন।</p>
+        </div>
+        <div class="vq-score-pill" id="vqScorePill">স্কোর: ০ / ৪৫</div>
+      </div>
+
+      <div class="vq-list" id="vqList"></div>
+
+      <div class="vq-actions">
+        <button type="button" id="vqCheckBtn">ফলাফল ও স্কোর দেখুন</button>
+        <button type="button" id="vqResetBtn" class="alt">আবার শুরু করুন</button>
+      </div>
+      <div id="vqSummary" class="vq-summary"></div>
     </section>
 
     <div class="page-nav-bottom">
       <a href="dialogue_2_nouns.html" class="alt">← নাউন তালিকা (اِسْمٌ)</a>
       <a href="dialogue_2.html">সংলাপ ২-এ ফিরুন →</a>
     </div>
-
   </div>
-  
+
   <script>
   (function(){
+    const bd = "০১২৩৪৫৬৭৮৯";
+    const toBn = n => String(n).replace(/[0-9]/g, d => bd[d]);
+
+    const tabBtns = Array.from(document.querySelectorAll(".view-switch button"));
+    const panels = Array.from(document.querySelectorAll(".sec-panel"));
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.sec;
+        tabBtns.forEach(b => b.classList.toggle("on", b === btn));
+        panels.forEach(p => p.classList.toggle("active", p.id === targetId));
+      });
+    });
+
     const grid = document.getElementById("vocabGrid");
     const bBoth = document.getElementById("btnBoth");
     const bOnlyAr = document.getElementById("btnOnlyAr");
     const bOnlyBn = document.getElementById("btnOnlyBn");
-    const input = document.getElementById("vocabSearch");
     const cards = Array.from(grid.querySelectorAll(".v-card"));
-    const countEl = document.getElementById("vocabCount");
-    const label = countEl.textContent.split(":")[0];
-    const bd = "০১২৩৪৫৬৭৮৯";
-    const toBn = n => String(n).replace(/[0-9]/g, d => bd[d]);
 
     function setMode(mode, btn){
       grid.classList.remove("hide-bn", "hide-ar");
@@ -226,7 +613,6 @@
     bOnlyAr.onclick = () => setMode("ar", bOnlyAr);
     bOnlyBn.onclick = () => setMode("bn", bOnlyBn);
 
-    // লুকানো অবস্থায় যেকোনো কার্ডে ক্লিক করলে উত্তর দেখা যাবে / আবার লুকানো যাবে
     cards.forEach(card => {
       card.addEventListener("click", function(){
         if(grid.classList.contains("hide-bn") || grid.classList.contains("hide-ar")){
@@ -235,16 +621,117 @@
       });
     });
 
-    input.addEventListener("input", function(){
+    const vSearch = document.getElementById("vocabSearch");
+    const vCount = document.getElementById("vocabCount");
+    vSearch.addEventListener("input", function(){
       const q = this.value.trim().toLowerCase();
-      let visible = 0;
+      let vis = 0;
       cards.forEach(c => {
-        const match = !q || c.dataset.search.toLowerCase().includes(q);
-        c.style.display = match ? "" : "none";
-        if(match) visible++;
+        const ok = !q || c.dataset.search.toLowerCase().includes(q);
+        c.style.display = ok ? "" : "none";
+        if(ok) vis++;
       });
-      countEl.textContent = `${label}: ${toBn(visible)}টি`;
+      vCount.textContent = `মোট ভার্ব: ${toBn(vis)}টি`;
     });
+
+    const sSearch = document.getElementById("sarfSearch");
+    const sCards = Array.from(document.querySelectorAll("#sarfList .sarf-card"));
+    const sCount = document.getElementById("sarfCount");
+    sSearch.addEventListener("input", function(){
+      const q = this.value.trim().toLowerCase();
+      let vis = 0;
+      sCards.forEach(c => {
+        const ok = !q || c.dataset.search.toLowerCase().includes(q);
+        c.style.display = ok ? "" : "none";
+        if(ok) vis++;
+      });
+      sCount.textContent = `সরফ সগির: ${toBn(vis)}টি ভার্ব`;
+    });
+
+    const QUIZ_DATA = [{"promptAr": "تَدْخُلُونَ", "promptBn": "সংলাপের ভার্ব: «তোমরা প্রবেশ করো» (মুদারি জাম' মুজাক্কার মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["دَخَلَ", "يَدْخُلُ", "اُدْخُلْ"], "answer": 1, "explain": "মূল ধাতু (د - خ - ل) থেকে ফাইল মা-দি হলো «دَخَلَ» এবং মুদারি «يَدْخُلُ»।"}, {"promptAr": "دَخَلَ • (د - خ - ل)", "promptBn": "অর্থ: তোমরা প্রবেশ করো • বাব: نَصَرَ يَنْصُرُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["دَاخِلٌ", "دُخُولًا", "مَدْخُولٌ"], "answer": 2, "explain": "«دَخَلَ»-এর মাসদার হলো «دُخُولًا» (ইসমে ফায়েল: دَاخِلٌ, ইসমে মাফ'উল: مَدْخُولٌ)।"}, {"promptAr": "تَدْخُلُونَ", "promptBn": "মূল ধাতু: (د - خ - ل) • অর্থ: তোমরা প্রবেশ করো", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَدْخُلْ", "دَاخِلٌ", "اُدْخُلْ"], "answer": 3, "explain": "সঠিক আমর হলো «اُدْخُلْ» এবং নাহি হলো «لَا تَدْخُلْ»।"}, {"promptAr": "تَبْدَأُ", "promptBn": "সংলাপের ভার্ব: «শুরু হয়» (মুদারি ওয়াহিদ মুয়ান্নাস গায়িব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["بَدَأَ", "يَبْدَأُ", "اِبْدَأْ"], "answer": 1, "explain": "মূল ধাতু (ب - د - أ) থেকে ফাইল মা-দি হলো «بَدَأَ» এবং মুদারি «يَبْدَأُ»।"}, {"promptAr": "بَدَأَ • (ب - د - أ)", "promptBn": "অর্থ: শুরু হয় • বাব: فَتَحَ يَفْتَحُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["بَادِئٌ", "بَدْءًا", "مَبْدُوءٌ"], "answer": 2, "explain": "«بَدَأَ»-এর মাসদার হলো «بَدْءًا» (ইসমে ফায়েল: بَادِئٌ, ইসমে মাফ'উল: مَبْدُوءٌ)।"}, {"promptAr": "تَبْدَأُ", "promptBn": "মূল ধাতু: (ب - د - أ) • অর্থ: শুরু হয়", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَبْدَأْ", "بَادِئٌ", "اِبْدَأْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِبْدَأْ» এবং নাহি হলো «لَا تَبْدَأْ»।"}, {"promptAr": "تَفْهَمُونَ", "promptBn": "সংলাপের ভার্ব: «তোমরা বোঝো» (মুদারি জাম' মুজাক্কার মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["فَهِمَ", "يَفْهَمُ", "اِفْهَمْ"], "answer": 1, "explain": "মূল ধাতু (ف - هـ - م) থেকে ফাইল মা-দি হলো «فَهِمَ» এবং মুদারি «يَفْهَمُ»।"}, {"promptAr": "فَهِمَ • (ف - هـ - م)", "promptBn": "অর্থ: তোমরা বোঝো • বাব: عَلِمَ يَعْلَمُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["فَاهِمٌ", "فَهْمًا", "مَفْهُومٌ"], "answer": 2, "explain": "«فَهِمَ»-এর মাসদার হলো «فَهْمًا» (ইসমে ফায়েল: فَاهِمٌ, ইসমে মাফ'উল: مَفْهُومٌ)।"}, {"promptAr": "تَفْهَمُونَ", "promptBn": "মূল ধাতু: (ف - هـ - م) • অর্থ: তোমরা বোঝো", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَفْهَمْ", "فَاهِمٌ", "اِفْهَمْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِفْهَمْ» এবং নাহি হলো «لَا تَفْهَمْ»।"}, {"promptAr": "تَكْتُبُ", "promptBn": "সংলাপের ভার্ব: «তুমি লেখো» (মুদারি ওয়াহিদ মুজাক্কার মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["كَتَبَ", "يَكْتُبُ", "اُكْتُبْ"], "answer": 1, "explain": "মূল ধাতু (ك - ت - ب) থেকে ফাইল মা-দি হলো «كَتَبَ» এবং মুদারি «يَكْتُبُ»।"}, {"promptAr": "كَتَبَ • (ك - ت - ب)", "promptBn": "অর্থ: তুমি লেখো • বাব: نَصَرَ يَنْصُرُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["كَاتِبٌ", "كِتَابَةً", "مَكْتُوبٌ"], "answer": 2, "explain": "«كَتَبَ»-এর মাসদার হলো «كِتَابَةً» (ইসমে ফায়েল: كَاتِبٌ, ইসমে মাফ'উল: مَكْتُوبٌ)।"}, {"promptAr": "تَكْتُبُ", "promptBn": "মূল ধাতু: (ك - ت - ب) • অর্থ: তুমি লেখো", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَكْتُبْ", "كَاتِبٌ", "اُكْتُبْ"], "answer": 3, "explain": "সঠিক আমর হলো «اُكْتُبْ» এবং নাহি হলো «لَا تَكْتُبْ»।"}, {"promptAr": "أَكْتُبُ", "promptBn": "সংলাপের ভার্ব: «আমি লিখি» (মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["كَتَبَ", "يَكْتُبُ", "اُكْتُبْ"], "answer": 1, "explain": "মূল ধাতু (ك - ت - ب) থেকে ফাইল মা-দি হলো «كَتَبَ» এবং মুদারি «يَكْتُبُ»।"}, {"promptAr": "كَتَبَ • (ك - ت - ب)", "promptBn": "অর্থ: আমি লিখি • বাব: نَصَرَ يَنْصُرُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["كَاتِبٌ", "كِتَابَةً", "مَكْتُوبٌ"], "answer": 2, "explain": "«كَتَبَ»-এর মাসদার হলো «كِتَابَةً» (ইসমে ফায়েল: كَاتِبٌ, ইসমে মাফ'উল: مَكْتُوبٌ)।"}, {"promptAr": "أَكْتُبُ", "promptBn": "মূল ধাতু: (ك - ت - ب) • অর্থ: আমি লিখি", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَكْتُبْ", "كَاتِبٌ", "اُكْتُبْ"], "answer": 3, "explain": "সঠিক আমর হলো «اُكْتُبْ» এবং নাহি হলো «لَا تَكْتُبْ»।"}, {"promptAr": "تَقْرَئِينَ", "promptBn": "সংলাপের ভার্ব: «তুমি পড়ো (নারী)» (মুদারি ওয়াহিদ মুয়ান্নাস মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["قَرَأَ", "يَقْرَأُ", "اِقْرَأْ"], "answer": 1, "explain": "মূল ধাতু (ق - ر - أ) থেকে ফাইল মা-দি হলো «قَرَأَ» এবং মুদারি «يَقْرَأُ»।"}, {"promptAr": "قَرَأَ • (ق - ر - أ)", "promptBn": "অর্থ: তুমি পড়ো (নারী) • বাব: فَتَحَ يَفْتَحُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["قَارِئٌ", "قِرَاءَةً", "مَقْرُوءٌ"], "answer": 2, "explain": "«قَرَأَ»-এর মাসদার হলো «قِرَاءَةً» (ইসমে ফায়েল: قَارِئٌ, ইসমে মাফ'উল: مَقْرُوءٌ)।"}, {"promptAr": "تَقْرَئِينَ", "promptBn": "মূল ধাতু: (ق - ر - أ) • অর্থ: তুমি পড়ো (নারী)", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَقْرَأْ", "قَارِئٌ", "اِقْرَأْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِقْرَأْ» এবং নাহি হলো «لَا تَقْرَأْ»।"}, {"promptAr": "أَقْرَأُ", "promptBn": "সংলাপের ভার্ব: «আমি পড়ি» (মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["قَرَأَ", "يَقْرَأُ", "اِقْرَأْ"], "answer": 1, "explain": "মূল ধাতু (ق - ر - أ) থেকে ফাইল মা-দি হলো «قَرَأَ» এবং মুদারি «يَقْرَأُ»।"}, {"promptAr": "قَرَأَ • (ق - ر - أ)", "promptBn": "অর্থ: আমি পড়ি • বাব: فَتَحَ يَفْتَحُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["قَارِئٌ", "قِرَاءَةً", "مَقْرُوءٌ"], "answer": 2, "explain": "«قَرَأَ»-এর মাসদার হলো «قِرَاءَةً» (ইসমে ফায়েল: قَارِئٌ, ইসমে মাফ'উল: مَقْرُوءٌ)।"}, {"promptAr": "أَقْرَأُ", "promptBn": "মূল ধাতু: (ق - ر - أ) • অর্থ: আমি পড়ি", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَقْرَأْ", "قَارِئٌ", "اِقْرَأْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِقْرَأْ» এবং নাহি হলো «لَا تَقْرَأْ»।"}, {"promptAr": "تَذْهَبِينَ", "promptBn": "সংলাপের ভার্ব: «তুমি যাও (নারী)» (মুদারি ওয়াহিদ মুয়ান্নাস মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["ذَهَبَ", "يَذْهَبُ", "اِذْهَبْ"], "answer": 1, "explain": "মূল ধাতু (ذ - هـ - ب) থেকে ফাইল মা-দি হলো «ذَهَبَ» এবং মুদারি «يَذْهَبُ»।"}, {"promptAr": "ذَهَبَ • (ذ - هـ - ب)", "promptBn": "অর্থ: তুমি যাও (নারী) • বাব: فَتَحَ يَفْتَحُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["ذَاهِبٌ", "ذَهَابًا", "مَذْهُوبٌ إِلَيْهِ"], "answer": 2, "explain": "«ذَهَبَ»-এর মাসদার হলো «ذَهَابًا» (ইসমে ফায়েল: ذَاهِبٌ, ইসমে মাফ'উল: مَذْهُوبٌ إِلَيْهِ)।"}, {"promptAr": "تَذْهَبِينَ", "promptBn": "মূল ধাতু: (ذ - هـ - ب) • অর্থ: তুমি যাও (নারী)", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَذْهَبْ", "ذَاهِبٌ", "اِذْهَبْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِذْهَبْ» এবং নাহি হলো «لَا تَذْهَبْ»।"}, {"promptAr": "أَذْهَبُ", "promptBn": "সংলাপের ভার্ব: «আমি যাই» (মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["ذَهَبَ", "يَذْهَبُ", "اِذْهَبْ"], "answer": 1, "explain": "মূল ধাতু (ذ - هـ - ب) থেকে ফাইল মা-দি হলো «ذَهَبَ» এবং মুদারি «يَذْهَبُ»।"}, {"promptAr": "ذَهَبَ • (ذ - هـ - ب)", "promptBn": "অর্থ: আমি যাই • বাব: فَتَحَ يَفْتَحُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["ذَاهِبٌ", "ذَهَابًا", "مَذْهُوبٌ إِلَيْهِ"], "answer": 2, "explain": "«ذَهَبَ»-এর মাসদার হলো «ذَهَابًا» (ইসমে ফায়েল: ذَاهِبٌ, ইসমে মাফ'উল: مَذْهُوبٌ إِلَيْهِ)।"}, {"promptAr": "أَذْهَبُ", "promptBn": "মূল ধাতু: (ذ - هـ - ب) • অর্থ: আমি যাই", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَذْهَبْ", "ذَاهِبٌ", "اِذْهَبْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِذْهَبْ» এবং নাহি হলো «لَا تَذْهَبْ»।"}, {"promptAr": "أَسْتَمِعُ", "promptBn": "সংলাপের ভার্ব: «আমি শুনি» (বাব ইফতি'আল • মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["اِسْتَمَعَ", "يَسْتَمِعُ", "اِسْتَمِعْ"], "answer": 1, "explain": "মূল ধাতু (س - م - ع) থেকে ফাইল মা-দি হলো «اِسْتَمَعَ» এবং মুদারি «يَسْتَمِعُ»।"}, {"promptAr": "اِسْتَمَعَ • (س - م - ع)", "promptBn": "অর্থ: আমি শুনি • বাব: اِفْتَعَلَ يَفْتَعِلُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["مُسْتَمِعٌ", "اِسْتِمَاعًا", "مُسْتَمَعٌ"], "answer": 2, "explain": "«اِسْتَمَعَ»-এর মাসদার হলো «اِسْتِمَاعًا» (ইসমে ফায়েল: مُسْتَمِعٌ, ইসমে মাফ'উল: مُسْتَمَعٌ)।"}, {"promptAr": "أَسْتَمِعُ", "promptBn": "মূল ধাতু: (س - م - ع) • অর্থ: আমি শুনি", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَسْتَمِعْ", "مُسْتَمِعٌ", "اِسْتَمِعْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِسْتَمِعْ» এবং নাহি হলো «لَا تَسْتَمِعْ»।"}, {"promptAr": "أُمَارِسُ", "promptBn": "সংলাপের ভার্ব: «আমি অনুশীলন করি» (বাব মুফা'আলাহ • মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["مَارَسَ", "يُمَارِسُ", "مَارِسْ"], "answer": 1, "explain": "মূল ধাতু (م - ر - س) থেকে ফাইল মা-দি হলো «مَارَسَ» এবং মুদারি «يُمَارِسُ»।"}, {"promptAr": "مَارَسَ • (م - ر - س)", "promptBn": "অর্থ: আমি অনুশীলন করি • বাব: فَاعَلَ يُفَاعِلُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["مُمَارِسٌ", "مُمَارَسَةً", "مُمَارَسٌ"], "answer": 2, "explain": "«مَارَسَ»-এর মাসদার হলো «مُمَارَسَةً» (ইসমে ফায়েল: مُمَارِسٌ, ইসমে মাফ'উল: مُمَارَسٌ)।"}, {"promptAr": "أُمَارِسُ", "promptBn": "মূল ধাতু: (م - ر - س) • অর্থ: আমি অনুশীলন করি", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تُمَارِسْ", "مُمَارِسٌ", "مَارِسْ"], "answer": 3, "explain": "সঠিক আমর হলো «مَارِسْ» এবং নাহি হলো «لَا تُمَارِسْ»।"}, {"promptAr": "أَدْرُسُ", "promptBn": "সংলাপের ভার্ব: «আমি পড়াশোনা করি» (মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["دَرَسَ", "يَدْرُسُ", "اُدْرُسْ"], "answer": 1, "explain": "মূল ধাতু (د - ر - س) থেকে ফাইল মা-দি হলো «دَرَسَ» এবং মুদারি «يَدْرُسُ»।"}, {"promptAr": "دَرَسَ • (د - ر - س)", "promptBn": "অর্থ: আমি পড়াশোনা করি • বাব: نَصَرَ يَنْصُرُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["دَارِسٌ", "دِرَاسَةً", "مَدْرُوسٌ"], "answer": 2, "explain": "«دَرَسَ»-এর মাসদার হলো «دِرَاسَةً» (ইসমে ফায়েল: دَارِسٌ, ইসমে মাফ'উল: مَدْرُوسٌ)।"}, {"promptAr": "أَدْرُسُ", "promptBn": "মূল ধাতু: (د - ر - س) • অর্থ: আমি পড়াশোনা করি", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَدْرُسْ", "دَارِسٌ", "اُدْرُسْ"], "answer": 3, "explain": "সঠিক আমর হলো «اُدْرُسْ» এবং নাহি হলো «لَا تَدْرُسْ»।"}, {"promptAr": "أُرَاجِعُ", "promptBn": "সংলাপের ভার্ব: «আমি পুনরায় পড়ি» (বাব মুফা'আলাহ • মুদারি ওয়াহিদ মুতাকাল্লিম)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["رَاجَعَ", "يُرَاجِعُ", "رَاجِعْ"], "answer": 1, "explain": "মূল ধাতু (ر - ج - ع) থেকে ফাইল মা-দি হলো «رَاجَعَ» এবং মুদারি «يُرَاجِعُ»।"}, {"promptAr": "رَاجَعَ • (ر - ج - ع)", "promptBn": "অর্থ: আমি পুনরায় পড়ি • বাব: فَاعَلَ يُفَاعِلُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["مُرَاجِعٌ", "مُرَاجَعَةً", "مُرَاجَعٌ"], "answer": 2, "explain": "«رَاجَعَ»-এর মাসদার হলো «مُرَاجَعَةً» (ইসমে ফায়েল: مُرَاجِعٌ, ইসমে মাফ'উল: مُرَاجَعٌ)।"}, {"promptAr": "أُرَاجِعُ", "promptBn": "মূল ধাতু: (ر - ج - ع) • অর্থ: আমি পুনরায় পড়ি", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تُرَاجِعْ", "مُرَاجِعٌ", "رَاجِعْ"], "answer": 3, "explain": "সঠিক আমর হলো «رَاجِعْ» এবং নাহি হলো «لَا تُرَاجِعْ»।"}, {"promptAr": "اجْتَهِدُوا", "promptBn": "সংলাপের ভার্ব: «তোমরা পরিশ্রম করো» (বাব ইফতি'আল • আমর জাম' মুজাক্কার মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["اِجْتَهَدَ", "يَجْتَهِدُ", "اِجْتَهِدْ"], "answer": 1, "explain": "মূল ধাতু (ج - هـ - د) থেকে ফাইল মা-দি হলো «اِجْتَهَدَ» এবং মুদারি «يَجْتَهِدُ»।"}, {"promptAr": "اِجْتَهَدَ • (ج - هـ - د)", "promptBn": "অর্থ: তোমরা পরিশ্রম করো • বাব: اِفْتَعَلَ يَفْتَعِلُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["مُجْتَهِدٌ", "اِجْتِهَادًا", "مُجْتَهَدٌ"], "answer": 2, "explain": "«اِجْتَهَدَ»-এর মাসদার হলো «اِجْتِهَادًا» (ইসমে ফায়েল: مُجْتَهِدٌ, ইসমে মাফ'উল: مُجْتَهَدٌ)।"}, {"promptAr": "اجْتَهِدُوا", "promptBn": "মূল ধাতু: (ج - هـ - د) • অর্থ: তোমরা পরিশ্রম করো", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَجْتَهِدْ", "مُجْتَهِدٌ", "اِجْتَهِدْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِجْتَهِدْ» এবং নাহি হলো «لَا تَجْتَهِدْ»।"}, {"promptAr": "احْفَظُوا", "promptBn": "সংলাপের ভার্ব: «তোমরা মুখস্থ করো» (আমর জাম' মুজাক্কার মুখাতাব)", "ask": "এই ভার্বটির সঠিক ফাইল মা-দি (فِعْلٌ مَاضٍ) কোনটি?", "options": ["حَفِظَ", "يَحْفَظُ", "اِحْفَظْ"], "answer": 1, "explain": "মূল ধাতু (ح - ف - ظ) থেকে ফাইল মা-দি হলো «حَفِظَ» এবং মুদারি «يَحْفَظُ»।"}, {"promptAr": "حَفِظَ • (ح - ف - ظ)", "promptBn": "অর্থ: তোমরা মুখস্থ করো • বাব: فَتَحَ يَفْتَحُ", "ask": "এই ক্রিয়ার সঠিক মাসদার (مَصْدَرٌ) কোনটি?", "options": ["حَافِظٌ", "حِفْظًا", "مَحْفُوظٌ"], "answer": 2, "explain": "«حَفِظَ»-এর মাসদার হলো «حِفْظًا» (ইসমে ফায়েল: حَافِظٌ, ইসমে মাফ'উল: مَحْفُوظٌ)।"}, {"promptAr": "احْفَظُوا", "promptBn": "মূল ধাতু: (ح - ف - ظ) • অর্থ: তোমরা মুখস্থ করো", "ask": "এই ক্রিয়ার সঠিক আমর (أَمْرٌ) রূপ কোনটি?", "options": ["لَا تَحْفَظْ", "حَافِظٌ", "اِحْفَظْ"], "answer": 3, "explain": "সঠিক আমর হলো «اِحْفَظْ» এবং নাহি হলো «لَا تَحْفَظْ»।"}];
+    const vqList = document.getElementById("vqList");
+    const selected = new Array(QUIZ_DATA.length).fill(null);
+
+    function renderQuiz(){
+      vqList.innerHTML = "";
+      QUIZ_DATA.forEach((item, idx) => {
+        const box = document.createElement("article");
+        box.className = "vq-card";
+        box.dataset.qidx = idx;
+
+        const optsHtml = item.options.map((opt, oIdx) => {
+          const optNum = oIdx + 1;
+          const isSel = selected[idx] === optNum ? "sel" : "";
+          return `<button type="button" class="vq-opt ${isSel}" data-q="${idx}" data-o="${optNum}"><i>${toBn(optNum)}</i><span class="ar">${opt}</span></button>`;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="vq-head">
+            <span class="v-idx">${toBn(idx + 1)}</span>
+            <span class="vq-prompt-ar ar">${item.promptAr}</span>
+          </div>
+          <div class="vq-prompt-bn">${item.promptBn}</div>
+          <div class="vq-ask">${item.ask}</div>
+          <div class="vq-opts">${optsHtml}</div>
+          <div class="vq-fb" id="vqFb${idx}"></div>
+        `;
+        vqList.appendChild(box);
+      });
+
+      vqList.querySelectorAll(".vq-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          selected[qIdx] = oIdx;
+          const card = vqList.querySelector(`.vq-card[data-qidx="${qIdx}"]`);
+          card.querySelectorAll(".vq-opt").forEach(b => b.classList.toggle("sel", Number(b.dataset.o) === oIdx));
+          card.classList.remove("ok", "bad");
+          document.getElementById(`vqFb${qIdx}`).textContent = "";
+        });
+      });
+    }
+
+    document.getElementById("vqCheckBtn").addEventListener("click", () => {
+      let correct = 0;
+      QUIZ_DATA.forEach((item, idx) => {
+        const card = vqList.querySelector(`.vq-card[data-qidx="${idx}"]`);
+        const fb = document.getElementById(`vqFb${idx}`);
+        const opts = card.querySelectorAll(".vq-opt");
+        opts.forEach(b => b.classList.remove("right", "wrong"));
+
+        const ans = item.answer;
+        const chosen = selected[idx];
+        opts[ans - 1].classList.add("right");
+
+        if(chosen === ans){
+          correct++;
+          card.classList.add("ok");
+          card.classList.remove("bad");
+          fb.className = "vq-fb ok";
+          fb.textContent = `✔ সঠিক! ${item.explain}`;
+        } else {
+          card.classList.add("bad");
+          card.classList.remove("ok");
+          if(chosen) opts[chosen - 1].classList.add("wrong");
+          fb.className = "vq-fb bad";
+          fb.textContent = `✘ সঠিক উত্তর: ${toBn(ans)} (${item.options[ans - 1]}) — ${item.explain}`;
+        }
+      });
+
+      const pct = Math.round((correct / QUIZ_DATA.length) * 100);
+      document.getElementById("vqScorePill").textContent = `স্কোর: ${toBn(correct)} / ${toBn(QUIZ_DATA.length)}`;
+      document.getElementById("vqSummary").innerHTML = `<div class="vq-result-banner">আপনার স্কোর: <b>${toBn(correct)} / ${toBn(QUIZ_DATA.length)}</b> (${toBn(pct)}%)</div>`;
+      document.getElementById("vqSummary").scrollIntoView({behavior: "smooth", block: "nearest"});
+    });
+
+    document.getElementById("vqResetBtn").addEventListener("click", () => {
+      for(let i = 0; i < selected.length; i++) selected[i] = null;
+      document.getElementById("vqSummary").innerHTML = "";
+      document.getElementById("vqScorePill").textContent = `স্কোর: ০ / ${toBn(QUIZ_DATA.length)}`;
+      renderQuiz();
+    });
+
+    renderQuiz();
   })();
   </script>
 
