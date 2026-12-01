@@ -23,10 +23,16 @@
       <div>
         <span class="dlg-badge">সংলাপ ২ • ক্রিয়াপদ</span>
         <h1>ব্যবহৃত ভার্ব তালিকা (ক্রিয়া)</h1>
-        <p>সংলাপ ২ (স্কুল, ক্লাস ও পড়াশোনা)-এ ব্যবহৃত আরবি ক্রিয়াপদ ও বাংলা অর্থ।</p>
+        <p>আরবি বা বাংলা যেকোনো একটি লুকিয়ে নিজে নিজে মুখস্থ যাচাই করুন—প্রয়োজনে কার্ডে ট্যাপ করলে উত্তর দেখা যাবে।</p>
       </div>
       <div class="dlg-hero-ar ar">قَائِمَةُ الْأَفْعَالِ</div>
     </header>
+
+    <div class="dlg-controls">
+      <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
+      <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
+      <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
+    </div>
 
     <div class="vocab-tools">
       <input type="search" id="vocabSearch" class="vocab-search" placeholder="বাংলা বা আরবি ক্রিয়া লিখে খুঁজুন...">
@@ -42,6 +48,7 @@
         </div>
         <div class="v-ar ar">تَدْخُلُونَ</div>
         <div class="v-bn">তোমরা প্রবেশ করো</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="تَبْدَأُ শুরু হয়">
@@ -51,6 +58,7 @@
         </div>
         <div class="v-ar ar">تَبْدَأُ</div>
         <div class="v-bn">শুরু হয়</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="تَفْهَمُونَ তোমরা বোঝো">
@@ -60,6 +68,7 @@
         </div>
         <div class="v-ar ar">تَفْهَمُونَ</div>
         <div class="v-bn">তোমরা বোঝো</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="تَكْتُبُ তুমি লেখো">
@@ -69,6 +78,7 @@
         </div>
         <div class="v-ar ar">تَكْتُبُ</div>
         <div class="v-bn">তুমি লেখো</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أَكْتُبُ আমি লিখি">
@@ -78,6 +88,7 @@
         </div>
         <div class="v-ar ar">أَكْتُبُ</div>
         <div class="v-bn">আমি লিখি</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="تَقْرَئِينَ তুমি পড়ো (নারী)">
@@ -87,6 +98,7 @@
         </div>
         <div class="v-ar ar">تَقْرَئِينَ</div>
         <div class="v-bn">তুমি পড়ো (নারী)</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أَقْرَأُ আমি পড়ি">
@@ -96,6 +108,7 @@
         </div>
         <div class="v-ar ar">أَقْرَأُ</div>
         <div class="v-bn">আমি পড়ি</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="تَذْهَبِينَ তুমি যাও (নারী)">
@@ -105,6 +118,7 @@
         </div>
         <div class="v-ar ar">تَذْهَبِينَ</div>
         <div class="v-bn">তুমি যাও (নারী)</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أَذْهَبُ আমি যাই">
@@ -114,6 +128,7 @@
         </div>
         <div class="v-ar ar">أَذْهَبُ</div>
         <div class="v-bn">আমি যাই</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أَسْتَمِعُ আমি শুনি">
@@ -123,6 +138,7 @@
         </div>
         <div class="v-ar ar">أَسْتَمِعُ</div>
         <div class="v-bn">আমি শুনি</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أُمَارِسُ আমি অনুশীলন করি">
@@ -132,6 +148,7 @@
         </div>
         <div class="v-ar ar">أُمَارِسُ</div>
         <div class="v-bn">আমি অনুশীলন করি</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أَدْرُسُ আমি পড়াশোনা করি">
@@ -141,6 +158,7 @@
         </div>
         <div class="v-ar ar">أَدْرُسُ</div>
         <div class="v-bn">আমি পড়াশোনা করি</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="أُرَاجِعُ আমি পুনরায় পড়ি">
@@ -150,6 +168,7 @@
         </div>
         <div class="v-ar ar">أُرَاجِعُ</div>
         <div class="v-bn">আমি পুনরায় পড়ি</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="اجْتَهِدُوا তোমরা পরিশ্রম করো">
@@ -159,6 +178,7 @@
         </div>
         <div class="v-ar ar">اجْتَهِدُوا</div>
         <div class="v-bn">তোমরা পরিশ্রম করো</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
       <div class="v-card verb-card" data-search="احْفَظُوا তোমরা মুখস্থ করো">
@@ -168,6 +188,7 @@
         </div>
         <div class="v-ar ar">احْفَظُوا</div>
         <div class="v-bn">তোমরা মুখস্থ করো</div>
+        <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
       </div>
     
     </section>
@@ -181,12 +202,39 @@
   
   <script>
   (function(){
+    const grid = document.getElementById("vocabGrid");
+    const bBoth = document.getElementById("btnBoth");
+    const bOnlyAr = document.getElementById("btnOnlyAr");
+    const bOnlyBn = document.getElementById("btnOnlyBn");
     const input = document.getElementById("vocabSearch");
-    const cards = Array.from(document.querySelectorAll("#vocabGrid .v-card"));
+    const cards = Array.from(grid.querySelectorAll(".v-card"));
     const countEl = document.getElementById("vocabCount");
     const label = countEl.textContent.split(":")[0];
     const bd = "০১২৩৪৫৬৭৮৯";
     const toBn = n => String(n).replace(/[0-9]/g, d => bd[d]);
+
+    function setMode(mode, btn){
+      grid.classList.remove("hide-bn", "hide-ar");
+      cards.forEach(c => c.classList.remove("revealed"));
+      [bBoth, bOnlyAr, bOnlyBn].forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      if(mode === "ar") grid.classList.add("hide-bn");
+      if(mode === "bn") grid.classList.add("hide-ar");
+    }
+
+    bBoth.onclick = () => setMode("both", bBoth);
+    bOnlyAr.onclick = () => setMode("ar", bOnlyAr);
+    bOnlyBn.onclick = () => setMode("bn", bOnlyBn);
+
+    // লুকানো অবস্থায় যেকোনো কার্ডে ক্লিক করলে উত্তর দেখা যাবে / আবার লুকানো যাবে
+    cards.forEach(card => {
+      card.addEventListener("click", function(){
+        if(grid.classList.contains("hide-bn") || grid.classList.contains("hide-ar")){
+          this.classList.toggle("revealed");
+        }
+      });
+    });
+
     input.addEventListener("input", function(){
       const q = this.value.trim().toLowerCase();
       let visible = 0;
