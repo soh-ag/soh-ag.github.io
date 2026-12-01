@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", function () {
           <a href="irab_quiz.html">ই'রাব কুইজ</a>
           <a href="kataba_quiz.html">কা-তা-বা কুইজ</a>
           <a href="sarf_quiz_2.html">সরফ কুইজ ২</a>
+          <a href="dialogue_2.html">সংলাপ ২</a>
+          <a href="dialogue_2_nouns.html">নাউন (اسم)</a>
+          <a href="dialogue_2_verbs.html">ভার্ব (فعل)</a>
           <a href="teacher_results.html" class="nav-teacher">শিক্ষক ফলাফল</a>
         </div>
       </div>
