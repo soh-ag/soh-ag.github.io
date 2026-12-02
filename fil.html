@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফি'ল ও কুইজ — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script src="font-scale.js"></script>
+</head>
+<body>
+  <div class="dlg-wrap" id="app">
+    <div class="sub-tabs" id="subTabs"></div>
+
+    <header class="dlg-hero">
+      <div>
+        <span class="dlg-badge" id="heroBadge">ফি'ল ও সরফ (فِعْلٌ وَصَرْفٌ)</span>
+        <h1 id="heroTitle">ফি'ল ডিকশনারি, সরফ সগির ও কুইজ</h1>
+        <p id="heroSub">যেকোনো ফি'ল কার্ডে ক্লিক করে তার মূল ধাতু, বাব ও সরফ সগির রূপ দেখুন।</p>
+      </div>
+      <div class="dlg-hero-ar ar" id="heroAr">الْأَفْعَالُ</div>
+    </header>
+
+    <div class="view-switch">
+      <button type="button" id="tabDict" class="on">ফি'ল ও সরফ সগির</button>
+      <button type="button" id="tabQuiz">ফি'ল কুইজ</button>
+    </div>
+
+    <div id="contentArea"></div>
+    <div class="page-nav-bottom" id="bottomNav"></div>
+  </div>
+
+  <script>
+  (async function () {
+    const bd = "০১২৩৪৫৬৭৮৯";
+    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id") || "family-home";
+    const initialTab = params.get("tab") === "quiz" ? "quiz" : "dict";
+
+    const res = await fetch(`data/${encodeURIComponent(id)}.json`, { cache: "no-store" });
+    const data = await res.json();
+
+    document.getElementById("heroTitle").textContent = `${data.titleBn || "সংলাপ"} — ফি'ল ও কুইজ`;
+    document.getElementById("heroSub").textContent = `মোট ফি'ল: ${toBn((data.verbs || []).length)}টি • মোট কুইজ প্রশ্ন: ${toBn((data.verbQuiz || []).length)}টি`;
+    document.title = `${data.titleBn || "সংলাপ"} — ফি'ল ও কুইজ`;
+
+    document.getElementById("subTabs").innerHTML = `
+      <a href="viewer.html?type=dialogue&id=${encodeURIComponent(id)}">সংলাপ</a>
+      <a href="ism.html?id=${encodeURIComponent(id)}">ইসম ও কুইজ</a>
+      <a href="fil.html?id=${encodeURIComponent(id)}" class="cur">ফি'ল ও কুইজ</a>
+      <a href="quizzes.html?id=${encodeURIComponent(id)}">সকল কুইজ</a>
+    `;
+
+    const tabDict = document.getElementById("tabDict");
+    const tabQuiz = document.getElementById("tabQuiz");
+    const contentArea = document.getElementById("contentArea");
+
+    const BM_KEY = "irab_bookmarks_fil_v1";
+    function getBookmarks() {
+      try { return JSON.parse(localStorage.getItem(BM_KEY) || "[]"); } catch { return []; }
+    }
+    function toggleBookmark(key) {
+      const list = getBookmarks();
+      const idx = list.indexOf(key);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(key);
+      localStorage.setItem(BM_KEY, JSON.stringify(list));
+    }
+
+    function renderDictionary() {
+      tabDict.classList.add("on");
+      tabQuiz.classList.remove("on");
+
+      contentArea.innerHTML = `
+        <div class="ism-fil-toolbar">
+          <input type="search" id="filSearch" class="ism-fil-search" placeholder="ফি'ল, অর্থ, মূল ধাতু বা বাব দিয়ে খুঁজুন...">
+          <button type="button" class="teacher-btn" id="expandAllSarf">সব সরফ সগির খুলুন</button>
+        </div>
+        <div class="dict-grid" id="filGrid"></div>
+      `;
+
+      const searchInput = document.getElementById("filSearch");
+      const grid = document.getElementById("filGrid");
+      const expandAllBtn = document.getElementById("expandAllSarf");
+      let allExpanded = false;
+
+      function drawVerbs(query = "") {
+        const q = query.trim().toLowerCase();
+        const saved = getBookmarks();
+        const list = (data.verbs || []).map((v, idx) => ({ v, idx })).filter(({ v }) => {
+          if (!q) return true;
+          const hay = [v.ar, v.bn, v.root, v.bab, v.madi, v.mudari, v.masdar, v.amr, v.note].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="panel"><p class="msg">কোনো ফি'ল পাওয়া যায়নি।</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(({ v, idx }) => {
+          const bmId = `${id}:fil:${idx}`;
+          const isSaved = saved.includes(bmId);
+          const openClass = allExpanded ? "open" : "";
+          return `
+            <article class="word-card">
+              <div class="word-card-top">
+                <div>
+                  <div class="word-ar-main ar">${v.ar}</div>
+                  <div class="word-bn-main">${v.bn}</div>
+                </div>
+                <button type="button" class="bm-btn ${isSaved ? "saved" : ""}" data-bm="${bmId}">${isSaved ? "★ সংরক্ষিত" : "☆ সেভ"}</button>
+              </div>
+              ${v.note ? `<div class="meaning-pills"><span class="meaning-pill">${v.note}</span></div>` : ""}
+              ${v.exampleAr ? `
+                <div class="word-example">
+                  <div class="word-example-ar ar">${v.exampleAr}</div>
+                  <div class="word-example-bn">${v.exampleBn || ""}</div>
+                </div>
+              ` : ""}
+              <button type="button" class="sarf-toggle-btn" data-sarf-btn="${idx}">
+                <span>সরফ সগির (الصَّرْفُ الصَّغِيرُ)</span>
+                <span>${allExpanded ? "▲" : "▼"}</span>
+              </button>
+              <div class="sarf-panel ${openClass}" id="sarfPanel_${idx}">
+                <div class="sarf-meta">
+                  ${v.root ? `<span class="sarf-badge">মূল ধাতু: <b class="ar">${v.root}</b></span>` : ""}
+                  ${v.bab ? `<span class="sarf-badge">বাব: <b class="ar">${v.bab}</b></span>` : ""}
+                </div>
+                <table class="sarf-table">
+                  <tbody>
+                    <tr><th>মাদী (فِعْلٌ مَاضٍ)</th><td class="ar">${v.madi || "—"}</td></tr>
+                    <tr><th>মুদারি (فِعْلٌ مُضَارِعٌ)</th><td class="ar">${v.mudari || "—"}</td></tr>
+                    <tr><th>মাসদার (مَصْدَرٌ)</th><td class="ar">${v.masdar || "—"}</td></tr>
+                    <tr><th>ইসমে ফায়িল (اِسْمُ فَاعِلٍ)</th><td class="ar">${v.fail || "—"}</td></tr>
+                    <tr><th>ইসমে মাফ'উল (اِسْمُ مَفْعُولٍ)</th><td class="ar">${v.maful || "—"}</td></tr>
+                    <tr><th>আমর (فِعْلُ أَمْرٍ)</th><td class="ar">${v.amr || "—"}</td></tr>
+                    <tr><th>নাহী (فِعْلُ نَهْيٍ)</th><td class="ar">${v.nahi || "—"}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-bm]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleBookmark(btn.dataset.bm);
+            drawVerbs(searchInput.value);
+          });
+        });
+
+        grid.querySelectorAll("[data-sarf-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetIdx = btn.dataset.sarfBtn;
+            const panel = document.getElementById(`sarfPanel_${targetIdx}`);
+            if (!panel) return;
+            const willOpen = !panel.classList.contains("open");
+            panel.classList.toggle("open", willOpen);
+            btn.querySelector("span:last-child").textContent = willOpen ? "▲" : "▼";
+          });
+        });
+      }
+
+      expandAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        expandAllBtn.textContent = allExpanded ? "সব সরফ সগির বন্ধ করুন" : "সব সরফ সগির খুলুন";
+        drawVerbs(searchInput.value);
+      });
+
+      searchInput.addEventListener("input", () => drawVerbs(searchInput.value));
+      drawVerbs("");
+    }
+
+    function renderQuiz() {
+      tabQuiz.classList.add("on");
+      tabDict.classList.remove("on");
+
+      const questions = data.verbQuiz || [];
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+
+      function saveScore() {
+        try {
+          const prev = JSON.parse(localStorage.getItem("irab_quiz_scores_v1") || "[]");
+          prev.unshift({
+            quiz: `${data.titleBn || id} — ফি'ল কুইজ`,
+            score,
+            total: questions.length,
+            date: new Date().toISOString()
+          });
+          localStorage.setItem("irab_quiz_scores_v1", JSON.stringify(prev.slice(0, 50)));
+        } catch {}
+      }
+
+      function drawQ() {
+        if (!questions.length) {
+          contentArea.innerHTML = `<div class="panel"><p class="msg">এই সংলাপের জন্য ফি'ল কুইজ প্রশ্ন নেই।</p></div>`;
+          return;
+        }
+        if (idx >= questions.length) {
+          saveScore();
+          contentArea.innerHTML = `
+            <div class="quiz-box-card" style="text-align:center">
+              <h2>ফি'ল কুইজ সম্পন্ন হয়েছে!</h2>
+              <p style="font-size:1.25em;margin:12px 0">আপনার স্কোর: <b>${toBn(score)}</b> / <b>${toBn(questions.length)}</b></p>
+              <button type="button" class="teacher-btn" id="restartFilQuiz">আবার কুইজ দিন</button>
+            </div>
+          `;
+          document.getElementById("restartFilQuiz").onclick = () => {
+            idx = 0; score = 0; answered = false; drawQ();
+          };
+          return;
+        }
+
+        const q = questions[idx];
+        answered = false;
+
+        contentArea.innerHTML = `
+          <div class="quiz-box-card">
+            <div style="display:flex;justify-content:space-between;font-size:0.92em;color:#475569">
+              <span>প্রশ্ন ${toBn(idx + 1)} / ${toBn(questions.length)}</span>
+              <span>স্কোর: ${toBn(score)}</span>
+            </div>
+            <div class="q-prompt-ar ar">${q.promptAr}</div>
+            <div class="q-prompt-bn">${q.promptBn || ""}</div>
+            <div class="q-ask">${q.ask}</div>
+            <div class="q-options" id="qOpts">
+              ${(q.options || []).map((opt, i) => `<button type="button" class="q-opt-btn ar" data-opt="${i + 1}">${opt}</button>`).join("")}
+            </div>
+            <div id="qFeedback"></div>
+            <div style="margin-top:16px;text-align:end">
+              <button type="button" class="teacher-btn" id="nextQBtn" disabled>পরবর্তী প্রশ্ন →</button>
+            </div>
+          </div>
+        `;
+
+        const nextBtn = document.getElementById("nextQBtn");
+        const fb = document.getElementById("qFeedback");
+
+        document.querySelectorAll(".q-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            const chosen = Number(btn.dataset.opt);
+            const isRight = chosen === Number(q.answer);
+            if (isRight) {
+              score += 1;
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("wrong");
+              const rightBtn = document.querySelector(`.q-opt-btn[data-opt="${q.answer}"]`);
+              if (rightBtn) rightBtn.classList.add("correct");
+            }
+            document.querySelectorAll(".q-opt-btn").forEach((b) => (b.disabled = true));
+            fb.innerHTML = `<div class="q-explain"><b>${isRight ? "সঠিক!" : "ভুল হয়েছে।"}</b> ${q.explain || ""}</div>`;
+            nextBtn.disabled = false;
+          });
+        });
+
+        nextBtn.addEventListener("click", () => {
+          idx += 1;
+          drawQ();
+        });
+      }
+
+      drawQ();
+    }
+
+    tabDict.addEventListener("click", renderDictionary);
+    tabQuiz.addEventListener("click", renderQuiz);
+
+    if (initialTab === "quiz") renderQuiz();
+    else renderDictionary();
+
+    document.getElementById("bottomNav").innerHTML = `
+      <a href="ism.html?id=${encodeURIComponent(id)}" class="alt">← ইসম ও কুইজ</a>
+      <a href="quizzes.html?id=${encodeURIComponent(id)}">সকল কুইজ →</a>
+    `;
+  })();
+  </script>
+</body>
+</html>
