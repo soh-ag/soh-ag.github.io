@@ -4,11 +4,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const authLinksHtml = user
     ? `
-      <a href="dashboard.html" class="nav-dash ${currentFile === "dashboard.html" ? "active" : ""}">ড্যাশবোর্ড (${user.name})</a>
+      <a href="dashboard.html" class="nav-dash ${currentFile === "dashboard.html" ? "active" : ""}">ড্যাশবোর্ড</a>
       <button type="button" id="navLogoutBtn" class="nav-logout-btn">লগআউট</button>
     `
     : `
-      <a href="login.html" class="nav-login-btn ${currentFile === "login.html" ? "active" : ""}">লগইন / একাউন্ট</a>
+      <a href="login.html" class="nav-login-btn ${currentFile === "login.html" ? "active" : ""}">লগইন</a>
     `;
 
   const navHTML = `
@@ -19,10 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
           <a href="index.html" class="${currentFile === "index.html" ? "active" : ""}">হোম</a>
           <a href="dialogues.html" class="${currentFile === "dialogues.html" ? "active" : ""}">সংলাপ</a>
           <a href="quizzes.html" class="${currentFile === "quizzes.html" ? "active" : ""}">কুইজ</a>
-          <a href="ism.html" class="${currentFile === "ism.html" ? "active" : ""}">ইসম (اسم)</a>
-          <a href="fil.html" class="${currentFile === "fil.html" ? "active" : ""}">ফি'ল (فعل)</a>
+          <a href="ism.html" class="${currentFile === "ism.html" ? "active" : ""}">ইসম</a>
+          <a href="fil.html" class="${currentFile === "fil.html" ? "active" : ""}">ফি'ল</a>
           ${authLinksHtml}
-          <a href="teacher_results.html" class="nav-teacher ${currentFile === "teacher_results.html" ? "active" : ""}">শিক্ষক ফলাফল</a>
         </div>
       </div>
     </nav>

@@ -21,16 +21,21 @@
     window.dispatchEvent(new CustomEvent("arAuthChange", { detail: user }));
   }
 
-  function loginOrRegister(name, phone) {
+  function loginOrRegister(name, phone, password) {
     const cleanName = (name || "").trim();
     const cleanPhone = (phone || "").trim();
-    if (!cleanName || !cleanPhone) {
-      return { ok: false, error: "নাম এবং মোবাইল নম্বর দুটোই দিন।" };
+    const cleanPass = String(password || "");
+    if (!cleanName || !cleanPhone || !cleanPass) {
+      return { ok: false, error: "নাম, মোবাইল নম্বর এবং পাসওয়ার্ড—সবগুলো দিন।" };
     }
 
     const existing = getUser();
     if (existing && existing.phone === cleanPhone) {
+      if (existing.password && existing.password !== cleanPass) {
+        return { ok: false, error: "এই মোবাইল নম্বরের পাসওয়ার্ড সঠিক নয়।" };
+      }
       existing.name = cleanName;
+      existing.password = cleanPass;
       existing.lastLogin = new Date().toISOString();
       saveUser(existing);
       return { ok: true, user: existing, isReturning: true };
@@ -40,6 +45,7 @@
       id: "usr_" + Date.now(),
       name: cleanName,
       phone: cleanPhone,
+      password: cleanPass,
       createdAt: new Date().toISOString(),
       lastLogin: new Date().toISOString(),
       scores: [],

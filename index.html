@@ -17,20 +17,20 @@
       <div>
         <span class="hero-badge">ইন্টারেক্টিভ আরবি অনুশীলন</span>
         <h1>আরবি ব্যাকরণ ও সরফ কুইজ</h1>
-        <p>নিচের ক্যাটাগরি কার্ডগুলো থেকে যেকোনো বিভাগে গিয়ে সংলাপ, কুইজ, ইসম ও ফি'ল অনুশীলন করুন।</p>
+        <p>নিচের বিভাগ কার্ডগুলো থেকে সংলাপ, কুইজ, ইসম ও ফি'ল অনুশীলন করুন।</p>
       </div>
       <div class="hero-ar ar">تَدْرِيبَاتُ النَّحْوِ وَالصَّرْفِ</div>
     </header>
 
     <div id="homeDashboardBanner"></div>
 
-    <h2 class="sec-title">মূল ক্যাটাগরিসমূহ</h2>
+    <h2 class="sec-title">অনুশীলন বিভাগসমূহ</h2>
     <div class="quiz-grid">
       <a class="q-card" href="dialogues.html">
         <div>
           <div class="q-card-top"><span class="q-num">১</span><span class="q-ar-tag ar">الْحِوَارُ</span></div>
           <h2>সংলাপ</h2>
-          <p>সব সংলাপ কার্ড আকারে দেখুন এবং ক্লিক করে মূল সংলাপ, নাউন ও ভার্ব পেজে যান।</p>
+          <p>সব সংলাপ কার্ড আকারে দেখুন এবং ক্লিক করে সংলাপ ও সংশ্লিষ্ট পেজে যান।</p>
         </div>
         <div class="q-cta"><span>সংলাপ বিভাগে যান</span><span>→</span></div>
       </a>
@@ -39,7 +39,7 @@
         <div>
           <div class="q-card-top"><span class="q-num">২</span><span class="q-ar-tag ar">التَّدْرِيبَاتُ</span></div>
           <h2>কুইজ</h2>
-          <p>ব্যাকরণ, সরফ ও সংলাপের সকল কুইজ এক জায়গায় কার্ড আকারে দেখুন।</p>
+          <p>এক্সট্রা কুইজ এবং সংলাপের কুইজসহ সকল কুইজ কার্ড আকারে দেখুন।</p>
         </div>
         <div class="q-cta"><span>কুইজ বিভাগে যান</span><span>→</span></div>
       </a>
@@ -47,8 +47,8 @@
       <a class="q-card" href="ism.html">
         <div>
           <div class="q-card-top"><span class="q-num">৩</span><span class="q-ar-tag ar">اِسْمٌ</span></div>
-          <h2>ইসম (اسم)</h2>
-          <p>ইসম সম্পর্কিত কুইজ কার্ড এবং আরবি শব্দ, একাধিক বাংলা অর্থ ও উদাহরণসহ ডিকশনারি।</p>
+          <h2>ইসম</h2>
+          <p>ইসম সম্পর্কিত কুইজ কার্ড এবং আরবি শব্দ, বাংলা অর্থ ও উদাহরণসহ ডিকশনারি।</p>
         </div>
         <div class="q-cta"><span>ইসম বিভাগে যান</span><span>→</span></div>
       </a>
@@ -56,28 +56,10 @@
       <a class="q-card" href="fil.html">
         <div>
           <div class="q-card-top"><span class="q-num">৪</span><span class="q-ar-tag ar">فِعْلٌ</span></div>
-          <h2>ফি'ল (فعل)</h2>
+          <h2>ফি'ল</h2>
           <p>ফি'ল সম্পর্কিত কুইজ, মাদী, মুদারি', মাসদার, বাব ও উদাহরণ—ক্লিকে সরফ সগির দেখার সুবিধাসহ।</p>
         </div>
         <div class="q-cta"><span>ফি'ল বিভাগে যান</span><span>→</span></div>
-      </a>
-
-      <a class="q-card" href="dashboard.html">
-        <div>
-          <div class="q-card-top"><span class="q-num">৫</span><span class="q-ar-tag ar">حِسَابِي</span></div>
-          <h2>লগইন ড্যাশবোর্ড</h2>
-          <p>আপনার প্রোফাইল, কুইজের স্কোর হিস্ট্রি, বুকমার্ক ও ব্যক্তিগত নোটস দেখুন।</p>
-        </div>
-        <div class="q-cta"><span>ড্যাশবোর্ড খুলুন</span><span>→</span></div>
-      </a>
-
-      <a class="q-card" href="login.html">
-        <div>
-          <div class="q-card-top"><span class="q-num">৬</span><span class="q-ar-tag ar">دُخُولٌ</span></div>
-          <h2>লগইন / একাউন্ট</h2>
-          <p>নাম ও মোবাইল নম্বর দিয়ে সিম্পল একাউন্ট তৈরি বা লগইন করুন।</p>
-        </div>
-        <div class="q-cta"><span>লগইন পেজে যান</span><span>→</span></div>
       </a>
     </div>
 
@@ -94,8 +76,8 @@
       banner.innerHTML = `
         <div class="teacher-panel" style="margin-bottom:24px">
           <div>
-            <h3>লগইন অবস্থায় আছেন: ${user.name}</h3>
-            <p>মোবাইল: ${user.phone} • ড্যাশবোর্ডে আপনার স্কোর হিস্ট্রি, বুকমার্ক ও নোটস সংরক্ষিত আছে।</p>
+            <h3>পার্সোনাল ড্যাশবোর্ড • ${user.name}</h3>
+            <p>আপনার কুইজের স্কোর হিস্ট্রি, বুকমার্ক ও নোটস ড্যাশবোর্ডে সংরক্ষিত আছে।</p>
           </div>
           <a class="teacher-btn" href="dashboard.html">ড্যাশবোর্ড দেখুন →</a>
         </div>
