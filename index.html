@@ -22,7 +22,7 @@
       <div class="hero-ar ar">تَدْرِيبَاتُ النَّحْوِ وَالصَّرْفِ</div>
     </header>
 
-    <div id="homeDashboardBanner"></div>
+    <div id="homeDashboardPreview"></div>
 
     <h2 class="sec-title">অনুশীলন বিভাগসমূহ</h2>
     <div class="quiz-grid">
@@ -64,25 +64,81 @@
     </div>
 
     <footer class="home-footer">
-      আরবি ভাষা ও ব্যাকরণ চর্চা • ধাপ ১ (নেভিগেশন, লগইন ও হোম কাঠামো)
+      আরবি ভাষা ও ব্যাকরণ চর্চা • ইন্টারেক্টিভ অনুশীলন কেন্দ্র
     </footer>
   </div>
 
   <script>
   (function () {
-    const user = window.ArAuth ? window.ArAuth.getUser() : null;
-    const banner = document.getElementById("homeDashboardBanner");
-    if (user && banner) {
-      banner.innerHTML = `
-        <div class="teacher-panel" style="margin-bottom:24px">
-          <div>
-            <h3>পার্সোনাল ড্যাশবোর্ড • ${user.name}</h3>
-            <p>আপনার কুইজের স্কোর হিস্ট্রি, বুকমার্ক ও নোটস ড্যাশবোর্ডে সংরক্ষিত আছে।</p>
+    const bd = "০১২৩৪৫৬৭৮৯";
+    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
+    const container = document.getElementById("homeDashboardPreview");
+
+    function renderPreview() {
+      const user = window.ArAuth ? window.ArAuth.getUser() : null;
+      if (!user || !container) {
+        if (container) container.innerHTML = "";
+        return;
+      }
+
+      const recentScores = user.scores.slice(0, 3);
+      const recentBookmarks = user.bookmarks.slice(0, 3);
+      const recentNotes = user.notes.slice(0, 2);
+
+      const scoresBlock = recentScores.length
+        ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink)">${
+            recentScores.map((s) => `<li style="margin-bottom:4px">${s.title}: <b>${toBn(s.score)}/${toBn(s.total)}</b></li>`).join("")
+          }</ul>`
+        : `<p class="hint" style="margin:6px 0 0">এখনো কোনো কুইজ সম্পন্ন হয়নি।</p>`;
+
+      const bookmarksBlock = recentBookmarks.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${
+            recentBookmarks.map((b) => `<span class="cast-chip"><b class="ar">${b.ar || ""}</b> ${b.bn || b.title || ""}</span>`).join("")
+          }</div>`
+        : `<p class="hint" style="margin:6px 0 0">কোনো বুকমার্ক নেই।</p>`;
+
+      const notesBlock = recentNotes.length
+        ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink)">${
+            recentNotes.map((n) => `<li style="margin-bottom:4px"><span class="v-tag">${n.tag || "নোট"}</span> ${n.text}</li>`).join("")
+          }</ul>`
+        : `<p class="hint" style="margin:6px 0 0">কোনো নোট লেখা হয়নি।</p>`;
+
+      container.innerHTML = `
+        <section class="panel" style="margin-bottom:26px;border-color:var(--teal)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <span class="hero-badge" style="margin-bottom:4px">পার্সোনাল ড্যাশবোর্ড</span>
+              <h2 style="margin:0;font-size:21px;color:var(--ink)">স্বাগতম, ${user.name} <small style="font-weight:400;color:var(--slate)">(${user.phone})</small></h2>
+            </div>
+            <a class="teacher-btn" href="dashboard.html">সম্পূর্ণ ড্যাশবোর্ড →</a>
           </div>
-          <a class="teacher-btn" href="dashboard.html">ড্যাশবোর্ড দেখুন →</a>
-        </div>
+
+          <div class="stats-bar" style="margin:0 0 14px">
+            <div class="stat-box"><span>মোট কুইজ স্কোর</span><b>${toBn(user.scores.length)}টি</b></div>
+            <div class="stat-box"><span>বুকমার্ক</span><b>${toBn(user.bookmarks.length)}টি</b></div>
+            <div class="stat-box"><span>ব্যক্তিগত নোটস</span><b>${toBn(user.notes.length)}টি</b></div>
+          </div>
+
+          <div class="quiz-grid" style="margin-bottom:0">
+            <div class="turn">
+              <strong style="color:var(--teal);font-size:14.5px">সাম্প্রতিক কুইজের স্কোর</strong>
+              ${scoresBlock}
+            </div>
+            <div class="turn">
+              <strong style="color:var(--amber);font-size:14.5px">সাম্প্রতিক বুকমার্ক</strong>
+              ${bookmarksBlock}
+            </div>
+            <div class="turn">
+              <strong style="color:var(--ink);font-size:14.5px">সাম্প্রতিক নোটস</strong>
+              ${notesBlock}
+            </div>
+          </div>
+        </section>
       `;
     }
+
+    renderPreview();
+    window.addEventListener("arAuthChange", renderPreview);
   })();
   </script>
 </body>
