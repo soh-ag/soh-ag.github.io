@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>সংলাপ ও শব্দভাণ্ডার — আরবি অনুশীলন</title>
+  <title>সংলাপ — আরবি কুইজ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
   <script src="nav.js"></script>
 </head>
 <body>
   <div class="dlg-wrap" id="app">
-    <div class="sub-tabs" id="subTabs" aria-label="সংলাপ নেভিগেশন"></div>
+    <div class="sub-tabs" id="subTabs"></div>
 
     <header class="dlg-hero">
       <div>
         <span class="dlg-badge" id="heroBadge">লোড হচ্ছে...</span>
         <h1 id="heroTitle">অনুগ্রহ করে অপেক্ষা করুন</h1>
-        <p id="heroSub">JSON ডেটা লোড করা হচ্ছে।</p>
+        <p id="heroSub">সংলাপ ডেটা লোড হচ্ছে।</p>
       </div>
-      <div class="dlg-hero-ar ar" id="heroAr">الْعَرَبِيَّةُ</div>
+      <div class="dlg-hero-ar ar" id="heroAr">الْحِوَارُ</div>
     </header>
 
     <div id="contentArea"></div>
-
     <div class="page-nav-bottom" id="bottomNav"></div>
   </div>
 
@@ -32,350 +32,67 @@
   (async function () {
     const bd = "০১২৩৪৫৬৭৮৯";
     const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
+    const id = new URLSearchParams(location.search).get("id") || "family-home";
 
-    const params = new URLSearchParams(location.search);
-    const id = params.get("id") || "family-home";
-    const viewType = params.get("type") || "dialogue";
-
-    const contentArea = document.getElementById("contentArea");
-    const subTabsEl = document.getElementById("subTabs");
-    const bottomNavEl = document.getElementById("bottomNav");
-
-    let data;
-    try {
-      const res = await fetch(`data/${encodeURIComponent(id)}.json`, { cache: "no-store" });
-      if (!res.ok) throw new Error("JSON পাওয়া যায়নি");
-      data = await res.json();
-    } catch (err) {
-      document.getElementById("heroBadge").textContent = "ত্রুটি";
-      document.getElementById("heroTitle").textContent = "ডেটা ফাইল লোড করা যায়নি";
-      document.getElementById("heroSub").textContent = `data/${id}.json ফাইলটি আছে কি না যাচাই করুন।`;
-      return;
-    }
+    const res = await fetch(`data/${encodeURIComponent(id)}.json`, { cache: "no-store" });
+    const data = await res.json();
 
     document.getElementById("heroBadge").textContent = data.badge || "সংলাপ";
     document.getElementById("heroTitle").textContent = data.titleBn || "";
     document.getElementById("heroSub").textContent = data.subtitleBn || "";
     document.getElementById("heroAr").textContent = data.titleAr || "";
-    document.title = `${data.titleBn || "সংলাপ"} — আরবি অনুশীলন`;
+    document.title = `${data.titleBn} — সংলাপ`;
 
-    const dUrl = `viewer.html?type=dialogue&id=${encodeURIComponent(id)}`;
-    const nUrl = `viewer.html?type=nouns&id=${encodeURIComponent(id)}`;
-    const vUrl = `viewer.html?type=verbs&id=${encodeURIComponent(id)}`;
-
-    subTabsEl.innerHTML = `
-      <a href="${dUrl}" class="${viewType === "dialogue" ? "cur" : ""}">১. সম্পূর্ণ সংলাপ</a>
-      <a href="${nUrl}" class="${viewType === "nouns" ? "cur" : ""}">২. নাউন তালিকা ও কুইজ (اِسْمٌ)</a>
-      <a href="${vUrl}" class="${viewType === "verbs" ? "cur" : ""}">৩. ভার্ব, সরফ সগির ও কুইজ</a>
+    document.getElementById("subTabs").innerHTML = `
+      <a href="viewer.html?type=dialogue&id=${encodeURIComponent(id)}" class="cur">সংলাপ</a>
+      <a href="ism.html?id=${encodeURIComponent(id)}">ইসম ও কুইজ</a>
+      <a href="fil.html?id=${encodeURIComponent(id)}">ফি'ল ও কুইজ</a>
+      <a href="quizzes.html?id=${encodeURIComponent(id)}">সকল কুইজ</a>
     `;
 
-    function bindLangControls(containerSelector, hideArCls, hideBnCls, allowReveal) {
-      const target = document.querySelector(containerSelector);
-      const bBoth = document.getElementById("btnBoth");
-      const bOnlyAr = document.getElementById("btnOnlyAr");
-      const bOnlyBn = document.getElementById("btnOnlyBn");
-      if (!target || !bBoth || !bOnlyAr || !bOnlyBn) return;
-
-      const cards = Array.from(target.querySelectorAll(".v-card"));
-      function setMode(mode, btn) {
-        target.classList.remove(hideArCls, hideBnCls);
-        cards.forEach((c) => c.classList.remove("revealed"));
-        [bBoth, bOnlyAr, bOnlyBn].forEach((b) => b.classList.remove("on"));
-        btn.classList.add("on");
-        if (mode === "ar") target.classList.add(hideBnCls);
-        if (mode === "bn") target.classList.add(hideArCls);
-      }
-
-      bBoth.onclick = () => setMode("both", bBoth);
-      bOnlyAr.onclick = () => setMode("ar", bOnlyAr);
-      bOnlyBn.onclick = () => setMode("bn", bOnlyBn);
-
-      if (allowReveal) {
-        cards.forEach((card) => {
-          card.addEventListener("click", function () {
-            if (target.classList.contains(hideBnCls) || target.classList.contains(hideArCls)) {
-              this.classList.toggle("revealed");
-            }
-          });
-        });
-      }
-    }
-
-    function renderQuizBlock(quizItems, title, subtitle, isArabicOptions) {
-      const total = quizItems.length;
-      contentArea.insertAdjacentHTML("beforeend", `
-        <section id="secQuiz" class="sec-panel">
-          <div class="vq-top">
-            <div>
-              <h2 class="vq-title">${title}</h2>
-              <p class="vq-sub">${subtitle}</p>
-            </div>
-            <div class="vq-score-pill" id="vqScorePill">স্কোর: ০ / ${toBn(total)}</div>
-          </div>
-          <div class="vq-list" id="vqList"></div>
-          <div class="vq-actions">
-            <button type="button" id="vqCheckBtn">ফলাফল ও স্কোর দেখুন</button>
-            <button type="button" id="vqResetBtn" class="alt">আবার শুরু করুন</button>
-          </div>
-          <div id="vqSummary" class="vq-summary"></div>
-        </section>
-      `);
-
-      const vqList = document.getElementById("vqList");
-      const selected = new Array(total).fill(null);
-
-      function renderQuestions() {
-        vqList.innerHTML = quizItems.map((item, idx) => {
-          const optsHtml = item.options.map((opt, oIdx) => {
-            const optNum = oIdx + 1;
-            const selCls = selected[idx] === optNum ? "sel" : "";
-            const arCls = isArabicOptions ? ' class="ar"' : "";
-            return `<button type="button" class="vq-opt ${selCls}" data-q="${idx}" data-o="${optNum}"><i>${toBn(optNum)}</i><span${arCls}>${opt}</span></button>`;
-          }).join("");
-
-          return `
-            <article class="vq-card" data-qidx="${idx}">
-              <div class="vq-head">
-                <span class="v-idx">${toBn(idx + 1)}</span>
-                <span class="vq-prompt-ar ar">${item.promptAr}</span>
-              </div>
-              <div class="vq-prompt-bn">${item.promptBn || ""}</div>
-              <div class="vq-ask">${item.ask}</div>
-              <div class="vq-opts">${optsHtml}</div>
-              <div class="vq-fb" id="vqFb${idx}"></div>
-            </article>
-          `;
-        }).join("");
-
-        vqList.querySelectorAll(".vq-opt").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const qIdx = Number(btn.dataset.q);
-            const oIdx = Number(btn.dataset.o);
-            selected[qIdx] = oIdx;
-            const card = vqList.querySelector(`.vq-card[data-qidx="${qIdx}"]`);
-            card.querySelectorAll(".vq-opt").forEach((b) => b.classList.toggle("sel", Number(b.dataset.o) === oIdx));
-            card.classList.remove("ok", "bad");
-            document.getElementById(`vqFb${qIdx}`).textContent = "";
-          });
-        });
-      }
-
-      document.getElementById("vqCheckBtn").addEventListener("click", () => {
-        let correct = 0;
-        quizItems.forEach((item, idx) => {
-          const card = vqList.querySelector(`.vq-card[data-qidx="${idx}"]`);
-          const fb = document.getElementById(`vqFb${idx}`);
-          const opts = card.querySelectorAll(".vq-opt");
-          opts.forEach((b) => b.classList.remove("right", "wrong"));
-
-          const ans = item.answer;
-          const chosen = selected[idx];
-          opts[ans - 1].classList.add("right");
-
-          if (chosen === ans) {
-            correct++;
-            card.classList.add("ok");
-            card.classList.remove("bad");
-            fb.className = "vq-fb ok";
-            fb.textContent = `✔ সঠিক! ${item.explain || ""}`;
-          } else {
-            card.classList.add("bad");
-            card.classList.remove("ok");
-            if (chosen) opts[chosen - 1].classList.add("wrong");
-            fb.className = "vq-fb bad";
-            fb.textContent = `✘ সঠিক উত্তর: ${toBn(ans)} (${item.options[ans - 1]}) — ${item.explain || ""}`;
-          }
-        });
-
-        const pct = Math.round((correct / total) * 100);
-        document.getElementById("vqScorePill").textContent = `স্কোর: ${toBn(correct)} / ${toBn(total)}`;
-        document.getElementById("vqSummary").innerHTML = `<div class="vq-result-banner">আপনার স্কোর: <b>${toBn(correct)} / ${toBn(total)}</b> (${toBn(pct)}%)</div>`;
-      });
-
-      document.getElementById("vqResetBtn").addEventListener("click", () => {
-        for (let i = 0; i < selected.length; i++) selected[i] = null;
-        document.getElementById("vqSummary").innerHTML = "";
-        document.getElementById("vqScorePill").textContent = `স্কোর: ০ / ${toBn(total)}`;
-        renderQuestions();
-      });
-
-      renderQuestions();
-    }
-
-    if (viewType === "dialogue") {
-      const castHtml = (data.cast || []).map((c) => `<span class="cast-chip"><b class="ar">${c.ar}</b> ${c.bn}</span>`).join("");
-      const turnsHtml = (data.dialogue || []).map((t) => `
-        <article class="turn ${t.role || "father"}">
-          <div class="turn-head">
-            <span class="spk"><span class="ar">${t.arSpeaker || ""}</span> • ${t.speaker || ""}</span>
-            <span class="turn-num">${toBn(t.num)}</span>
-          </div>
-          <div class="turn-ar ar">${t.ar}</div>
-          <div class="turn-bn">${t.bn}</div>
-        </article>
-      `).join("");
-
-      contentArea.innerHTML = `
-        <div class="cast-bar"><span class="cast-title">কথোপকথনে:</span>${castHtml}</div>
-        <div class="dlg-controls">
-          <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
-          <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
-          <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
+    const castHtml = (data.cast || []).map((c) => `<span class="cast-chip"><b class="ar">${c.ar}</b> ${c.bn}</span>`).join("");
+    const turnsHtml = (data.dialogue || []).map((t) => `
+      <article class="turn ${t.role || "teacher"}">
+        <div class="turn-head">
+          <span class="spk"><span class="ar">${t.arSpeaker || ""}</span> • ${t.speaker || ""}</span>
+          <span class="turn-num">${toBn(t.num)}</span>
         </div>
-        <div class="dlg-list" id="dlgList">${turnsHtml}</div>
-      `;
-      bindLangControls("#dlgList", "hide-ar", "hide-bn", false);
-      bottomNavEl.innerHTML = `<a href="index.html" class="alt">← মূল সূচি</a><a href="${nUrl}">পরবর্তী: নাউন তালিকা ও কুইজ →</a>`;
+        <div class="turn-ar ar">${t.ar}</div>
+        <div class="turn-bn">${t.bn}</div>
+      </article>
+    `).join("");
+
+    document.getElementById("contentArea").innerHTML = `
+      <div class="cast-bar"><span class="cast-title">কথোপকথনে:</span>${castHtml}</div>
+      <div class="dlg-controls">
+        <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
+        <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
+        <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
+      </div>
+      <div class="dlg-list" id="dlgList">${turnsHtml}</div>
+    `;
+
+    const listEl = document.getElementById("dlgList");
+    const bBoth = document.getElementById("btnBoth");
+    const bAr = document.getElementById("btnOnlyAr");
+    const bBn = document.getElementById("btnOnlyBn");
+
+    function setMode(mode, btn) {
+      listEl.classList.remove("hide-ar", "hide-bn");
+      [bBoth, bAr, bBn].forEach((b) => b.classList.remove("on"));
+      btn.classList.add("on");
+      if (mode === "ar") listEl.classList.add("hide-bn");
+      if (mode === "bn") listEl.classList.add("hide-ar");
     }
 
-    if (viewType === "nouns") {
-      const nouns = data.nouns || [];
-      const nQuiz = data.nounQuiz || [];
-      contentArea.innerHTML = `
-        <div class="view-switch" role="tablist">
-          <button type="button" class="on" data-sec="secVocab">১. নাউন তালিকা (${toBn(nouns.length)}টি)</button>
-          <button type="button" data-sec="secQuiz">২. নাউন কুইজ (${toBn(nQuiz.length)} প্রশ্ন)</button>
-        </div>
-        <section id="secVocab" class="sec-panel active">
-          <div class="dlg-controls">
-            <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
-            <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
-            <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
-          </div>
-          <div class="vocab-tools">
-            <input type="search" id="vocabSearch" class="vocab-search" placeholder="বাংলা বা আরবি শব্দ লিখে খুঁজুন...">
-            <span class="vocab-count" id="vocabCount">মোট নাউন: ${toBn(nouns.length)}টি</span>
-          </div>
-          <div class="vocab-grid" id="vocabGrid">
-            ${nouns.map((n, i) => `
-              <div class="v-card" data-search="${n.ar} ${n.bn}">
-                <div class="v-top"><span class="v-idx">${toBn(i + 1)}</span><span class="v-tag ar">اِسْمٌ</span></div>
-                <div class="v-ar ar">${n.ar}</div>
-                <div class="v-bn">${n.bn}</div>
-                <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      `;
-      renderQuizBlock(nQuiz, `${data.titleBn} — নাউন কুইজ`, `সংলাপের ${toBn(nQuiz.length)}টি নাউনের বাংলা অর্থ যাচাই করুন।`, false);
-      bindLangControls("#vocabGrid", "hide-ar", "hide-bn", true);
+    bBoth.onclick = () => setMode("both", bBoth);
+    bAr.onclick = () => setMode("ar", bAr);
+    bBn.onclick = () => setMode("bn", bBn);
 
-      const search = document.getElementById("vocabSearch");
-      const count = document.getElementById("vocabCount");
-      const cards = Array.from(document.querySelectorAll("#vocabGrid .v-card"));
-      search.addEventListener("input", function () {
-        const q = this.value.trim().toLowerCase();
-        let vis = 0;
-        cards.forEach((c) => {
-          const ok = !q || c.dataset.search.toLowerCase().includes(q);
-          c.style.display = ok ? "" : "none";
-          if (ok) vis++;
-        });
-        count.textContent = `মোট নাউন: ${toBn(vis)}টি`;
-      });
-
-      bottomNavEl.innerHTML = `<a href="${dUrl}" class="alt">← সম্পূর্ণ সংলাপ</a><a href="${vUrl}">পরবর্তী: ভার্ব, সরফ সগির ও কুইজ →</a>`;
-    }
-
-    if (viewType === "verbs") {
-      const verbs = data.verbs || [];
-      const vQuiz = data.verbQuiz || [];
-      contentArea.innerHTML = `
-        <div class="view-switch" role="tablist">
-          <button type="button" class="on" data-sec="secVocab">১. ভার্ব তালিকা (${toBn(verbs.length)}টি)</button>
-          <button type="button" data-sec="secSarf">২. সরফ সগির (الصرف الصغير)</button>
-          <button type="button" data-sec="secQuiz">৩. ভার্ব সরফ কুইজ (${toBn(vQuiz.length)} প্রশ্ন)</button>
-        </div>
-        <section id="secVocab" class="sec-panel active">
-          <div class="dlg-controls">
-            <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
-            <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
-            <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
-          </div>
-          <div class="vocab-tools">
-            <input type="search" id="vocabSearch" class="vocab-search" placeholder="বাংলা বা আরবি ক্রিয়া লিখে খুঁজুন...">
-            <span class="vocab-count" id="vocabCount">মোট ভার্ব: ${toBn(verbs.length)}টি</span>
-          </div>
-          <div class="vocab-grid" id="vocabGrid">
-            ${verbs.map((v, i) => `
-              <div class="v-card verb-card" data-search="${v.ar} ${v.bn} ${v.root} ${v.madi} ${v.mudari} ${v.masdar}">
-                <div class="v-top"><span class="v-idx">${toBn(i + 1)}</span><span class="v-tag ar">فِعْلٌ</span></div>
-                <div class="v-ar ar">${v.ar}</div>
-                <div class="v-bn">${v.bn}</div>
-                <div class="v-reveal-hint">উত্তর দেখতে ট্যাপ করুন</div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-        <section id="secSarf" class="sec-panel">
-          <div class="vocab-tools">
-            <input type="search" id="sarfSearch" class="vocab-search" placeholder="মাজি, মুদারি, মাসদার, মূল ধাতু বা অর্থ দিয়ে খুঁজুন...">
-            <span class="vocab-count" id="sarfCount">সরফ সগির: ${toBn(verbs.length)}টি ভার্ব</span>
-          </div>
-          <div class="sarf-list" id="sarfList">
-            ${verbs.map((v, i) => `
-              <div class="sarf-card" data-search="${v.ar} ${v.bn} ${v.root} ${v.bab} ${v.madi} ${v.mudari} ${v.masdar} ${v.amr} ${v.nahi}">
-                <div class="sarf-card-top"><span class="v-idx">${toBn(i + 1)}</span><span class="sarf-root ar">مَادَّة: (${v.root})</span><span class="sarf-bab ar">${v.bab}</span></div>
-                <div class="sarf-verb ar">${v.ar}</div>
-                <div class="sarf-bn">${v.bn} <small>(${v.note || ""})</small></div>
-                <div class="sarf-grid">
-                  <div class="sg-item"><span>مَاضٍ (মাজি)</span><b class="ar">${v.madi}</b></div>
-                  <div class="sg-item"><span>مُضَارِعٌ (মুদারি)</span><b class="ar">${v.mudari}</b></div>
-                  <div class="sg-item"><span>مَصْدَرٌ (মাসদার)</span><b class="ar">${v.masdar}</b></div>
-                  <div class="sg-item"><span>اِسْمُ الْفَاعِلِ</span><b class="ar">${v.fail}</b></div>
-                  <div class="sg-item"><span>اِسْمُ الْمَفْعُولِ</span><b class="ar">${v.maful}</b></div>
-                  <div class="sg-item"><span>أَمْرٌ (আমর)</span><b class="ar">${v.amr}</b></div>
-                  <div class="sg-item sg-wide"><span>نَهْيٌ (নাহি)</span><b class="ar">${v.nahi}</b></div>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      `;
-      renderQuizBlock(vQuiz, `${data.titleBn} — ভার্ব ও সরফ সগির কুইজ`, `মাজি, মাসদার ও আমর যাচাইয়ের ${toBn(vQuiz.length)}টি প্রশ্ন।`, true);
-      bindLangControls("#vocabGrid", "hide-ar", "hide-bn", true);
-
-      const vSearch = document.getElementById("vocabSearch");
-      const vCount = document.getElementById("vocabCount");
-      const vCards = Array.from(document.querySelectorAll("#vocabGrid .v-card"));
-      vSearch.addEventListener("input", function () {
-        const q = this.value.trim().toLowerCase();
-        let vis = 0;
-        vCards.forEach((c) => {
-          const ok = !q || c.dataset.search.toLowerCase().includes(q);
-          c.style.display = ok ? "" : "none";
-          if (ok) vis++;
-        });
-        vCount.textContent = `মোট ভার্ব: ${toBn(vis)}টি`;
-      });
-
-      const sSearch = document.getElementById("sarfSearch");
-      const sCount = document.getElementById("sarfCount");
-      const sCards = Array.from(document.querySelectorAll("#sarfList .sarf-card"));
-      sSearch.addEventListener("input", function () {
-        const q = this.value.trim().toLowerCase();
-        let vis = 0;
-        sCards.forEach((c) => {
-          const ok = !q || c.dataset.search.toLowerCase().includes(q);
-          c.style.display = ok ? "" : "none";
-          if (ok) vis++;
-        });
-        sCount.textContent = `সরফ সগির: ${toBn(vis)}টি ভার্ব`;
-      });
-
-      bottomNavEl.innerHTML = `<a href="${nUrl}" class="alt">← নাউন তালিকা ও কুইজ</a><a href="${dUrl}">সংলাপে ফিরুন →</a>`;
-    }
-
-    const tabBtns = Array.from(document.querySelectorAll(".view-switch button"));
-    const panels = Array.from(document.querySelectorAll(".sec-panel"));
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.dataset.sec;
-        tabBtns.forEach((b) => b.classList.toggle("on", b === btn));
-        panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
-      });
-    });
+    document.getElementById("bottomNav").innerHTML = `
+      <a href="dialogues.html" class="alt">← সকল সংলাপ</a>
+      <a href="ism.html?id=${encodeURIComponent(id)}">পরবর্তী: ইসম ও কুইজ →</a>
+    `;
   })();
   </script>
 </body>

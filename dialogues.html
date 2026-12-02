@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>সংলাপসমূহ — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="home-wrap">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">সংলাপ বিভাগ</span>
+        <h1>সকল সংলাপ</h1>
+        <p>যেকোনো সংলাপ কার্ডে ক্লিক করে মূল সংলাপ দেখুন অথবা সংশ্লিষ্ট ইসম, ফি'ল ও কুইজ পেজে যান।</p>
+      </div>
+      <div class="hero-ar ar">الْحِوَارُ الْعَرَبِيُّ</div>
+    </header>
+
+    <div class="quiz-grid" id="dialoguesGrid"></div>
+  </div>
+
+  <script>
+  (async function () {
+    const bd = "০১২৩৪৫৬৭৮৯";
+    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
+    const grid = document.getElementById("dialoguesGrid");
+
+    try {
+      const res = await fetch("data/dialogues.json", { cache: "no-store" });
+      const data = await res.json();
+      const list = data.dialogues || [];
+
+      grid.innerHTML = list.map((d) => `
+        <div class="q-card">
+          <div>
+            <div class="q-card-top">
+              <span class="q-num">${d.num || "১"}</span>
+              <span class="q-ar-tag ar">${d.arTag || ""}</span>
+            </div>
+            <h2>${d.title}</h2>
+            <p>${d.description}</p>
+            <p class="hint">সংলাপ: ${toBn(d.turnsCount || 0)} লাইন • ইসম: ${toBn(d.nounsCount || 0)}টি • ফি'ল: ${toBn(d.verbsCount || 0)}টি</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+              <a class="teacher-btn" style="padding:5px 10px;font-size:13px" href="viewer.html?type=dialogue&id=${encodeURIComponent(d.id)}">সংলাপ</a>
+              <a class="teacher-btn" style="padding:5px 10px;font-size:13px;background:#fff;color:var(--teal);border:1.5px solid var(--teal)" href="ism.html?id=${encodeURIComponent(d.id)}">ইসম</a>
+              <a class="teacher-btn" style="padding:5px 10px;font-size:13px;background:#fff;color:var(--teal);border:1.5px solid var(--teal)" href="fil.html?id=${encodeURIComponent(d.id)}">ফি'ল</a>
+              <a class="teacher-btn" style="padding:5px 10px;font-size:13px;background:var(--cream);color:var(--ink);border:1.5px solid var(--cream-b)" href="quizzes.html?id=${encodeURIComponent(d.id)}">কুইজ</a>
+            </div>
+          </div>
+          <a class="q-cta" href="viewer.html?type=dialogue&id=${encodeURIComponent(d.id)}">
+            <span>সংলাপ খুলুন</span>
+            <span>→</span>
+          </a>
+        </div>
+      `).join("");
+    } catch (e) {
+      grid.innerHTML = `<div class="panel"><p class="msg">data/dialogues.json লোড করা যায়নি।</p></div>`;
+    }
+  })();
+  </script>
+</body>
+</html>

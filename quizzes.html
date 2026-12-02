@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কুইজসমূহ — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="home-wrap">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">কুইজ বিভাগ</span>
+        <h1>সকল কুইজ</h1>
+        <p>এক্সট্রা কুইজ এবং সংলাপের কুইজগুলো কার্ড আকারে দেখুন এবং অনুশীলন করুন।</p>
+      </div>
+      <div class="hero-ar ar">اخْتِبَارَاتٌ وَتَدْرِيبَاتٌ</div>
+    </header>
+
+    <div class="view-switch" id="quizFilterTabs">
+      <button type="button" class="on" data-filter="all">সব কুইজ</button>
+      <button type="button" data-filter="extra">এক্সট্রা কুইজ</button>
+      <button type="button" data-filter="dialogue">সংলাপের কুইজ</button>
+    </div>
+
+    <div class="quiz-grid" id="allQuizzesGrid"></div>
+  </div>
+
+  <script>
+  (function () {
+    const params = new URLSearchParams(location.search);
+    const focusId = params.get("id") || "family-home";
+    const grid = document.getElementById("allQuizzesGrid");
+
+    const cards = [
+      {
+        kind: "extra",
+        num: "১",
+        arTag: "الإِعْرَاب",
+        title: "ই'রাব কুইজ (এক্সট্রা)",
+        desc: "বাক্যের ভেতরে নির্দিষ্ট পদের ব্যাকরণগত অবস্থান শনাক্ত করার কুইজ।",
+        href: "irab_quiz.html",
+        cta: "কুইজ শুরু করো"
+      },
+      {
+        kind: "extra",
+        num: "২",
+        arTag: "كَتَبَ",
+        title: "কা-তা-বা কুইজ (এক্সট্রা)",
+        desc: "মৌলিক ক্রিয়াপদ ও তার রূপান্তর চিনে নেওয়ার কুইজ।",
+        href: "kataba_quiz.html",
+        cta: "কুইজ শুরু করো"
+      },
+      {
+        kind: "extra",
+        num: "৩",
+        arTag: "الصَّرْف",
+        title: "সরফ কুইজ ২ (এক্সট্রা)",
+        desc: "শব্দের গঠন, ওজন ও ক্রিয়া-বিশেষ্যের রূপান্তর যাচাইয়ের কুইজ।",
+        href: "sarf_quiz_2.html",
+        cta: "কুইজ শুরু করো"
+      },
+      {
+        kind: "dialogue",
+        num: "৪",
+        arTag: "اِسْمٌ",
+        title: "ঘর ও পরিবার: ইসম কুইজ (২৬ প্রশ্ন)",
+        desc: "সংলাপে ব্যবহৃত ২৬টি ইসমের বাংলা অর্থ যাচাইয়ের কুইজ।",
+        href: `ism.html?id=${encodeURIComponent(focusId)}&tab=quiz`,
+        cta: "ইসম কুইজ শুরু করো"
+      },
+      {
+        kind: "dialogue",
+        num: "৫",
+        arTag: "فِعْلٌ",
+        title: "ঘর ও পরিবার: ফি'ল কুইজ (৩৩ প্রশ্ন)",
+        desc: "সংলাপের ফি'লগুলোর মাদী, মাসদার ও আমর যাচাইয়ের কুইজ।",
+        href: `fil.html?id=${encodeURIComponent(focusId)}&tab=quiz`,
+        cta: "ফি'ল কুইজ শুরু করো"
+      }
+    ];
+
+    let currentFilter = "all";
+
+    function render() {
+      const list = cards.filter((c) => currentFilter === "all" || c.kind === currentFilter);
+      grid.innerHTML = list.map((c) => `
+        <a class="q-card" href="${c.href}">
+          <div>
+            <div class="q-card-top">
+              <span class="q-num">${c.num}</span>
+              <span class="q-ar-tag ar">${c.arTag}</span>
+            </div>
+            <h2>${c.title}</h2>
+            <p>${c.desc}</p>
+          </div>
+          <div class="q-cta"><span>${c.cta}</span><span>→</span></div>
+        </a>
+      `).join("");
+    }
+
+    document.querySelectorAll("#quizFilterTabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("#quizFilterTabs button").forEach((b) => b.classList.toggle("on", b === btn));
+        render();
+      });
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
