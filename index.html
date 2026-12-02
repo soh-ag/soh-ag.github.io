@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
   <script src="nav.js"></script>
 </head>
 <body>
@@ -16,101 +17,91 @@
       <div>
         <span class="hero-badge">ইন্টারেক্টিভ আরবি অনুশীলন</span>
         <h1>আরবি ব্যাকরণ ও সরফ কুইজ</h1>
-        <p>নিচের যেকোনো একটি বিষয় নির্বাচন করে অনুশীলন শুরু করো। উত্তর জমা দেওয়ার সাথে সাথেই নিজের স্কোর ও সঠিক ব্যাখ্যা দেখতে পাবে।</p>
+        <p>নিচের ক্যাটাগরি কার্ডগুলো থেকে যেকোনো বিভাগে গিয়ে সংলাপ, কুইজ, ইসম ও ফি'ল অনুশীলন করুন।</p>
       </div>
       <div class="hero-ar ar">تَدْرِيبَاتُ النَّحْوِ وَالصَّرْفِ</div>
     </header>
 
-    <h2 class="sec-title">অনুশীলন কুইজসমূহ</h2>
+    <div id="homeDashboardBanner"></div>
+
+    <h2 class="sec-title">মূল ক্যাটাগরিসমূহ</h2>
     <div class="quiz-grid">
-      <a class="q-card" href="irab_quiz.html">
+      <a class="q-card" href="dialogues.html">
         <div>
-          <div class="q-card-top">
-            <span class="q-num">১</span>
-            <span class="q-ar-tag ar">الإِعْرَاب</span>
-          </div>
-          <h2>ই'রাব কুইজ</h2>
-          <p>বাক্যের ভেতরে নির্দিষ্ট পদের ব্যাকরণগত অবস্থান (ফায়েল, মাফ'উল, মুবতাদা ইত্যাদি) শনাক্ত করার অনুশীলন।</p>
+          <div class="q-card-top"><span class="q-num">১</span><span class="q-ar-tag ar">الْحِوَارُ</span></div>
+          <h2>সংলাপ</h2>
+          <p>সব সংলাপ কার্ড আকারে দেখুন এবং ক্লিক করে মূল সংলাপ, নাউন ও ভার্ব পেজে যান।</p>
         </div>
-        <div class="q-cta">
-          <span>কুইজ শুরু করো</span>
-          <span>→</span>
-        </div>
+        <div class="q-cta"><span>সংলাপ বিভাগে যান</span><span>→</span></div>
       </a>
 
-      <a class="q-card" href="kataba_quiz.html">
+      <a class="q-card" href="quizzes.html">
         <div>
-          <div class="q-card-top">
-            <span class="q-num">২</span>
-            <span class="q-ar-tag ar">كَتَبَ</span>
-          </div>
-          <h2>কা-তা-বা কুইজ</h2>
-          <p>মৌলিক ক্রিয়াপদ ও তার বিভিন্ন সিগাহ বা রূপান্তর সঠিকভাবে চিনে নেওয়ার অনুশীলন।</p>
+          <div class="q-card-top"><span class="q-num">২</span><span class="q-ar-tag ar">التَّدْرِيبَاتُ</span></div>
+          <h2>কুইজ</h2>
+          <p>ব্যাকরণ, সরফ ও সংলাপের সকল কুইজ এক জায়গায় কার্ড আকারে দেখুন।</p>
         </div>
-        <div class="q-cta">
-          <span>কুইজ শুরু করো</span>
-          <span>→</span>
-        </div>
+        <div class="q-cta"><span>কুইজ বিভাগে যান</span><span>→</span></div>
       </a>
 
-      <a class="q-card" href="sarf_quiz_2.html">
+      <a class="q-card" href="ism.html">
         <div>
-          <div class="q-card-top">
-            <span class="q-num">৩</span>
-            <span class="q-ar-tag ar">الصَّرْف</span>
-          </div>
-          <h2>সরফ কুইজ ২</h2>
-          <p>শব্দের গঠন, ওজন ও ক্রিয়া-বিশেষ্যের রূপান্তর যাচাই করার দ্বিতীয় পর্যায়ের অনুশীলন।</p>
+          <div class="q-card-top"><span class="q-num">৩</span><span class="q-ar-tag ar">اِسْمٌ</span></div>
+          <h2>ইসম (اسم)</h2>
+          <p>ইসম সম্পর্কিত কুইজ কার্ড এবং আরবি শব্দ, একাধিক বাংলা অর্থ ও উদাহরণসহ ডিকশনারি।</p>
         </div>
-        <div class="q-cta">
-          <span>কুইজ শুরু করো</span>
-          <span>→</span>
-        </div>
+        <div class="q-cta"><span>ইসম বিভাগে যান</span><span>→</span></div>
       </a>
 
-      <a class="q-card" href="dialogue_family_home_nouns.html">
+      <a class="q-card" href="fil.html">
         <div>
-          <div class="q-card-top">
-            <span class="q-num">৪</span>
-            <span class="q-ar-tag ar">اِسْمٌ</span>
-          </div>
-          <h2>ঘর ও পরিবার: নাউন তালিকা ও কুইজ</h2>
-          <p>সংলাপে ব্যবহৃত ২৬টি নাউনের আরবি-বাংলা অর্থ, সার্চ সুবিধা ও ২৬ প্রশ্নের কুইজ অনুশীলন।</p>
+          <div class="q-card-top"><span class="q-num">৪</span><span class="q-ar-tag ar">فِعْلٌ</span></div>
+          <h2>ফি'ল (فعل)</h2>
+          <p>ফি'ল সম্পর্কিত কুইজ, মাদী, মুদারি', মাসদার, বাব ও উদাহরণ—ক্লিকে সরফ সগির দেখার সুবিধাসহ।</p>
         </div>
-        <div class="q-cta">
-          <span>নাউন ও কুইজ শুরু করো</span>
-          <span>→</span>
-        </div>
+        <div class="q-cta"><span>ফি'ল বিভাগে যান</span><span>→</span></div>
       </a>
 
-      <a class="q-card" href="dialogue_family_home_verbs.html">
+      <a class="q-card" href="dashboard.html">
         <div>
-          <div class="q-card-top">
-            <span class="q-num">৫</span>
-            <span class="q-ar-tag ar">الصَّرْفُ الصَّغِيرُ</span>
-          </div>
-          <h2>ঘর ও পরিবার: ভার্ব, সরফ সগির ও কুইজ</h2>
-          <p>১১টি ক্রিয়াপদের মাজি, মুদারি, মাসদার, আমর, নাহি ও সরফ সগিরসহ ৩৩ প্রশ্নের কুইজ।</p>
+          <div class="q-card-top"><span class="q-num">৫</span><span class="q-ar-tag ar">حِسَابِي</span></div>
+          <h2>লগইন ড্যাশবোর্ড</h2>
+          <p>আপনার প্রোফাইল, কুইজের স্কোর হিস্ট্রি, বুকমার্ক ও ব্যক্তিগত নোটস দেখুন।</p>
         </div>
-        <div class="q-cta">
-          <span>ভার্ব ও সরফ শুরু করো</span>
-          <span>→</span>
-        </div>
+        <div class="q-cta"><span>ড্যাশবোর্ড খুলুন</span><span>→</span></div>
       </a>
-    </div>
 
-    <h2 class="sec-title">শিক্ষক কর্নার</h2>
-    <div class="teacher-panel">
-      <div>
-        <h3>ছাত্রদের ফলাফল বিশ্লেষণ</h3>
-        <p>ছাত্রদের পাঠানো ফলাফল ফাইল (.json) বা কোড একসাথে আপলোড করে সবার নম্বর ও ভুল-শুদ্ধ যাচাই করুন।</p>
-      </div>
-      <a class="teacher-btn" href="teacher_results.html">ফলাফল ড্যাশবোর্ড খুলুন →</a>
+      <a class="q-card" href="login.html">
+        <div>
+          <div class="q-card-top"><span class="q-num">৬</span><span class="q-ar-tag ar">دُخُولٌ</span></div>
+          <h2>লগইন / একাউন্ট</h2>
+          <p>নাম ও মোবাইল নম্বর দিয়ে সিম্পল একাউন্ট তৈরি বা লগইন করুন।</p>
+        </div>
+        <div class="q-cta"><span>লগইন পেজে যান</span><span>→</span></div>
+      </a>
     </div>
 
     <footer class="home-footer">
-      আরবি ভাষা ও ব্যাকরণ চর্চা • প্রতিটি কুইজ মোবাইলে ও কম্পিউটারে ব্যবহারযোগ্য
+      আরবি ভাষা ও ব্যাকরণ চর্চা • ধাপ ১ (নেভিগেশন, লগইন ও হোম কাঠামো)
     </footer>
   </div>
+
+  <script>
+  (function () {
+    const user = window.ArAuth ? window.ArAuth.getUser() : null;
+    const banner = document.getElementById("homeDashboardBanner");
+    if (user && banner) {
+      banner.innerHTML = `
+        <div class="teacher-panel" style="margin-bottom:24px">
+          <div>
+            <h3>লগইন অবস্থায় আছেন: ${user.name}</h3>
+            <p>মোবাইল: ${user.phone} • ড্যাশবোর্ডে আপনার স্কোর হিস্ট্রি, বুকমার্ক ও নোটস সংরক্ষিত আছে।</p>
+          </div>
+          <a class="teacher-btn" href="dashboard.html">ড্যাশবোর্ড দেখুন →</a>
+        </div>
+      `;
+    }
+  })();
+  </script>
 </body>
 </html>

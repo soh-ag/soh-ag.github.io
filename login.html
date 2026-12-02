@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>লগইন / একাউন্ট — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="home-wrap" style="max-width:540px">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">সিম্পল একাউন্ট (Local / GitHub Pages)</span>
+        <h1>লগইন বা নতুন একাউন্ট</h1>
+        <p>আপনার নাম ও মোবাইল নম্বর দিয়ে একাউন্ট তৈরি বা লগইন করুন। ডেটা আপনার ব্রাউজারে সংরক্ষিত থাকবে।</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <label for="userName" style="display:block;font-weight:700;margin-bottom:6px">আপনার নাম</label>
+          <input type="text" id="userName" required placeholder="যেমন: ইউসুফ সোহাগ" style="width:100%;padding:9px 12px;border:1.5px solid var(--mint-b);border-radius:10px;font:inherit">
+        </div>
+        <div>
+          <label for="userPhone" style="display:block;font-weight:700;margin-bottom:6px">মোবাইল নম্বর</label>
+          <input type="tel" id="userPhone" required placeholder="যেমন: 017XXXXXXXX" style="width:100%;padding:9px 12px;border:1.5px solid var(--mint-b);border-radius:10px;font:inherit">
+        </div>
+        <div id="loginMsg" class="msg"></div>
+        <div class="actions" style="margin:0">
+          <button type="submit">লগইন / একাউন্ট খুলুন</button>
+          <a href="index.html" class="teacher-btn" style="background:#fff;color:var(--teal);border:1.5px solid var(--teal)">হোমে ফিরুন</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    const existing = window.ArAuth.getUser();
+    if (existing) {
+      document.getElementById("userName").value = existing.name;
+      document.getElementById("userPhone").value = existing.phone;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value;
+      const phone = document.getElementById("userPhone").value;
+      const res = window.ArAuth.loginOrRegister(name, phone);
+      if (!res.ok) {
+        document.getElementById("loginMsg").textContent = res.error;
+        return;
+      }
+      location.href = "dashboard.html";
+    });
+  })();
+  </script>
+</body>
+</html>

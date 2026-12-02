@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ইউজার ড্যাশবোর্ড — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="home-wrap" id="dashApp"></div>
+
+  <script>
+  (function () {
+    const bd = "০১২৩৪৫৬৭৮৯";
+    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
+    const app = document.getElementById("dashApp");
+    const user = window.ArAuth.getUser();
+
+    if (!user) {
+      app.innerHTML = `
+        <section class="panel" style="text-align:center;padding:28px">
+          <h2>আপনি এখনো লগইন করেননি</h2>
+          <p class="hint">ড্যাশবোর্ড, স্কোর হিস্ট্রি, বুকমার্ক ও নোটস দেখতে নাম ও মোবাইল নম্বর দিয়ে লগইন করুন।</p>
+          <div class="actions" style="justify-content:center">
+            <a href="login.html" class="teacher-btn">লগইন পেজে যান →</a>
+          </div>
+        </section>
+      `;
+      return;
+    }
+
+    function render() {
+      const u = window.ArAuth.getUser();
+      const scoresHtml = u.scores.length
+        ? `<table><thead><tr><th>বিষয়</th><th>স্কোর</th><th>তারিখ</th></tr></thead><tbody>${
+            u.scores.map((s) => `<tr><td>${s.title}</td><td><b>${toBn(s.score)} / ${toBn(s.total)}</b></td><td>${new Date(s.date).toLocaleDateString("bn-BD")}</td></tr>`).join("")
+          }</tbody></table>`
+        : `<p class="hint">এখনো কোনো কুইজের স্কোর সংরক্ষিত নেই।</p>`;
+
+      const bookmarksHtml = u.bookmarks.length
+        ? `<div class="quiz-grid">${
+            u.bookmarks.map((b) => `
+              <div class="q-card">
+                <div>
+                  <div class="q-card-top"><span class="q-num">★</span><span class="q-ar-tag ar">${b.ar || ""}</span></div>
+                  <h2>${b.title || b.bn || ""}</h2>
+                  <p>${b.bn || ""}</p>
+                </div>
+              </div>
+            `).join("")
+          }</div>`
+        : `<p class="hint">এখনো কোনো বুকমার্ক যুক্ত করা হয়নি।</p>`;
+
+      const notesHtml = u.notes.length
+        ? `<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${
+            u.notes.map((n) => `
+              <div class="turn" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div>
+                  <span class="v-tag">${n.tag || "নোট"}</span>
+                  <div style="margin-top:4px">${n.text}</div>
+                </div>
+                <button type="button" class="danger" data-del="${n.id}">মুছুন</button>
+              </div>
+            `).join("")
+          }</div>`
+        : `<p class="hint">এখনো কোনো নোট লেখা হয়নি।</p>`;
+
+      app.innerHTML = `
+        <header class="hero">
+          <div>
+            <span class="hero-badge">ইউজার প্রোফাইল</span>
+            <h1>স্বাগতম, ${u.name}</h1>
+            <p>মোবাইল নম্বর: <b>${u.phone}</b> • সংরক্ষিত স্কোর: <b>${toBn(u.scores.length)}</b> • নোটস: <b>${toBn(u.notes.length)}</b></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a href="index.html" class="teacher-btn">হোমপেজ →</a>
+            <button type="button" class="danger" id="dashLogout">লগআউট</button>
+          </div>
+        </header>
+
+        <h2 class="sec-title">কুইজের স্কোর / হিস্ট্রি</h2>
+        <section class="panel" style="margin-bottom:22px">${scoresHtml}</section>
+
+        <h2 class="sec-title">বুকমার্কসমূহ</h2>
+        <section class="panel" style="margin-bottom:22px">${bookmarksHtml}</section>
+
+        <h2 class="sec-title">ব্যক্তিগত নোটস</h2>
+        <section class="panel">
+          <form id="noteForm" style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="noteInput" placeholder="নতুন নোট লিখুন..." required style="flex:1;min-width:220px;padding:8px 12px;border:1.5px solid var(--mint-b);border-radius:10px;font:inherit">
+            <input type="text" id="noteTag" placeholder="ট্যাগ (যেমন: ইসম / ফি'ল)" style="width:170px;padding:8px 12px;border:1.5px solid var(--mint-b);border-radius:10px;font:inherit">
+            <button type="submit">নোট সংরক্ষণ</button>
+          </form>
+          ${notesHtml}
+        </section>
+      `;
+
+      document.getElementById("dashLogout").addEventListener("click", () => {
+        window.ArAuth.logout();
+        location.href = "index.html";
+      });
+
+      document.getElementById("noteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = document.getElementById("noteInput").value;
+        const tag = document.getElementById("noteTag").value;
+        if (window.ArAuth.addNote(txt, tag)) {
+          render();
+        }
+      });
+
+      app.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.ArAuth.deleteNote(btn.dataset.del);
+          render();
+        });
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>
