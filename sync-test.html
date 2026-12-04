@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সিঙ্ক পরীক্ষা</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#F6F9F8; color:#0F2922; font-family:'Tiro Bangla', serif; font-size:16px; line-height:1.55; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:21px; margin:0 0 4px; }
+  .box { background:#fff; border:1.5px solid #CFE0DD; border-radius:14px; padding:14px; margin-top:14px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  button { font:inherit; font-size:15px; background:#0F766E; color:#fff; border:0; border-radius:999px; padding:8px 16px; min-height:42px; cursor:pointer; }
+  button.alt { background:#fff; color:#0F766E; border:1.5px solid #0F766E; }
+  pre { white-space:pre-wrap; word-break:break-all; background:#F1F5F4; border-radius:10px; padding:10px; font-size:12px; max-height:240px; overflow:auto; margin:8px 0 0; direction:ltr; }
+  #msg { color:#B45309; min-height:1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>সিঙ্ক পরীক্ষা</h1>
+  <p style="margin:0;color:#475569;font-size:14.5px">Firebase ঠিকমতো জোড়া লাগল কিনা দেখার পাতা। পরীক্ষা শেষে মুছে ফেলা যাবে।</p>
+
+  <div class="box">
+    <div><b>অবস্থা:</b> <span id="st">লোড হচ্ছে...</span></div>
+    <div id="msg"></div>
+    <div class="row">
+      <button id="in">Google দিয়ে সাইন-ইন</button>
+      <button id="out" class="alt">সাইন-আউট</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b>পরীক্ষা: একটি শব্দ লিখুন</b>
+    <div class="row">
+      <button id="put">শব্দ "كَتَبَ" শেখা হয়েছে লিখুন</button>
+      <button id="del" class="alt">মুছুন</button>
+    </div>
+    <p style="margin:8px 0 0;font-size:14px;color:#475569">সাইন-ইন করে একটি শব্দ লিখুন। তারপর অন্য ফোন বা কম্পিউটারে এই পাতা খুলে একই অ্যাকাউন্টে সাইন-ইন করলে শব্দটি দেখা উচিত।</p>
+    <pre id="data">{}</pre>
+  </div>
+</main>
+
+<script type="module" src="store.js"></script>
+<script type="module">
+  const st = document.getElementById('st'), msg = document.getElementById('msg'), dataEl = document.getElementById('data');
+  function show() {
+    const S = window.Store;
+    const u = S.user;
+    st.textContent = !S.cloudAvailable ? 'শুধু এই ব্রাউজারে (ক্লাউড বন্ধ, কনফিগ দেখুন)'
+      : u ? 'সাইন-ইন: ' + (u.name || u.email) + ' (ক্লাউডে সিঙ্ক চলছে)'
+          : 'সাইন-ইন নেই (শুধু এই ব্রাউজারে)';
+    dataEl.textContent = JSON.stringify(S.state, null, 2);
+  }
+  let wired = false;
+  window.addEventListener('store-ready', () => { show(); wire(); });
+  function wire() {
+    if (wired) return;
+    wired = true;
+    const S = window.Store;
+    S.on('change', show); S.on('auth', show);
+    document.getElementById('in').onclick = async () => {
+      msg.textContent = '';
+      try { await S.signIn(); }
+      catch (e) { msg.textContent = e.message === 'cloud-disabled' ? 'ক্লাউড চালু নেই। firebase-config.js ঠিক আছে কিনা দেখুন।' : 'সাইন-ইন হয়নি: ' + (e.code || e.message); }
+    };
+    document.getElementById('out').onclick = () => S.signOut();
+    document.getElementById('put').onclick = () => S.put('words', 'v_katab', { status: 'learning', correct: 1, wrong: 0 });
+    document.getElementById('del').onclick = () => S.remove('words', 'v_katab');
+  }
+  if (window.Store && window.Store.ready) window.Store.ready.then(() => { show(); wire(); });
+</script>
+</body>
+</html>
