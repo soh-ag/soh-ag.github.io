@@ -1,0 +1,152 @@
+{
+  "_readme": [
+    "এটি ডেটা-মডেলের খসড়া, চূড়ান্ত কোড নয়। একটি ক্রিয়া, দুটি ইসম ও একটি বাক্য দিয়ে কাঠামো দেখানো হয়েছে।",
+    "তিন স্তর: lexicon (শব্দভাণ্ডার, প্রতি শব্দ একবার), forms (রূপ-তালিকা, প্রতি রূপ একবার), sentences (সংলাপের লাইন ও উদাহরণ বাক্য, একই কাঠামো)।",
+    "রঙের id গুলো irab-colors.json থেকে আসে। নতুন ই'রাব টার্ম শিখলে শুধু ওই ফাইলে একটি সারি যোগ হবে।",
+    "review.state: unverified (যাচাই বাকি) বা verified (যাচাইকৃত)। শিক্ষার্থীরা unverified চিহ্ন দেখতে পাবে।",
+    "progressExample শিক্ষার্থীর নিজের অগ্রগতি, এটি কনটেন্ট ফাইলে থাকবে না, থাকবে Firebase-এ। এখানকার সংখ্যা শুধু উদাহরণ।"
+  ],
+
+  "lexicon": {
+    "v:katab": {
+      "type": "verb",
+      "root": ["ك", "ت", "ب"],
+      "bab": "نَصَرَ يَنْصُرُ",
+      "core": {
+        "madi": "كَتَبَ",
+        "mudari": "يَكْتُبُ",
+        "fail": "كَاتِبٌ",
+        "masdar": "كِتَابَةٌ",
+        "meaningBn": "লেখা (সে লিখেছে)",
+        "example": { "sentence": "s:0001" }
+      },
+      "more": {
+        "masdarAlt": ["كَتْبٌ"],
+        "maful": "مَكْتُوبٌ",
+        "amr": "اُكْتُبْ",
+        "nahi": "لَا تَكْتُبْ"
+      },
+      "sarfKabir": null,
+      "review": { "state": "unverified", "by": null, "date": null }
+    },
+
+    "n:talib": {
+      "type": "noun",
+      "root": ["ط", "ل", "ب"],
+      "core": {
+        "singular": "طَالِبٌ",
+        "plural": "طُلَّابٌ",
+        "gender": "muzakkar",
+        "meaningBn": "ছাত্র",
+        "example": { "sentence": "s:0001" }
+      },
+      "more": { "pluralAlt": ["طَلَبَةٌ"] },
+      "review": { "state": "unverified", "by": null, "date": null }
+    },
+
+    "n:dars": {
+      "type": "noun",
+      "root": ["د", "ر", "س"],
+      "core": {
+        "singular": "دَرْسٌ",
+        "plural": "دُرُوسٌ",
+        "gender": "muzakkar",
+        "meaningBn": "পাঠ",
+        "example": { "sentence": "s:0001" }
+      },
+      "more": {},
+      "review": { "state": "unverified", "by": null, "date": null }
+    }
+  },
+
+  "forms": {
+    "f:yaktubu": {
+      "surface": "يَكْتُبُ",
+      "lemma": "v:katab",
+      "info": { "tense": "mudari", "person": "gaib", "number": "mufrad", "gender": "muzakkar" },
+      "segments": [
+        { "t": "يَ", "kind": "prefix", "noteBn": "মুদারির চিহ্ন: গায়িব, একবচন, পুংলিঙ্গ" },
+        { "t": "كْ", "kind": "root", "i": 0 },
+        { "t": "تُ", "kind": "root", "i": 1 },
+        { "t": "بُ", "kind": "root", "i": 2, "noteBn": "শেষের পেশ: মারফু'" }
+      ],
+      "customSteps": null,
+      "review": { "state": "unverified", "by": null, "date": null }
+    },
+
+    "f:attalibu": {
+      "surface": "الطَّالِبُ",
+      "lemma": "n:talib",
+      "info": { "number": "mufrad", "gender": "muzakkar", "definite": true, "case": "marfu" },
+      "segments": [
+        { "t": "ال", "kind": "article", "noteBn": "নির্দিষ্টতা। সূর্য-হরফের কারণে ل পড়া হয় না, ط-তে তাশদীদ আসে" },
+        { "t": "طَّ", "kind": "root", "i": 0 },
+        { "t": "ا", "kind": "pattern", "noteBn": "ফা'ইলের ওজনের আলিফ" },
+        { "t": "لِ", "kind": "root", "i": 1 },
+        { "t": "بُ", "kind": "root", "i": 2, "noteBn": "শেষের পেশ: মারফু'" }
+      ],
+      "customSteps": null,
+      "review": { "state": "unverified", "by": null, "date": null }
+    },
+
+    "f:addarsa": {
+      "surface": "الدَّرْسَ",
+      "lemma": "n:dars",
+      "info": { "number": "mufrad", "gender": "muzakkar", "definite": true, "case": "mansub" },
+      "segments": [
+        { "t": "ال", "kind": "article", "noteBn": "নির্দিষ্টতা। সূর্য-হরফের কারণে ل পড়া হয় না, د-তে তাশদীদ আসে" },
+        { "t": "دَّ", "kind": "root", "i": 0 },
+        { "t": "رْ", "kind": "root", "i": 1 },
+        { "t": "سَ", "kind": "root", "i": 2, "noteBn": "শেষের যবর: মানসুব" }
+      ],
+      "customSteps": null,
+      "review": { "state": "unverified", "by": null, "date": null }
+    }
+  },
+
+  "sentences": {
+    "s:0001": {
+      "ar": "يَكْتُبُ الطَّالِبُ الدَّرْسَ",
+      "bn": "ছাত্রটি পাঠ লিখছে।",
+      "tokens": [
+        { "t": "يَكْتُبُ", "form": "f:yaktubu" },
+        { "t": "الطَّالِبُ", "form": "f:attalibu" },
+        { "t": "الدَّرْسَ", "form": "f:addarsa" }
+      ],
+      "irab": {
+        "type": "jumla-filiyya",
+        "roles": [
+          { "token": 0, "role": "fil-mudari" },
+          { "token": 1, "role": "fail", "linkTo": 0, "whyBn": "ফা'ইল, তাই মারফু' (পেশ)" },
+          { "token": 2, "role": "maful-bihi", "linkTo": 0, "whyBn": "মাফ'উল, তাই মানসুব (যবর)" }
+        ]
+      },
+      "review": { "state": "unverified", "by": null, "date": null }
+    }
+  },
+
+  "progressExample": {
+    "_note": "Firebase-এ থাকবে। কনটেন্ট বদলালেও এটি নষ্ট হয় না, কারণ শুধু শব্দের id ধরে রাখে। সংখ্যাগুলো উদাহরণ।",
+    "words": {
+      "v:katab": {
+        "status": "learning",
+        "due": "2026-12-06",
+        "stability": 2.3,
+        "difficulty": 5.1,
+        "reps": 3,
+        "lapses": 0,
+        "correct": 3,
+        "wrong": 1,
+        "last": "2026-12-04"
+      }
+    },
+    "dialogues": {
+      "family-home": { "opened": true, "finished": false, "lastLine": 9 }
+    },
+    "quizResults": [
+      { "mode": "random20", "score": 16, "total": 20, "date": "2026-12-04" }
+    ],
+    "bookmarks": ["v:katab"],
+    "notes": []
+  }
+}
