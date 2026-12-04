@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ই'রাব ও সরফ নমুনা</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'ArabicMain';
+  src: local('KFGQPC Uthman Taha Naskh'),
+       url('fonts/KFGQPC-Uthman-Taha-Naskh.ttf') format('truetype');
+  font-display: swap;
+}
+:root { --bg:#F6F9F8; --ink:#0F2922; --slate:#475569; --card:#fff; --b:#CFE0DD; --teal:#0F766E; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Tiro Bangla', serif; font-size:16px; line-height:1.55; }
+.ar { font-family:'ArabicMain','Amiri',serif; direction:rtl; }
+main { max-width:640px; margin:0 auto; padding:20px 16px 56px; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:17px; margin:30px 0 10px; }
+.sub { margin:0; color:var(--slate); font-size:14.5px; }
+.card { background:var(--card); border:1.5px solid var(--b); border-radius:14px; padding:14px; }
+
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.pill { font:inherit; font-size:14px; background:#fff; color:var(--teal); border:1.5px solid var(--teal); border-radius:999px; padding:6px 14px; cursor:pointer; min-height:40px; }
+.pill.on { background:var(--teal); color:#fff; }
+
+/* বাক্যের শব্দ: ডিফল্টে সাধারণ লেখা, লিংকের মতো */
+.sent { display:flex; flex-wrap:wrap; gap:6px 12px; direction:rtl; padding:8px 2px; }
+.w { --fg:var(--ink); --bgc:transparent; --line:#94A3B8; --bs:solid;
+     font:inherit; direction:ltr; display:flex; flex-direction:column; align-items:center;
+     background:none; color:var(--ink); border:1.5px solid transparent; border-radius:8px;
+     padding:0 8px 2px; cursor:pointer; }
+.w .tx { font-family:'ArabicMain','Amiri',serif; font-size:30px; line-height:1.7; direction:rtl;
+         text-decoration:underline dotted #94A3B8; text-decoration-thickness:1px; text-underline-offset:8px; }
+.w .lb, .w .lb2 { display:none; font-size:12.5px; line-height:1.4; color:var(--fg); }
+.w .lb2 { font-size:11.5px; border-radius:6px; padding:0 6px; margin-top:2px; }
+
+/* ট্যাপ করা শব্দ: লেখা ভূমিকার রঙে, সরু বর্ডার */
+.w.sel { color:var(--fg); background:var(--bgc); border:1.5px var(--bs) var(--line); }
+.w.sel .tx, .w.lit .tx, .rich .w .tx { text-decoration:none; }
+
+/* সব ই'রাব রঙ চালু / ধাপে ধাপে */
+.rich .w, .w.lit { color:var(--fg); background:var(--bgc); border-bottom:3px var(--bs) var(--line); }
+.rich .w .lb, .rich .w .lb2, .w.lit .lb, .w.lit .lb2 { display:block; }
+.w.linked { outline:1.5px dashed var(--ink); outline-offset:2px; }
+
+.detail { margin-top:10px; border-radius:12px; padding:10px 14px; background:#F1F5F4; font-size:15px; min-height:52px; }
+.detail b { font-size:16px; }
+.type { font-size:13.5px; color:var(--slate); margin-top:6px; }
+
+/* সরফ অ্যানিমেশন */
+.sarf { margin-top:12px; border:1.5px solid var(--b); border-radius:12px; padding:12px; background:#fff; }
+.sarf h4 { margin:0 0 8px; font-size:14px; color:var(--slate); font-weight:normal; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+.badge { font-size:11.5px; background:#FEF3C7; color:#92400E; border-radius:999px; padding:1px 8px; white-space:nowrap; }
+.segrow { display:flex; direction:rtl; justify-content:center; flex-wrap:wrap; gap:0; transition:gap .5s; font-family:'ArabicMain','Amiri',serif; font-size:36px; line-height:1.7; }
+.segrow.split { gap:12px; }
+.seg { color:var(--ink); transition:color .5s, opacity .5s; }
+.seg.dim { opacity:.4; }
+.seg.hot { color:var(--teal); }
+.snote { min-height:44px; font-size:14px; color:var(--slate); text-align:center; margin:2px 0 8px; }
+.rootrow { display:flex; direction:rtl; justify-content:center; gap:12px; font-family:'ArabicMain','Amiri',serif; font-size:30px; opacity:0; transform:translateY(-8px); transition:opacity .5s, transform .5s; }
+.rootrow.show { opacity:1; transform:none; }
+.rootrow span { border:1.5px solid var(--teal); color:var(--teal); background:#E6F4F2; border-radius:10px; padding:0 12px; }
+.core { display:flex; direction:rtl; flex-wrap:wrap; gap:8px; margin-top:12px; justify-content:center; }
+.cchip { opacity:0; transform:translateY(8px); transition:opacity .4s, transform .4s; border:1.5px solid var(--b); border-radius:10px; padding:4px 4px; text-align:center; background:#F6F9F8; flex:1 1 64px; min-width:64px; }
+.cchip.show { opacity:1; transform:none; }
+.cchip .a { display:block; font-family:'ArabicMain','Amiri',serif; font-size:21px; line-height:1.6; direction:rtl; }
+.cchip .n { font-size:12.5px; color:var(--slate); }
+.mean { text-align:center; margin-top:10px; font-size:15px; opacity:0; transition:opacity .5s; }
+.mean.show { opacity:1; }
+.acts { display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+.mini { font:inherit; font-size:13.5px; background:#fff; color:var(--teal); border:1.5px solid var(--teal); border-radius:999px; padding:4px 14px; min-height:36px; cursor:pointer; }
+.nodata { font-size:14px; color:var(--slate); text-align:center; padding:6px 0; }
+
+/* নিচ থেকে উঠে আসা শিট */
+.sheet { position:fixed; left:0; right:0; bottom:0; max-width:640px; margin:0 auto; background:#fff;
+  border-radius:18px 18px 0 0; box-shadow:0 -6px 24px rgba(15,41,34,.2); transform:translateY(108%);
+  transition:transform .35s ease; z-index:20; max-height:58vh; overflow:auto; padding:10px 14px 22px; }
+.sheet.open { transform:none; }
+.sheet .grab { width:40px; height:4px; border-radius:2px; background:#CBD5D1; margin:0 auto 8px; }
+.sheet .x { position:absolute; top:8px; inset-inline-end:10px; font:inherit; font-size:16px; border:0; background:#F1F5F4; color:var(--slate); border-radius:50%; width:36px; height:36px; cursor:pointer; }
+.sheet .sarf { border:0; padding:0; margin:0; }
+.sheet .sarf h4 { padding-inline-end:44px; }
+.cchip .n { direction:ltr; unicode-bidi:isolate; }
+body.sheet-open { padding-bottom:60vh; }
+.sum { cursor:pointer; font-size:15px; color:var(--teal); min-height:40px; display:flex; align-items:center; }
+
+/* নিজের বাক্য */
+textarea { width:100%; font-family:'ArabicMain','Amiri',serif; font-size:24px; direction:rtl; border:1.5px solid var(--b); border-radius:10px; padding:8px 10px; background:#fff; color:var(--ink); }
+.row { display:flex; align-items:center; gap:10px; margin-top:8px; }
+.row .rw { font-family:'ArabicMain','Amiri',serif; font-size:24px; min-width:84px; direction:rtl; text-align:center; }
+select { flex:1; font:inherit; font-size:15px; min-height:42px; border:1.5px solid var(--b); border-radius:10px; padding:4px 8px; background:#fff; color:var(--ink); }
+pre { white-space:pre-wrap; word-break:break-all; direction:ltr; background:#F1F5F4; border-radius:10px; padding:10px; font-size:12px; margin:10px 0 0; max-height:180px; overflow:auto; }
+
+/* প্যালেট */
+.fam { margin-bottom:16px; }
+.fam h3 { font-size:14.5px; margin:0 0 6px; color:var(--slate); font-weight:normal; }
+.fam h3 .ar { font-size:17px; color:var(--ink); margin-inline-start:6px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { display:flex; flex-direction:column; align-items:center; border-radius:10px; padding:6px 12px 5px; border-bottom:4px solid; min-width:92px; }
+.chip .a { font-family:'ArabicMain','Amiri',serif; font-size:20px; line-height:1.5; direction:rtl; }
+.chip .n { font-size:12.5px; }
+.note { font-size:13.5px; color:var(--slate); margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ই'রাব ও সরফ: নমুনা</h1>
+  <p class="sub">ফোনে দেখুন। শুরুতে বাক্যটি সাধারণ লেখা, কোনো শব্দে ট্যাপ করলে তার তথ্য আসবে।</p>
+
+  <h2>১. বাক্য পড়া ও শব্দে ট্যাপ</h2>
+  <div class="card">
+    <div class="bar" id="sbar">
+      <button type="button" class="pill on" data-s="0">বাক্য ১</button>
+      <button type="button" class="pill" data-s="1">বাক্য ২</button>
+      <button type="button" class="pill" data-s="2">বাক্য ৩</button>
+    </div>
+    <div class="bar">
+      <button type="button" class="pill" id="rich">সব ই'রাব রঙ দেখান</button>
+      <button type="button" class="pill" id="step">ধাপে ধাপে ই'রাব</button>
+    </div>
+    <div id="sent" class="sent"></div>
+    <div id="type" class="type"></div>
+    <div id="detail" class="detail">কোনো শব্দে ট্যাপ করুন।</div>
+  </div>
+
+  <h2>৩. সব ভূমিকা (পরিবার অনুযায়ী)</h2>
+  <div id="fams"></div>
+  <p class="note">রঙ কখনো একা নয়: লেবেল সবসময় থাকবে, গৌণ ভূমিকা ড্যাশ বর্ডারে।</p>
+  <h2>৪. এডমিন টুল (শিক্ষার্থীদের পাতায় থাকবে না)</h2>
+  <details class="card"><summary class="sum">নিজের বাক্য বিশ্লেষণ: ভূমিকা বেছে JSON বানান</summary>
+    <textarea id="own" rows="2" placeholder="এখানে আরবি বাক্য লিখুন">كَتَبَ الْوَلَدُ الرِّسَالَةَ</textarea>
+    <div class="bar" style="margin-top:8px">
+      <button type="button" class="pill" id="split">শব্দে ভাগ করুন</button>
+    </div>
+    <div id="ownrows"></div>
+    <div id="ownout" class="sent rich"></div>
+    <div class="bar">
+      <button type="button" class="pill" id="copyjson">JSON তৈরি করুন</button>
+    </div>
+    <pre id="jsonout" hidden></pre>
+    <p class="note">এই টুল আপনার বেছে নেওয়া ভূমিকা রঙিন করে দেখায়। ভূমিকা শুদ্ধ কিনা তা নিজে যাচাই করে না।</p>
+  </details>
+
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-label="শব্দের তথ্য">
+  <div class="grab"></div>
+  <button type="button" class="x" id="close" aria-label="বন্ধ করুন">✕</button>
+  <div id="sarf"></div>
+</div>
+
+<script>
+const PALETTE = {
+  "version": 1,
+  "note": "নতুন টার্ম শিখলে শুধু উপযুক্ত পরিবারে একটি সারি যোগ করুন; কোডে হাত দিতে হবে না। line=রেখা/বর্ডার, bg=হালকা পটভূমি, fg=লেখার রঙ। style: dashed হলে ড্যাশ বর্ডার।",
+  "families": [
+    {
+      "id": "fil",
+      "nameBn": "ক্রিয়া",
+      "nameAr": "فِعْلٌ",
+      "terms": [
+        {
+          "id": "fil-madi",
+          "ar": "فِعْلٌ مَاضٍ",
+          "bn": "ফি'লে মাদী",
+          "line": "#0F766E",
+          "bg": "#E2EFEE",
+          "fg": "#0F766E",
+          "style": "solid"
+        },
+        {
+          "id": "fil-mudari",
+          "ar": "فِعْلٌ مُضَارِعٌ",
+          "bn": "ফি'লে মুদারে",
+          "line": "#0D9488",
+          "bg": "#E2F2F1",
+          "fg": "#0B796F",
+          "style": "solid"
+        },
+        {
+          "id": "fil-amr",
+          "ar": "فِعْلُ أَمْرٍ",
+          "bn": "ফি'লে আমর",
+          "line": "#115E59",
+          "bg": "#E2ECEB",
+          "fg": "#115E59",
+          "style": "solid"
+        },
+        {
+          "id": "fil-nahi",
+          "ar": "فِعْلُ نَهْيٍ",
+          "bn": "ফি'লে নাহি",
+          "line": "#0F4C47",
+          "bg": "#E2EAE9",
+          "fg": "#0F4C47",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "nameBn": "কর্তা",
+      "nameAr": "فَاعِلٌ",
+      "terms": [
+        {
+          "id": "fail",
+          "ar": "فَاعِلٌ",
+          "bn": "ফা'ইল",
+          "line": "#1D4ED8",
+          "bg": "#E4EAFA",
+          "fg": "#1D4ED8",
+          "style": "solid"
+        },
+        {
+          "id": "fail-mustatir",
+          "ar": "فَاعِلٌ مُسْتَتِرٌ",
+          "bn": "লুকানো ফা'ইল",
+          "line": "#1D4ED8",
+          "bg": "#E4EAFA",
+          "fg": "#1D4ED8",
+          "style": "dashed"
+        },
+        {
+          "id": "naib-fail",
+          "ar": "نَائِبُ الْفَاعِلِ",
+          "bn": "নায়িবে ফা'ইল",
+          "line": "#3B82F6",
+          "bg": "#E7F0FE",
+          "fg": "#306AC8",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "maful",
+      "nameBn": "কর্ম ও সংশ্লিষ্ট",
+      "nameAr": "مَفْعُولٌ",
+      "terms": [
+        {
+          "id": "maful-bihi",
+          "ar": "مَفْعُولٌ بِهِ",
+          "bn": "মাফ'উল বিহি",
+          "line": "#D97706",
+          "bg": "#FAEFE1",
+          "fg": "#A05704",
+          "style": "solid"
+        },
+        {
+          "id": "maful-mutlaq",
+          "ar": "مَفْعُولٌ مُطْلَقٌ",
+          "bn": "মাফ'উল মুতলাক",
+          "line": "#B45309",
+          "bg": "#F6EAE1",
+          "fg": "#AB4F09",
+          "style": "solid"
+        },
+        {
+          "id": "maful-li-ajlihi",
+          "ar": "مَفْعُولٌ لِأَجْلِهِ",
+          "bn": "মাফ'উল লিআজলিহি",
+          "line": "#CB8309",
+          "bg": "#FEF3E2",
+          "fg": "#9A6407",
+          "style": "solid"
+        },
+        {
+          "id": "maful-fihi",
+          "ar": "مَفْعُولٌ فِيهِ",
+          "bn": "মাফ'উল ফীহি",
+          "line": "#BE8204",
+          "bg": "#F9F1E1",
+          "fg": "#946503",
+          "style": "solid"
+        },
+        {
+          "id": "maful-maahu",
+          "ar": "مَفْعُولٌ مَعَهُ",
+          "bn": "মাফ'উল মা'আহু",
+          "line": "#A16207",
+          "bg": "#F4ECE1",
+          "fg": "#995D07",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "jar",
+      "nameBn": "জার-মাজরুর",
+      "nameAr": "جَارٌّ وَمَجْرُورٌ",
+      "terms": [
+        {
+          "id": "harf-jar",
+          "ar": "حَرْفُ جَرٍّ",
+          "bn": "হরফে জার",
+          "line": "#6D28D9",
+          "bg": "#EDE5FA",
+          "fg": "#6D28D9",
+          "style": "solid"
+        },
+        {
+          "id": "majrur",
+          "ar": "مَجْرُورٌ",
+          "bn": "মাজরুর",
+          "line": "#8B5CF6",
+          "bg": "#F1EBFE",
+          "fg": "#774FD3",
+          "style": "solid"
+        },
+        {
+          "id": "mutaalliq",
+          "ar": "مُتَعَلِّقٌ",
+          "bn": "মুতা'আল্লিক বিল-ফি'ল",
+          "line": "#7C3AED",
+          "bg": "#EFE7FD",
+          "fg": "#7C3AED",
+          "style": "dashed"
+        }
+      ]
+    },
+    {
+      "id": "idafa",
+      "nameBn": "ইদাফা",
+      "nameAr": "إِضَافَةٌ",
+      "terms": [
+        {
+          "id": "mudaf",
+          "ar": "مُضَافٌ",
+          "bn": "মুযাফ",
+          "line": "#BE185D",
+          "bg": "#F7E3EC",
+          "fg": "#BE185D",
+          "style": "solid"
+        },
+        {
+          "id": "mudaf-ilayhi",
+          "ar": "مُضَافٌ إِلَيْهِ",
+          "bn": "মুযাফ ইলাইহি",
+          "line": "#DB2777",
+          "bg": "#FBE5EF",
+          "fg": "#C6236B",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "tabi",
+      "nameBn": "তাওয়াবি' (অনুগামী)",
+      "nameAr": "التَّوَابِعُ",
+      "terms": [
+        {
+          "id": "sifa",
+          "ar": "صِفَةٌ",
+          "bn": "সিফা",
+          "line": "#15803D",
+          "bg": "#E3F0E8",
+          "fg": "#147A3A",
+          "style": "solid"
+        },
+        {
+          "id": "mawsuf",
+          "ar": "مَوْصُوفٌ",
+          "bn": "মাওসুফ",
+          "line": "#16A34A",
+          "bg": "#E3F4E9",
+          "fg": "#117E39",
+          "style": "solid"
+        },
+        {
+          "id": "matuf",
+          "ar": "مَعْطُوفٌ",
+          "bn": "মা'তুফ",
+          "line": "#059669",
+          "bg": "#E1F2ED",
+          "fg": "#047A56",
+          "style": "solid"
+        },
+        {
+          "id": "matuf-alayhi",
+          "ar": "مَعْطُوفٌ عَلَيْهِ",
+          "bn": "মা'তুফ আলাইহি",
+          "line": "#047857",
+          "bg": "#E1EFEB",
+          "fg": "#047857",
+          "style": "solid"
+        },
+        {
+          "id": "badal",
+          "ar": "بَدَلٌ",
+          "bn": "বদল",
+          "line": "#65A30D",
+          "bg": "#EDF4E2",
+          "fg": "#4A780A",
+          "style": "solid"
+        },
+        {
+          "id": "tawkid",
+          "ar": "تَوْكِيدٌ",
+          "bn": "তাকিদ",
+          "line": "#4D7C0F",
+          "bg": "#EAEFE2",
+          "fg": "#49760E",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "nominal",
+      "nameBn": "নামবাচক বাক্য",
+      "nameAr": "جُمْلَةٌ اسْمِيَّةٌ",
+      "terms": [
+        {
+          "id": "mubtada",
+          "ar": "مُبْتَدَأٌ",
+          "bn": "মুবতাদা",
+          "line": "#334155",
+          "bg": "#E7E8EB",
+          "fg": "#334155",
+          "style": "solid"
+        },
+        {
+          "id": "khabar",
+          "ar": "خَبَرٌ",
+          "bn": "খবর",
+          "line": "#C2410C",
+          "bg": "#F8E8E2",
+          "fg": "#B83E0B",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "nawasikh",
+      "nameBn": "নাওয়াসিখ",
+      "nameAr": "النَّوَاسِخُ",
+      "terms": [
+        {
+          "id": "ism-kana",
+          "ar": "اسْمُ كَانَ",
+          "bn": "ইসমে কানা",
+          "line": "#4338CA",
+          "bg": "#E8E7F9",
+          "fg": "#4338CA",
+          "style": "solid"
+        },
+        {
+          "id": "khabar-kana",
+          "ar": "خَبَرُ كَانَ",
+          "bn": "খবরে কানা",
+          "line": "#6366F1",
+          "bg": "#ECEDFD",
+          "fg": "#595CDA",
+          "style": "solid"
+        },
+        {
+          "id": "ism-inna",
+          "ar": "اسْمُ إِنَّ",
+          "bn": "ইসমে ইন্না",
+          "line": "#4F46E5",
+          "bg": "#EAE9FC",
+          "fg": "#4F46E5",
+          "style": "solid"
+        },
+        {
+          "id": "khabar-inna",
+          "ar": "خَبَرُ إِنَّ",
+          "bn": "খবরে ইন্না",
+          "line": "#7984E9",
+          "bg": "#F0F1FE",
+          "fg": "#5F67B6",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "fudla",
+      "nameBn": "বর্ণনা ও অন্যান্য",
+      "nameAr": "الْفَضَلَاتُ",
+      "terms": [
+        {
+          "id": "hal",
+          "ar": "حَالٌ",
+          "bn": "হাল",
+          "line": "#0891B2",
+          "bg": "#E1F2F6",
+          "fg": "#077691",
+          "style": "solid"
+        },
+        {
+          "id": "tamyiz",
+          "ar": "تَمْيِيزٌ",
+          "bn": "তামইয",
+          "line": "#0E7490",
+          "bg": "#E2EEF2",
+          "fg": "#0E7490",
+          "style": "solid"
+        },
+        {
+          "id": "mustathna",
+          "ar": "مُسْتَثْنًى",
+          "bn": "মুস্তাসনা",
+          "line": "#0369A1",
+          "bg": "#E1EDF4",
+          "fg": "#0369A1",
+          "style": "solid"
+        },
+        {
+          "id": "munada",
+          "ar": "مُنَادًى",
+          "bn": "মুনাদা",
+          "line": "#05A1BB",
+          "bg": "#E1F6FA",
+          "fg": "#04798D",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "harf",
+      "nameBn": "হরফ",
+      "nameAr": "حُرُوفٌ",
+      "terms": [
+        {
+          "id": "harf-atf",
+          "ar": "حَرْفُ عَطْفٍ",
+          "bn": "হরফে আতফ",
+          "line": "#64748B",
+          "bg": "#ECEEF1",
+          "fg": "#5A697D",
+          "style": "solid"
+        },
+        {
+          "id": "harf-nida",
+          "ar": "حَرْفُ نِدَاءٍ",
+          "bn": "হরফে নিদা",
+          "line": "#475569",
+          "bg": "#E9EBED",
+          "fg": "#475569",
+          "style": "solid"
+        },
+        {
+          "id": "harf-istithna",
+          "ar": "حَرْفُ اسْتِثْنَاءٍ",
+          "bn": "হরফে ইস্তিসনা",
+          "line": "#8390A3",
+          "bg": "#F2F4F6",
+          "fg": "#626C7A",
+          "style": "solid"
+        },
+        {
+          "id": "harf-other",
+          "ar": "حَرْفٌ",
+          "bn": "অন্যান্য হরফ",
+          "line": "#78716C",
+          "bg": "#EFEEED",
+          "fg": "#6C6661",
+          "style": "solid"
+        }
+      ]
+    }
+  ],
+  "sentenceTypes": [
+    {
+      "id": "jumla-filiyya",
+      "ar": "جُمْلَةٌ فِعْلِيَّةٌ",
+      "bn": "জুমলা ফি'লিইয়্যাহ",
+      "ref": "fil-madi"
+    },
+    {
+      "id": "jumla-ismiyya",
+      "ar": "جُمْلَةٌ اسْمِيَّةٌ",
+      "bn": "জুমলা ইসমিইয়্যাহ",
+      "ref": "mubtada"
+    }
+  ]
+};
+
+const SENTENCES = [
+  { type: "jumla-filiyya", words: [
+    { t: "يَكْتُبُ", roles: ["fil-mudari"], why: "ফি'লে মুদারে। বাক্য ফি'ল দিয়ে শুরু, তাই জুমলা ফি'লিইয়্যাহ।" },
+    { t: "الطَّالِبُ", roles: ["fail"], linkTo: 0, why: "ফা'ইল, তাই মারফু' (পেশ)।" },
+    { t: "الدَّرْسَ", roles: ["maful-bihi"], linkTo: 0, why: "মাফ'উল, তাই মানসুব (যবর)।" } ] },
+  { type: "jumla-filiyya", words: [
+    { t: "كَتَبَتْ", roles: ["fil-madi"], why: "ফি'লে মাদী। শেষের تْ মুয়ান্নাস ফা'ইলের চিহ্ন।" },
+    { t: "فَاطِمَةُ", roles: ["fail"], linkTo: 0, why: "ফা'ইল, তাই মারফু' (পেশ)।" },
+    { t: "رِسَالَةً", roles: ["maful-bihi", "mawsuf"], linkTo: 0, why: "মাফ'উল (মানসুব)। একই সঙ্গে সিফার মাওসুফ।" },
+    { t: "قَصِيرَةً", roles: ["sifa"], linkTo: 2, why: "সিফা। মাওসুফের সঙ্গে মিল: মানসুব, নাকিরা, মুয়ান্নাস, একবচন।" } ] },
+  { type: "jumla-ismiyya", words: [
+    { t: "مِفْتَاحُ", roles: ["mubtada", "mudaf"], why: "মুবতাদা (মারফু')। আবার মুযাফ, তাই তানবীন নেই।" },
+    { t: "الْبَيْتِ", roles: ["mudaf-ilayhi"], linkTo: 0, why: "মুযাফ ইলাইহি, সবসময় মাজরুর (যের)।" },
+    { t: "فِي", roles: ["harf-jar"], why: "হরফে জার।" },
+    { t: "الْحَقِيبَةِ", roles: ["majrur"], linkTo: 2, why: "হরফে জারের পর মাজরুর (যের)।" } ] }
+];
+
+/* সরফ ডেটা (নমুনা: শুধু বাক্য ১-এর তিন শব্দ) */
+const LEX = {
+  "v:katab": { root: ["ك","ت","ب"], meaning: "লেখা (সে লিখেছে)",
+    core: [["মাদী","كَتَبَ",1],["মুদারি'","يَكْتُبُ",1],["ফাইলুন","كَاتِبٌ",1],["মাসদার","كِتَابَةٌ",1]] },
+  "n:talib": { root: ["ط","ل","ب"], meaning: "ছাত্র",
+    core: [["একবচন","طَالِبٌ",1],["বহুবচন","طُلَّابٌ",1],["লিঙ্গ","পুংলিঙ্গ",0]] },
+  "n:dars": { root: ["د","ر","س"], meaning: "পাঠ",
+    core: [["একবচন","دَرْسٌ",1],["বহুবচন","دُرُوسٌ",1],["লিঙ্গ","পুংলিঙ্গ",0]] }
+};
+const FORMS = {
+  "يَكْتُبُ": { lemma: "v:katab", segs: [
+    { t: "يَ", k: "prefix", n: "মুদারির চিহ্ন: গায়িব, একবচন, পুংলিঙ্গ" },
+    { t: "كْ", k: "root" }, { t: "تُ", k: "root" },
+    { t: "بُ", k: "root", n: "শেষের পেশ: মারফু'" } ] },
+  "الطَّالِبُ": { lemma: "n:talib", segs: [
+    { t: "ال", k: "prefix", n: "নির্দিষ্টতা (সূর্য-হরফের কারণে ل পড়া হয় না, ط-তে তাশদীদ আসে)" },
+    { t: "طَّ", k: "root" },
+    { t: "ا", k: "pattern", n: "ফা'ইলের ওজনের আলিফ" },
+    { t: "لِ", k: "root" },
+    { t: "بُ", k: "root", n: "শেষের পেশ: মারফু'" } ] },
+  "الدَّرْسَ": { lemma: "n:dars", segs: [
+    { t: "ال", k: "prefix", n: "নির্দিষ্টতা (সূর্য-হরফের কারণে ل পড়া হয় না, د-তে তাশদীদ আসে)" },
+    { t: "دَّ", k: "root" }, { t: "رْ", k: "root" },
+    { t: "سَ", k: "root", n: "শেষের যবর: মানসুব" } ] }
+};
+
+const T = {}; PALETTE.families.forEach(f => f.terms.forEach(t => T[t.id] = t));
+const ST = {}; PALETTE.sentenceTypes.forEach(s => ST[s.id] = s);
+const $ = id => document.getElementById(id);
+
+function setVars(el, term) {
+  el.style.setProperty('--fg', term.fg);
+  el.style.setProperty('--bgc', term.bg);
+  el.style.setProperty('--line', term.line);
+  el.style.setProperty('--bs', term.style === 'dashed' ? 'dashed' : 'solid');
+}
+function wordHTML(text, roles) {
+  const main = T[roles[0]];
+  let h = '<span class="tx"></span><span class="lb">' + main.bn + '</span>';
+  if (roles[1]) { const s = T[roles[1]];
+    h += '<span class="lb2" style="background:' + s.bg + ';color:' + s.fg + '">+ ' + s.bn + '</span>'; }
+  return h;
+}
+
+/* ---------- অংশ ১ ---------- */
+const sentEl = $('sent'), detEl = $('detail'), typeEl = $('type'), sarfEl = $('sarf');
+let cur = 0, stepIdx = -1, timers = [];
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+function resetStep() {
+  stepIdx = -1; $('step').textContent = "ধাপে ধাপে ই'রাব";
+  sentEl.querySelectorAll('.w').forEach(x => x.classList.remove('lit', 'linked'));
+}
+function renderSentence(i) {
+  cur = i; closeSheet(); resetStep();
+  sentEl.innerHTML = ''; sarfEl.innerHTML = '';
+  detEl.style.background = ''; detEl.textContent = 'কোনো শব্দে ট্যাপ করুন।';
+  const s = SENTENCES[i], st = ST[s.type];
+  typeEl.innerHTML = 'বাক্যের ধরন: <b>' + st.bn + '</b> <span class="ar">(' + st.ar + ')</span>';
+  s.words.forEach(w => {
+    const main = T[w.roles[0]];
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'w'; setVars(b, main);
+    b.innerHTML = wordHTML(w.t, w.roles);
+    b.querySelector('.tx').textContent = w.t;
+    b.addEventListener('click', () => {
+      sentEl.querySelectorAll('.w').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      detEl.style.background = main.bg;
+      detEl.innerHTML = '<b style="color:' + main.fg + '">' + w.roles.map(r => T[r].bn).join(' + ') + '</b><br>' + w.why;
+      playSarf(w.t);
+    });
+    sentEl.appendChild(b);
+  });
+}
+document.querySelectorAll('#sbar [data-s]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#sbar [data-s]').forEach(x => x.classList.toggle('on', x === btn));
+  renderSentence(+btn.dataset.s);
+}));
+$('rich').addEventListener('click', () => {
+  resetStep();
+  const on = sentEl.classList.toggle('rich');
+  $('rich').classList.toggle('on', on);
+  $('rich').textContent = on ? "সাধারণ বাক্যে ফিরুন" : "সব ই'রাব রঙ দেখান";
+});
+$('step').addEventListener('click', () => {
+  const s = SENTENCES[cur], n = s.words.length;
+  sentEl.classList.remove('rich'); $('rich').classList.remove('on'); $('rich').textContent = "সব ই'রাব রঙ দেখান";
+  sentEl.querySelectorAll('.w').forEach(x => x.classList.remove('sel'));
+  const els = sentEl.querySelectorAll('.w');
+  els.forEach(x => x.classList.remove('linked'));
+  if (stepIdx + 1 >= n) { resetStep(); detEl.style.background = ''; detEl.textContent = 'কোনো শব্দে ট্যাপ করুন।'; return; }
+  stepIdx++;
+  const w = s.words[stepIdx], main = T[w.roles[0]];
+  els[stepIdx].classList.add('lit');
+  if (w.linkTo != null) els[w.linkTo].classList.add('linked');
+  detEl.style.background = main.bg;
+  detEl.innerHTML = '<span style="color:var(--slate)">ধাপ ' + (stepIdx + 1) + '/' + n + '</span><br><b style="color:' + main.fg + '">' +
+    w.roles.map(r => T[r].bn).join(' + ') + '</b><br>' + w.why +
+    (w.linkTo != null ? '<br><span style="color:var(--slate)">যুক্ত: ' + s.words[w.linkTo].t + '</span>' : '');
+  $('step').textContent = stepIdx + 1 < n ? 'পরের ধাপ (' + (stepIdx + 2) + '/' + n + ')' : 'শেষ করুন';
+});
+
+/* সরফ অ্যানিমেশন: পুরো শব্দ -> ভাগ -> ধাতু -> মূল চার */
+function openSheet() { $('sheet').classList.add('open'); document.body.classList.add('sheet-open'); $('sheet').scrollTop = 0; }
+function closeSheet() { clearTimers(); $('sheet').classList.remove('open'); document.body.classList.remove('sheet-open'); }
+$('close').addEventListener('click', closeSheet);
+function playSarf(text) {
+  clearTimers(); openSheet();
+  const f = FORMS[text];
+  if (!f) { sarfEl.innerHTML = '<div class="sarf"><div class="nodata">এই শব্দের সরফ-ডেটা নমুনায় নেই (শুধু বাক্য ১-এর শব্দে আছে)।</div></div>'; return; }
+  const lex = LEX[f.lemma];
+  sarfEl.innerHTML =
+    '<div class="sarf"><h4><span>শব্দের গঠন</span><span class="badge">যাচাই বাকি</span></h4>' +
+    '<div class="segrow" id="segrow"></div><div class="snote" id="snote"></div>' +
+    '<div class="rootrow" id="rootrow"></div><div class="core" id="core"></div>' +
+    '<div class="mean" id="mean"></div>' +
+    '<div class="acts"><button type="button" class="mini" id="again">আবার দেখুন</button>' +
+    '<button type="button" class="mini" id="more">বিস্তারিত (সরফ কাবির)</button></div>' +
+    '<div class="nodata" id="kabir" hidden>সরফ কাবির এখানে আসবে (শুধু আপনার শেখা টার্ম)।</div></div>';
+  const row = $('segrow');
+  f.segs.forEach(s => { const sp = document.createElement('span'); sp.className = 'seg'; sp.textContent = s.t; row.appendChild(sp); });
+  const spans = row.querySelectorAll('.seg');
+  $('snote').textContent = 'পুরো শব্দ';
+  $('again').onclick = () => playSarf(text);
+  $('more').onclick = () => { $('kabir').hidden = !$('kabir').hidden; };
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  at(700, () => {
+    row.classList.add('split');
+    spans.forEach((sp, i) => { if (f.segs[i].k !== 'root') sp.classList.add('dim'); });
+    const notes = f.segs.filter(s => s.n).map(s => s.t + ' = ' + s.n);
+    $('snote').innerHTML = notes.join('<br>');
+  });
+  at(1900, () => {
+    spans.forEach((sp, i) => { if (f.segs[i].k === 'root') sp.classList.add('hot'); });
+    const rr = $('rootrow');
+    lex.root.forEach(c => { const s = document.createElement('span'); s.textContent = c; rr.appendChild(s); });
+    rr.classList.add('show');
+  });
+  at(2600, () => {
+    const core = $('core');
+    lex.core.forEach(c => {
+      const d = document.createElement('div'); d.className = 'cchip';
+      d.innerHTML = '<span class="a' + (c[2] ? '' : '') + '"></span><span class="n">' + c[0] + '</span>';
+      const a = d.querySelector('.a'); a.textContent = c[1];
+      if (!c[2]) { a.style.fontFamily = 'inherit'; a.style.fontSize = '16px'; a.style.direction = 'ltr'; a.style.lineHeight = '2.2'; }
+      core.appendChild(d);
+    });
+    core.querySelectorAll('.cchip').forEach((d, i) => timers.push(setTimeout(() => d.classList.add('show'), i * 450)));
+    timers.push(setTimeout(() => { $('mean').textContent = 'অর্থ: ' + lex.meaning; $('mean').classList.add('show'); }, lex.core.length * 450 + 200));
+  });
+}
+
+/* ---------- অংশ ২: নিজের বাক্য ---------- */
+const ownIn = $('own'), ownRows = $('ownrows'), ownOut = $('ownout'), jsonOut = $('jsonout');
+let ownWords = [], ownRoles = [];
+const optionsHTML = '<option value="">— ভূমিকা বাছুন —</option>' +
+  PALETTE.families.map(f => '<optgroup label="' + f.nameBn + '">' +
+    f.terms.map(t => '<option value="' + t.id + '">' + t.bn + '</option>').join('') + '</optgroup>').join('');
+
+function renderOwn() {
+  ownOut.innerHTML = '';
+  ownWords.forEach((w, i) => {
+    const sp = document.createElement('span'); sp.className = 'w';
+    const role = ownRoles[i];
+    if (role) { setVars(sp, T[role]); sp.innerHTML = wordHTML(w, [role]); }
+    else sp.innerHTML = '<span class="tx"></span>';
+    sp.querySelector('.tx').textContent = w;
+    ownOut.appendChild(sp);
+  });
+}
+function buildRows() {
+  ownWords = ownIn.value.trim().split(/\s+/).filter(Boolean);
+  ownRoles = ownWords.map(() => null);
+  ownRows.innerHTML = ''; jsonOut.hidden = true;
+  ownWords.forEach((w, i) => {
+    const r = document.createElement('div'); r.className = 'row';
+    const s1 = document.createElement('span'); s1.className = 'rw'; s1.textContent = w;
+    const sel = document.createElement('select'); sel.innerHTML = optionsHTML;
+    sel.addEventListener('change', () => { ownRoles[i] = sel.value || null; renderOwn(); });
+    r.appendChild(s1); r.appendChild(sel); ownRows.appendChild(r);
+  });
+  renderOwn();
+}
+$('split').addEventListener('click', buildRows);
+$('copyjson').addEventListener('click', () => {
+  const roles = ownRoles.map((r, i) => r ? { token: i, role: r } : null).filter(Boolean);
+  const first = ownRoles[0] || '';
+  const type = first.indexOf('fil-') === 0 ? 'jumla-filiyya' : (ownRoles.includes('mubtada') ? 'jumla-ismiyya' : null);
+  const obj = { ar: ownWords.join(' '), tokens: ownWords.map(t => ({ t })), irab: { type, roles } };
+  const txt = JSON.stringify(obj, null, 2);
+  jsonOut.textContent = txt; jsonOut.hidden = false;
+  try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) {}
+});
+
+/* ---------- অংশ ৩: প্যালেট ---------- */
+const famsEl = $('fams');
+PALETTE.families.forEach(f => {
+  const d = document.createElement('div'); d.className = 'fam';
+  d.innerHTML = '<h3>' + f.nameBn + ' <span class="ar">' + f.nameAr + '</span></h3><div class="chips">' +
+    f.terms.map(t => '<div class="chip" style="background:' + t.bg + ';color:' + t.fg + ';border-bottom-color:' + t.line + ';border-bottom-style:' + (t.style === 'dashed' ? 'dashed' : 'solid') + '">' +
+      '<span class="a">' + t.ar + '</span><span class="n">' + t.bn + '</span></div>').join('') + '</div>';
+  famsEl.appendChild(d);
+});
+
+renderSentence(0);
+buildRows();
+</script>
+</body>
+</html>
