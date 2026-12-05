@@ -1,7 +1,7 @@
 /* ১. আরবি অক্ষরের জন্য KFGQPC Uthman Taha Naskh */
 @font-face {
   font-family: 'AppFont';
-  src: url('font/KFGQPC Uthman Taha Naskh.ttf') format('truetype'),
+  src: url('fonts/KFGQPC Uthman Taha Naskh.ttf') format('truetype'),
        local('KFGQPC Uthman Taha Naskh');
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
   font-display: swap;
