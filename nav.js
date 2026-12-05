@@ -18,7 +18,7 @@
       files: ['words.html', 'ism.html', 'fil.html', 'flashcards.html', 'quizzes.html', 'irab_quiz.html',
               'irab-quiz.html', 'kataba_quiz.html', 'sarf_quiz_2.html'],
       icon: 'M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM8.5 16.5H18' },
-    { id: 'me', label: 'আমি', href: 'me.html',
+    { id: 'me', label: 'সাইন-ইন', href: 'me.html',
       files: ['me.html', 'dashboard.html', 'login.html'],
       icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5' }
   ];
@@ -42,17 +42,13 @@
     '  .sx-top-in{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:20px}',
     '  .sx-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink,#0F2922);font-weight:700;font-size:16px}',
     '  .sx-brand i{font-style:normal;background:var(--teal,#0F766E);color:#fff;border-radius:8px;padding:0 8px;font-size:15px}',
-    '  .sx-links{display:flex;gap:4px;flex:1}',
+    '  .sx-links{display:flex;gap:4px;margin-left:auto}',
     '  .sx-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink,#0F2922);font-size:14.5px;',
     '    padding:7px 14px;border-radius:10px;border:1px solid transparent}',
     '  .sx-links svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
     '  .sx-links a:hover{background:var(--mint,#EEF6F5);border-color:var(--mint-b,#8AB6B0)}',
     '  .sx-links a.on{background:var(--teal,#0F766E);color:#fff;font-weight:700}',
     '}',
-    '.sx-acct{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink,#0F2922);font-size:14px;',
-    '  border:1.5px solid var(--mint-b,#8AB6B0);border-radius:999px;padding:3px 12px 3px 4px;background:#fff}',
-    '.sx-acct b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;',
-    '  background:var(--mint,#EEF6F5);color:var(--teal,#0F766E);font-size:13px}',
     '@media print{.sx-tabs,.sx-top{display:none!important}body.sx-has-nav{padding-bottom:0}}'
   ].join('\n');
 
@@ -74,13 +70,13 @@
     }
 
     var links = TABS.map(function (t) {
-      return '<a href="' + t.href + '" class="' + (isOn(t) ? 'on' : '') + '"' + (isOn(t) ? ' aria-current="page"' : '') + '>' + svg(t.icon) + t.label + '</a>';
+      var lab = t.id === 'me' ? '<span class="sx-me">' + meLabel() + '</span>' : t.label;
+      return '<a href="' + t.href + '" class="' + (isOn(t) ? 'on' : '') + '"' + (isOn(t) ? ' aria-current="page"' : '') + '>' + svg(t.icon) + lab + '</a>';
     }).join('');
 
     var top = '<header class="sx-top"><div class="sx-top-in">' +
       '<a class="sx-brand" href="index.html"><i class="ar">ع</i> আরবি অনুশীলন</a>' +
       '<nav class="sx-links" aria-label="প্রধান নেভিগেশন">' + links + '</nav>' +
-      '<a class="sx-acct" id="sxAcct" href="me.html"><b>?</b><span>সাইন-ইন</span></a>' +
       '</div></header>';
     var tabs = '<nav class="sx-tabs" aria-label="প্রধান নেভিগেশন">' + links + '</nav>';
 
@@ -89,16 +85,20 @@
     document.body.classList.add('sx-has-nav');
   }
 
+  // সাইন-ইন থাকলে "আমি", না থাকলে "সাইন-ইন"। শেষ অবস্থা মনে রাখা হয়, যাতে পাতা খোলার সময় লেখা বদলে না যায়।
+  function meLabel() {
+    try { return localStorage.getItem('sx_in') === '1' ? 'আমি' : 'সাইন-ইন'; } catch (e) { return 'সাইন-ইন'; }
+  }
   function updateAcct() {
-    var el = document.getElementById('sxAcct');
-    if (!el) return;
-    var u = window.Store && window.Store.user;
-    var b = el.querySelector('b'), s = el.querySelector('span');
-    if (u) {
-      var nm = (u.name || u.email || '').trim();
-      b.textContent = nm ? nm.charAt(0).toUpperCase() : '✓';
-      s.textContent = nm.split(' ')[0] || 'আমি';
-    } else { b.textContent = '?'; s.textContent = 'সাইন-ইন'; }
+    var S = window.Store;
+    if (S && S.cloudAvailable === false) { try { localStorage.removeItem('sx_in'); } catch (e) {} return setLabel('আমি'); }
+    var on = !!(S && S.user);
+    try { if (on) localStorage.setItem('sx_in', '1'); else localStorage.removeItem('sx_in'); } catch (e) {}
+    setLabel(on ? 'আমি' : 'সাইন-ইন');
+  }
+  function setLabel(t) {
+    var els = document.querySelectorAll('.sx-me');
+    for (var i = 0; i < els.length; i++) els[i].textContent = t;
   }
 
   function boot() {
