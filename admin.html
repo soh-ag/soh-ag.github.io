@@ -107,7 +107,7 @@
   async function init() {
     const L = await Content.load(true);
     grid = Grid.mount($('wgrid'), {
-      columns: CC.COLUMNS, rows: L.words, arKeys: AR, 
+      columns: CC.COLUMNS, rows: L.words, arKeys: AR, isHeaderRow: CC.isHeaderRow, 
       rowError: (r) => { const any = Object.keys(r).some((k) => r[k]); return any && !CC.normalizeWord(r).word ? 'আরবি শব্দ নেই' : ''; }
     });
     drawDialogues(L); subs();
@@ -152,8 +152,8 @@
   function check() {
     lastParsed = CC.parseDialogue($('dText').value, curWords());
     const t = lastParsed.lines.reduce((a, l) => a + l.tokens.length, 0), m = lastParsed.lines.reduce((a, l) => a + l.tokens.filter((x) => x.w).length, 0);
-    say('dMsg', lastParsed.lines.length + 'টি লাইন, ' + t + 'টি শব্দের মধ্যে ' + m + 'টি ডিকশনারির সঙ্গে মিলেছে।', m < t);
-    $('dUn').innerHTML = lastParsed.unmatched.length ? '<p class="ad-warn">ডিকশনারিতে নেই (যোগ করুন, বা চাইলে এভাবেই রাখুন):</p><div class="ad-chips ar">' + lastParsed.unmatched.map((u) => '<span>' + esc(u) + '</span>').join('') + '</div>' : '';
+    say('dMsg', lastParsed.lines.length + 'টি লাইন, ' + t + 'টি শব্দের মধ্যে ' + m + 'টি ডিকশনারির সঙ্গে মিলেছে।' + (lastParsed.warnings.length ? ' ⚠ ' + lastParsed.warnings.length + 'টি লাইনে সমস্যা আছে।' : ''), m < t || lastParsed.warnings.length > 0);
+    $('dUn').innerHTML = (lastParsed.warnings.length ? '<p class="ad-warn">দেখুন: ' + lastParsed.warnings.map((w) => 'লাইন ' + w.line + ' — ' + esc(w.msg)).join('; ') + '</p>' : '') + (lastParsed.unmatched.length ? '<p class="ad-warn">ডিকশনারিতে নেই (যোগ করুন, বা চাইলে এভাবেই রাখুন):</p><div class="ad-chips ar">' + lastParsed.unmatched.map((u) => '<span>' + esc(u) + '</span>').join('') + '</div>' : '');
   }
   $('dCheck').onclick = check;
   $('dSave').onclick = async () => {
@@ -170,7 +170,7 @@
     $('dList').querySelectorAll('[data-e]').forEach((b) => b.onclick = async () => {
       const d = await Content.dialogue(b.dataset.e); if (!d) return;
       $('dId').value = d.id; $('dTitle').value = d.title; $('dOrder').value = d.order || '';
-      $('dText').value = d.lines.map((l) => l.ar + ' | ' + l.bn).join('\n'); check(); scrollTo(0, 0);
+      $('dText').value = d.lines.map((l) => (l.speaker ? l.speaker + ': ' : '') + l.ar + ' | ' + (l.speakerBn ? l.speakerBn + ': ' : '') + l.bn).join('\n'); check(); scrollTo(0, 0);
     });
     $('dList').querySelectorAll('[data-x]').forEach((b) => b.onclick = async () => {
       if (!confirm('সংলাপটি মুছবেন?')) return; await Content.deleteDialogue(b.dataset.x); drawDialogues(await Content.load(true));

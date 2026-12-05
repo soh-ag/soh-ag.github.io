@@ -118,6 +118,17 @@
     return { words: words, errors: errors };
   }
 
+  // পেস্ট করা সারি আসলে শিরোনাম কিনা (দুটির বেশি ঘর শিরোনামের নামের সঙ্গে মেলে)
+  function isHeaderRow(cells) {
+    var n = 0;
+    (cells || []).forEach(function (c) {
+      var k = hkey(c);
+      if (!k) return;
+      for (var key in ALIASES) if (ALIASES[key].map(hkey).indexOf(k) >= 0) { n++; break; }
+    });
+    return n >= 2;
+  }
+
   // সরল CSV/TSV পার্সার (উদ্ধৃতিচিহ্নসহ)
   function parseDelimited(text) {
     text = String(text || '').replace(/^﻿/, '');
@@ -188,29 +199,41 @@
     return null;
   }
 
+  // "বক্তা: কথা" থেকে বক্তা আলাদা করা (বক্তার নাম সর্বোচ্চ ৩ শব্দ)
+  function splitSpeaker(t) {
+    var m = /^([^:：]{1,40}?)\s*[:：]\s*(.+)$/.exec(t);
+    if (m && m[1].trim().split(/\s+/).length <= 3) return { speaker: m[1].trim(), text: m[2].trim() };
+    return { speaker: '', text: t };
+  }
+  var RE_AR = /[\u0600-\u06FF]/, RE_BN = /[\u0980-\u09FF]/;
+
   // "আরবি | বাংলা" লাইন → সংলাপের লাইন, প্রতিটি শব্দ ডিকশনারির সঙ্গে মেলানো
+  // সতর্কতা: আরবি অংশে বাংলা বা বাংলা অংশে আরবি থাকলে (সাধারণত | ভুল জায়গায় পড়েছে)
   function parseDialogue(text, words) {
     var idx = buildIndex(words || []);
-    var lines = [], unmatched = {};
-    String(text || '').split(/\r?\n/).forEach(function (raw) {
+    var lines = [], unmatched = {}, warnings = [];
+    String(text || '').split(/\r?\n/).forEach(function (raw, n) {
       var line = raw.trim();
       if (!line) return;
       var parts = line.split('|');
-      var ar = str(parts[0]), bn = str(parts.slice(1).join('|'));
+      var ar = str(parts[0]), bn = str(parts.slice(1).join(' | '));
       if (!ar) return;
-      var toks = ar.split(' ').filter(Boolean).map(function (t) {
+      if (RE_BN.test(ar)) warnings.push({ line: n + 1, msg: 'আরবি অংশে বাংলা অক্ষর আছে' });
+      if (RE_AR.test(bn)) warnings.push({ line: n + 1, msg: 'বাংলা অংশে আরবি অক্ষর আছে ( | চিহ্ন ভুল জায়গায়?)' });
+      var sp = splitSpeaker(ar), spb = splitSpeaker(bn);
+      var toks = sp.text.split(' ').filter(Boolean).map(function (t) {
         var w = matchToken(t, idx);
         if (!w) unmatched[strip(t).replace(/[.,!?؟،:;]/g, '')] = t;
         return w ? { t: t, w: w } : { t: t };
       });
-      lines.push({ ar: ar, bn: bn, tokens: toks });
+      lines.push({ speaker: sp.speaker, speakerBn: spb.speaker, ar: sp.text, bn: spb.text, tokens: toks });
     });
-    return { lines: lines, unmatched: Object.keys(unmatched).map(function (k) { return unmatched[k]; }) };
+    return { lines: lines, unmatched: Object.keys(unmatched).map(function (k) { return unmatched[k]; }), warnings: warnings };
   }
 
   return {
     COLUMNS: COLUMNS, KEYS: KEYS, strip: strip, normType: normType, makeId: makeId,
-    normalizeWord: normalizeWord, parseTable: parseTable, parseDelimited: parseDelimited,
+    isHeaderRow: isHeaderRow, splitSpeaker: splitSpeaker, normalizeWord: normalizeWord, parseTable: parseTable, parseDelimited: parseDelimited,
     upsert: upsert, shard: shard, buildIndex: buildIndex, matchToken: matchToken, parseDialogue: parseDialogue
   };
 });

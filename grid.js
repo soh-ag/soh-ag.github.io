@@ -65,6 +65,7 @@
       if (text.indexOf('\t') < 0 && text.indexOf('\n') < 0) return; // সাধারণ পেস্ট
       e.preventDefault();
       var tbl = text.replace(/\r/g, '').replace(/\n+$/, '').split('\n').map(function (l) { return l.split('\t'); });
+      if (opts.isHeaderRow && tbl.length && opts.isHeaderRow(tbl[0])) tbl.shift(); // শিরোনাম-সারি বাদ
       var r0 = +t.closest('tr').dataset.i, c0 = +t.dataset.c;
       tbl.forEach(function (line, dr) {
         while (rows.length <= r0 + dr) rows.push({});
