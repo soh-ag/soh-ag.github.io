@@ -8,138 +8,90 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="auth.js"></script>
+  <link rel="stylesheet" href="app.css">
   <script src="nav.js"></script>
   <script src="font-scale.js"></script>
+  <script type="module" src="store.js"></script>
 </head>
 <body>
-  <div class="home-wrap">
-    <header class="hero">
+  <main class="sx-wrap">
+    <section class="sx-hero">
       <div>
-        <span class="hero-badge">ইন্টারেক্টিভ আরবি অনুশীলন</span>
-        <h1>আরবি ব্যাকরণ ও সরফ কুইজ</h1>
-        <p>নিচের বিভাগ কার্ডগুলো থেকে সংলাপ, কুইজ, ইসম ও ফি'ল অনুশীলন করুন।</p>
+        <p class="sx-hello" id="hello">আসসালামু আলাইকুম</p>
+        <h1>আজ কী অনুশীলন করবেন?</h1>
       </div>
-      <div class="hero-ar ar">تَدْرِيبَاتُ النَّحْوِ وَالصَّرْفِ</div>
-    </header>
-
-    <div id="homeDashboardPreview"></div>
-
-    <h2 class="sec-title">অনুশীলন বিভাগসমূহ</h2>
-    <div class="quiz-grid">
-      <a class="q-card" href="dialogues.html">
-        <div>
-          <div class="q-card-top"><span class="q-num">১</span><span class="q-ar-tag ar">الْحِوَارُ</span></div>
-          <h2>সংলাপ</h2>
-          <p>সব সংলাপ কার্ড আকারে দেখুন এবং ক্লিক করে সংলাপ ও সংশ্লিষ্ট পেজে যান।</p>
-        </div>
-        <div class="q-cta"><span>সংলাপ বিভাগে যান</span><span>→</span></div>
+      <a class="sx-cta" id="cta" href="dialogues.html">
+        <span class="sx-cta-l" id="ctaL">সংলাপ শুরু করুন</span>
+        <span class="sx-cta-s" id="ctaS">প্রথম সংলাপ থেকে শুরু</span>
       </a>
+    </section>
 
-      <a class="q-card" href="quizzes.html">
-        <div>
-          <div class="q-card-top"><span class="q-num">২</span><span class="q-ar-tag ar">التَّدْرِيبَاتُ</span></div>
-          <h2>কুইজ</h2>
-          <p>এক্সট্রা কুইজ এবং সংলাপের কুইজসহ সকল কুইজ কার্ড আকারে দেখুন।</p>
-        </div>
-        <div class="q-cta"><span>কুইজ বিভাগে যান</span><span>→</span></div>
-      </a>
+    <p class="sx-hint" id="syncHint" hidden>সাইন-ইন করলে আপনার অগ্রগতি সব ডিভাইসে পাবেন। <a href="me.html">সাইন-ইন করুন</a></p>
 
-      <a class="q-card" href="ism.html">
-        <div>
-          <div class="q-card-top"><span class="q-num">৩</span><span class="q-ar-tag ar">اِسْمٌ</span></div>
-          <h2>ইসম</h2>
-          <p>ইসম সম্পর্কিত কুইজ কার্ড এবং আরবি শব্দ, বাংলা অর্থ ও উদাহরণসহ ডিকশনারি।</p>
-        </div>
-        <div class="q-cta"><span>ইসম বিভাগে যান</span><span>→</span></div>
-      </a>
-
-      <a class="q-card" href="fil.html">
-        <div>
-          <div class="q-card-top"><span class="q-num">৪</span><span class="q-ar-tag ar">فِعْلٌ</span></div>
-          <h2>ফি'ল</h2>
-          <p>ফি'ল সম্পর্কিত কুইজ, মাদী, মুদারি', মাসদার, বাব ও উদাহরণ—ক্লিকে সরফ সগির দেখার সুবিধাসহ।</p>
-        </div>
-        <div class="q-cta"><span>ফি'ল বিভাগে যান</span><span>→</span></div>
-      </a>
+    <div class="sx-stats">
+      <div class="sx-stat"><b id="stKnown">০</b><span>জানা শব্দ</span></div>
+      <div class="sx-stat"><b id="stDue">০</b><span>আজকের রিভিউ</span></div>
+      <div class="sx-stat"><b id="stLast">—</b><span>সর্বশেষ কুইজ</span></div>
     </div>
 
-    <footer class="home-footer">
-      আরবি ভাষা ও ব্যাকরণ চর্চা • ইন্টারেক্টিভ অনুশীলন কেন্দ্র
-    </footer>
-  </div>
+    <h2 class="sx-sec">অনুশীলন</h2>
+    <div class="sx-cards">
+      <a class="sx-card" href="dialogues.html">
+        <span class="ar">الْحِوَارُ</span><b>সংলাপ</b>
+        <span class="d">সংলাপ পড়ুন, শব্দে ট্যাপ করে অর্থ ও সরফ দেখুন।</span>
+      </a>
+      <a class="sx-card" href="words.html">
+        <span class="ar">الْكَلِمَاتُ</span><b>শব্দ</b>
+        <span class="d">ইসম ও ফি'লের অভিধান, ফ্ল্যাশকার্ড ও কুইজ।</span>
+      </a>
+      <a class="sx-card" href="quizzes.html">
+        <span class="ar">التَّدْرِيبَاتُ</span><b>কুইজ</b>
+        <span class="d">ই'রাব ও সরফের কুইজ, নিজের গতিতে।</span>
+      </a>
+    </div>
+  </main>
 
   <script>
   (function () {
-    const bd = "০১২৩৪৫৬৭৮৯";
-    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
-    const container = document.getElementById("homeDashboardPreview");
-
-    function renderPreview() {
-      const user = window.ArAuth ? window.ArAuth.getUser() : null;
-      if (!user || !container) {
-        if (container) container.innerHTML = "";
-        return;
-      }
-
-      const recentScores = user.scores.slice(0, 3);
-      const recentBookmarks = user.bookmarks.slice(0, 3);
-      const recentNotes = user.notes.slice(0, 2);
-
-      const scoresBlock = recentScores.length
-        ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink)">${
-            recentScores.map((s) => `<li style="margin-bottom:4px">${s.title}: <b>${toBn(s.score)}/${toBn(s.total)}</b></li>`).join("")
-          }</ul>`
-        : `<p class="hint" style="margin:6px 0 0">এখনো কোনো কুইজ সম্পন্ন হয়নি।</p>`;
-
-      const bookmarksBlock = recentBookmarks.length
-        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${
-            recentBookmarks.map((b) => `<span class="cast-chip"><b class="ar">${b.ar || ""}</b> ${b.bn || b.title || ""}</span>`).join("")
-          }</div>`
-        : `<p class="hint" style="margin:6px 0 0">কোনো বুকমার্ক নেই।</p>`;
-
-      const notesBlock = recentNotes.length
-        ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink)">${
-            recentNotes.map((n) => `<li style="margin-bottom:4px"><span class="v-tag">${n.tag || "নোট"}</span> ${n.text}</li>`).join("")
-          }</ul>`
-        : `<p class="hint" style="margin:6px 0 0">কোনো নোট লেখা হয়নি।</p>`;
-
-      container.innerHTML = `
-        <section class="panel" style="margin-bottom:26px;border-color:var(--teal)">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-            <div>
-              <span class="hero-badge" style="margin-bottom:4px">পার্সোনাল ড্যাশবোর্ড</span>
-              <h2 style="margin:0;font-size:21px;color:var(--ink)">স্বাগতম, ${user.name} <small style="font-weight:400;color:var(--slate)">(${user.phone})</small></h2>
-            </div>
-            <a class="teacher-btn" href="dashboard.html">সম্পূর্ণ ড্যাশবোর্ড →</a>
-          </div>
-
-          <div class="stats-bar" style="margin:0 0 14px">
-            <div class="stat-box"><span>মোট কুইজ স্কোর</span><b>${toBn(user.scores.length)}টি</b></div>
-            <div class="stat-box"><span>বুকমার্ক</span><b>${toBn(user.bookmarks.length)}টি</b></div>
-            <div class="stat-box"><span>ব্যক্তিগত নোটস</span><b>${toBn(user.notes.length)}টি</b></div>
-          </div>
-
-          <div class="quiz-grid" style="margin-bottom:0">
-            <div class="turn">
-              <strong style="color:var(--teal);font-size:14.5px">সাম্প্রতিক কুইজের স্কোর</strong>
-              ${scoresBlock}
-            </div>
-            <div class="turn">
-              <strong style="color:var(--amber);font-size:14.5px">সাম্প্রতিক বুকমার্ক</strong>
-              ${bookmarksBlock}
-            </div>
-            <div class="turn">
-              <strong style="color:var(--ink);font-size:14.5px">সাম্প্রতিক নোটস</strong>
-              ${notesBlock}
-            </div>
-          </div>
-        </section>
-      `;
+    var bd = "০১২৩৪৫৬৭৮৯";
+    function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return bd[d]; }); }
+    function $(id) { return document.getElementById(id); }
+    function today() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
-    renderPreview();
-    window.addEventListener("arAuthChange", renderPreview);
+    function render() {
+      var S = window.Store;
+      if (!S) return;
+      var u = S.user;
+      $('hello').textContent = u && u.name ? 'স্বাগতম, ' + u.name.split(' ')[0] : 'আসসালামু আলাইকুম';
+
+      var words = S.items('words');
+      var t = today();
+      $('stKnown').textContent = bn(words.filter(function (w) { return w.status === 'known'; }).length);
+      $('stDue').textContent = bn(words.filter(function (w) { return w.status !== 'known' && w.due && w.due <= t; }).length);
+
+      var res = S.items('quizResults').sort(function (a, b) { return (b.u || 0) - (a.u || 0); })[0];
+      $('stLast').textContent = res ? bn(res.score) + '/' + bn(res.total) : '—';
+
+      // "যেখানে ছিলেন": সবচেয়ে সাম্প্রতিক অসমাপ্ত সংলাপ
+      var dl = S.items('dialogues').filter(function (d) { return !d.finished; })
+        .sort(function (a, b) { return (b.u || 0) - (a.u || 0); })[0];
+      if (dl) {
+        $('cta').href = 'viewer.html?type=dialogue&id=' + encodeURIComponent(dl.id);
+        $('ctaL').textContent = 'যেখানে ছিলেন, সেখান থেকে চালিয়ে যান';
+        $('ctaS').textContent = (dl.title || 'সংলাপ') + (dl.lastLine ? ' · লাইন ' + bn(dl.lastLine) : '');
+      } else {
+        $('cta').href = 'dialogues.html';
+        $('ctaL').textContent = 'সংলাপ শুরু করুন';
+        $('ctaS').textContent = 'প্রথম সংলাপ থেকে শুরু';
+      }
+      $('syncHint').hidden = !!u || !S.cloudAvailable;
+    }
+
+    ['store-ready', 'store-change', 'store-auth'].forEach(function (ev) { window.addEventListener(ev, render); });
+    render();
   })();
   </script>
 </body>

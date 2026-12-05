@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>আমি — আরবি অনুশীলন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="nav.js"></script>
+  <script src="font-scale.js"></script>
+  <script type="module" src="store.js"></script>
+</head>
+<body>
+  <main class="sx-wrap">
+    <h1 style="margin:0 0 14px;font-size:24px">আমি</h1>
+
+    <div class="me-grid">
+      <section class="sx-box" id="acct"></section>
+
+      <section class="sx-box">
+        <h2>আমার অগ্রগতি</h2>
+        <div class="sx-stats" style="margin-top:6px">
+          <div class="sx-stat"><b id="pKnown">০</b><span>জানা শব্দ</span></div>
+          <div class="sx-stat"><b id="pLearn">০</b><span>শিখছি</span></div>
+          <div class="sx-stat"><b id="pMark">০</b><span>বুকমার্ক</span></div>
+        </div>
+        <h2 style="margin-top:16px;font-size:15px">সাম্প্রতিক কুইজ</h2>
+        <ul class="sx-list" id="results"></ul>
+        <p class="sx-empty" id="noResults">এখনো কোনো কুইজ দেওয়া হয়নি।</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var bd = "০১২৩৪৫৬৭৮৯";
+    function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return bd[d]; }); }
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function fmtDate(ms) {
+      if (!ms) return '';
+      var d = new Date(ms);
+      return bn(d.getDate()) + '/' + bn(d.getMonth() + 1) + '/' + bn(d.getFullYear());
+    }
+    var msg = '';
+
+    function renderAcct() {
+      var S = window.Store, el = $('acct');
+      if (!S) { el.innerHTML = '<h2>অ্যাকাউন্ট</h2><p>লোড হচ্ছে...</p>'; return; }
+      var u = S.user;
+      if (u) {
+        var nm = u.name || u.email || '';
+        el.innerHTML = '<h2>অ্যাকাউন্ট</h2><div class="sx-who"><span class="sx-avatar">' + esc(nm.charAt(0).toUpperCase()) +
+          '</span><div><b>' + esc(u.name || 'সাইন-ইন করা') + '</b><small>' + esc(u.email) + '</small></div></div>' +
+          '<p>আপনার অগ্রগতি সব ডিভাইসে সিঙ্ক হচ্ছে।</p>' +
+          '<div class="sx-actions"><button type="button" class="sx-btn alt" id="out">সাইন-আউট</button></div>' +
+          '<p style="font-size:13px">সাইন-আউট করলে এই ডিভাইস থেকে অগ্রগতি মুছে যায়। আপনার ক্লাউড-কপি নিরাপদ থাকে।</p>';
+        $('out').onclick = function () { S.signOut(); };
+      } else if (S.cloudAvailable) {
+        el.innerHTML = '<h2>অ্যাকাউন্ট</h2>' +
+          '<p>সাইন-ইন করলে আপনার অগ্রগতি ফোন ও কম্পিউটারে একই থাকবে। সাইন-ইন ছাড়াও সাইট ব্যবহার করা যায়, তখন অগ্রগতি শুধু এই ব্রাউজারে থাকে।</p>' +
+          '<div class="sx-actions"><button type="button" class="sx-btn" id="in">Google দিয়ে সাইন-ইন</button></div>' +
+          '<div class="sx-msg" id="msg">' + esc(msg) + '</div>';
+        $('in').onclick = function () {
+          msg = ''; $('msg').textContent = '';
+          S.signIn().catch(function (e) {
+            msg = e && e.code === 'auth/popup-blocked' ? 'ব্রাউজার পপআপ আটকে দিয়েছে। পপআপের অনুমতি দিয়ে আবার চেষ্টা করুন।'
+              : e && e.code === 'auth/popup-closed-by-user' ? 'সাইন-ইন উইন্ডো বন্ধ হয়েছে।'
+              : 'সাইন-ইন হয়নি। আবার চেষ্টা করুন।';
+            if ($('msg')) $('msg').textContent = msg;
+          });
+        };
+      } else {
+        el.innerHTML = '<h2>অ্যাকাউন্ট</h2><p>সিঙ্ক এখন চালু নেই। আপনার অগ্রগতি শুধু এই ব্রাউজারে থাকছে।</p>';
+      }
+    }
+
+    function renderProgress() {
+      var S = window.Store;
+      if (!S) return;
+      var words = S.items('words');
+      $('pKnown').textContent = bn(words.filter(function (w) { return w.status === 'known'; }).length);
+      $('pLearn').textContent = bn(words.filter(function (w) { return w.status === 'learning'; }).length);
+      $('pMark').textContent = bn(S.items('bookmarks').length);
+      var res = S.items('quizResults').sort(function (a, b) { return (b.u || 0) - (a.u || 0); }).slice(0, 5);
+      $('results').innerHTML = res.map(function (r) {
+        return '<li><span>' + esc(r.title || 'কুইজ') + '<br><small>' + fmtDate(r.u) + '</small></span><b>' + bn(r.score) + '/' + bn(r.total) + '</b></li>';
+      }).join('');
+      $('noResults').hidden = res.length > 0;
+    }
+
+    function all() { renderAcct(); renderProgress(); }
+    ['store-ready', 'store-change', 'store-auth'].forEach(function (ev) { window.addEventListener(ev, all); });
+    all();
+  })();
+  </script>
+</body>
+</html>
