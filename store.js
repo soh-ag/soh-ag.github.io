@@ -91,7 +91,8 @@ async function initCloud() {
     cloud = {
       auth: auth, db: db, ref: null,
       GoogleAuthProvider: Au.GoogleAuthProvider, signInWithPopup: Au.signInWithPopup, signOut: Au.signOut,
-      doc: F.doc, setDoc: F.setDoc, onSnapshot: F.onSnapshot, FieldPath: F.FieldPath
+      doc: F.doc, setDoc: F.setDoc, onSnapshot: F.onSnapshot, FieldPath: F.FieldPath,
+      getDoc: F.getDoc, getDocs: F.getDocs, collection: F.collection, deleteDoc: F.deleteDoc
     };
     Au.onAuthStateChanged(auth, handleAuth);
     return true;
@@ -106,6 +107,7 @@ const Store = {
   get state() { return state; },
   get user() { return publicUser(); },
   get cloudAvailable() { return !!cloud; },
+  get cloud() { return cloud; },   // content.js ও admin.html-এর জন্য
 
   items: function (section) { return C.items(state, section); },
   get: function (section, id) { const v = state[section] && state[section][id]; return v && !v.del ? v : null; },

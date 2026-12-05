@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>এডমিন — আরবি অনুশীলন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="nav.js"></script>
+  <script src="font-scale.js"></script>
+  <script src="content-core.js"></script>
+  <script src="grid.js"></script>
+</head>
+<body>
+<main class="sx-wrap">
+  <h1 style="margin:0 0 4px;font-size:24px">এডমিন</h1>
+  <p class="sx-hello">শব্দ, সংলাপ ও শিক্ষার্থীদের জমা দেওয়া শব্দ এখান থেকে পরিচালনা করুন।</p>
+  <div id="gate" class="sx-box"><p>লোড হচ্ছে...</p></div>
+
+  <div id="panel" hidden>
+    <div class="ad-tabs" id="tabs">
+      <button data-t="words" class="on">শব্দ</button>
+      <button data-t="dlg">সংলাপ</button>
+      <button data-t="sub">জমা <span id="subN"></span></button>
+      <button data-t="bak">ব্যাকআপ</button>
+    </div>
+
+    <section id="t-words" class="sx-box">
+      <h2>শব্দ (ইসম ও ফি'ল)</h2>
+      <p>এক্সেল বা Google Sheets থেকে কপি করে নিচের যেকোনো ঘরে পেস্ট করুন, অথবা CSV/Excel ফাইল দিন। একই শব্দ আবার দিলে সেটি হালনাগাদ হয়, নতুন সারি তৈরি হয় না। ফি'লের জন্য মাদী/মুদারি' ইত্যাদি, ইসমের জন্য একবচন/দ্বিবচন/বহুবচন কলাম ভরুন।</p>
+      <div class="ad-row">
+        <label class="sx-btn alt" style="cursor:pointer">ফাইল (CSV / Excel)<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden></label>
+        <button type="button" class="sx-btn alt" id="tpl">খালি টেমপ্লেট (CSV)</button>
+        <button type="button" class="sx-btn" id="saveWords">সংরক্ষণ ও প্রকাশ</button>
+      </div>
+      <div class="sx-msg" id="wMsg"></div>
+      <div id="wgrid"></div>
+    </section>
+
+    <section id="t-dlg" class="sx-box" hidden>
+      <h2>সংলাপ</h2>
+      <p>প্রতি লাইনে <b>আরবি | বাংলা</b> লিখে পেস্ট করুন। প্রতিটি আরবি শব্দ আপনার ডিকশনারির সঙ্গে নিজে মিলিয়ে নেওয়া হয়, যেগুলো মেলেনি সেগুলো নিচে দেখানো হয়: ওগুলো ডিকশনারিতে যোগ করুন।</p>
+      <div class="ad-row">
+        <input type="text" id="dId" placeholder="আইডি (ইংরেজি, যেমন family-home)" size="26">
+        <input type="text" id="dTitle" placeholder="শিরোনাম" size="24">
+        <input type="number" id="dOrder" placeholder="ক্রম" style="width:90px">
+      </div>
+      <textarea id="dText" class="ad-ta" dir="rtl" placeholder="مَنْ هَذَا؟ | এ কে?"></textarea>
+      <div class="ad-row">
+        <button type="button" class="sx-btn alt" id="dCheck">শব্দ মিলিয়ে দেখুন</button>
+        <button type="button" class="sx-btn" id="dSave">সংরক্ষণ ও প্রকাশ</button>
+      </div>
+      <div class="sx-msg" id="dMsg"></div>
+      <div id="dUn"></div>
+      <h2 style="margin-top:18px;font-size:15px">সংরক্ষিত সংলাপ</h2>
+      <ul class="sx-list" id="dList"></ul>
+    </section>
+
+    <section id="t-sub" class="sx-box" hidden>
+      <h2>শিক্ষার্থীদের জমা</h2>
+      <div id="subList"></div>
+    </section>
+
+    <section id="t-bak" class="sx-box" hidden>
+      <h2>ব্যাকআপ</h2>
+      <p>সব শব্দ ও সংলাপ এক ফাইলে নামান। এটি <code>content-seed.json</code> নামে সাইটে রাখলে Firebase বন্ধ থাকলেও কনটেন্ট পড়া যাবে।</p>
+      <div class="ad-row">
+        <button type="button" class="sx-btn" id="exp">ব্যাকআপ নামান</button>
+        <label class="sx-btn alt" style="cursor:pointer">ব্যাকআপ থেকে ফেরান<input type="file" id="imp" accept=".json" hidden></label>
+      </div>
+      <div class="sx-msg" id="bMsg"></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+  import { Content } from './content.js';
+  const CC = window.ContentCore, $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const AR = ['ar', 'sing', 'dual', 'plural', 'madi', 'mudari', 'fail', 'masdar', 'amr', 'nahi', 'root', 'exAr'];
+  let grid = null, started = false;
+
+  async function gate() {
+    const S = window.Store; await S.ready;
+    const el = $('gate');
+    if (!S.cloudAvailable) { el.innerHTML = '<h2>সিঙ্ক চালু নেই</h2><p>Firebase কনফিগ ঠিক আছে কিনা দেখুন (firebase-config.js)।</p>'; return; }
+    if (!S.user) {
+      el.innerHTML = '<h2>সাইন-ইন করুন</h2><p>এডমিন হিসেবে ঢুকতে Google দিয়ে সাইন-ইন করুন।</p><div class="sx-actions"><button class="sx-btn" id="in">Google দিয়ে সাইন-ইন</button></div>';
+      $('in').onclick = () => S.signIn().catch(() => {}); return;
+    }
+    if (!(await Content.isAdmin())) {
+      el.innerHTML = '<h2>অনুমতি নেই</h2><p>এই অ্যাকাউন্ট এডমিন নয়। Firebase কনসোলে <code>admins</code> সংগ্রহে এই আইডি দিয়ে একটি ডকুমেন্ট বানান:</p><p><code style="word-break:break-all">' + esc(S.user.uid) + '</code></p>';
+      return;
+    }
+    el.hidden = true; $('panel').hidden = false;
+    if (!started) { started = true; await init(); }
+  }
+  ['store-auth', 'store-ready'].forEach((e) => window.addEventListener(e, gate));
+  gate();
+
+  function say(id, msg, warn) { const e = $(id); e.textContent = msg; e.className = 'sx-msg ' + (warn ? 'ad-warn' : 'ad-ok'); }
+
+  async function init() {
+    const L = await Content.load(true);
+    grid = Grid.mount($('wgrid'), {
+      columns: CC.COLUMNS, rows: L.words, arKeys: AR, 
+      rowError: (r) => { const any = Object.keys(r).some((k) => r[k]); return any && !CC.normalizeWord(r).word ? 'আরবি শব্দ নেই' : ''; }
+    });
+    drawDialogues(L); subs();
+  }
+
+  document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    ['words', 'dlg', 'sub', 'bak'].forEach((t) => $('t-' + t).hidden = t !== b.dataset.t);
+  });
+
+  // ---- শব্দ ----
+  function toRows(table) { const r = CC.parseTable(table); return r; }
+  $('file').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return; e.target.value = '';
+    try {
+      let table;
+      if (/\.xlsx?$/i.test(f.name)) {
+        if (!window.XLSX) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+        const wb = XLSX.read(await f.arrayBuffer());
+        table = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+      } else table = CC.parseDelimited(await f.text());
+      const r = toRows(table);
+      const merged = CC.upsert(grid.getRows().filter((x) => Object.keys(x).some((k) => x[k])).map((x) => CC.normalizeWord(x).word).filter(Boolean), r.words);
+      grid.setRows(merged.list);
+      say('wMsg', 'ফাইল থেকে ' + r.words.length + 'টি শব্দ নেওয়া হয়েছে (নতুন ' + merged.added + ', হালনাগাদ ' + merged.updated + ')' + (r.errors.length ? '; বাদ ' + r.errors.length + ' সারি' : '') + '। নিচে দেখে "সংরক্ষণ ও প্রকাশ" চাপুন।', r.errors.length > 0);
+    } catch (err) { console.error(err); say('wMsg', 'ফাইল পড়া যায়নি।', true); }
+  };
+  $('tpl').onclick = () => download('words-template.csv', '﻿' + CC.COLUMNS.map((c) => c.label).join(',') + '\n', 'text/csv');
+  $('saveWords').onclick = async () => {
+    const rows = grid.getRows().filter((x) => Object.keys(x).some((k) => String(x[k] || '').trim()));
+    const ws = [], bad = [];
+    rows.forEach((r, i) => { const n = CC.normalizeWord(r); if (n.word) ws.push(n.word); else bad.push(i + 1); });
+    if (bad.length) return say('wMsg', 'এই সারিগুলোতে আরবি শব্দ নেই: ' + bad.slice(0, 10).join(', ') + '। ঠিক করে আবার চাপুন।', true);
+    const u = CC.upsert([], ws); // একই শব্দ দুইবার থাকলে একটি রাখা
+    try { say('wMsg', 'সংরক্ষণ হচ্ছে...'); await Content.saveAllWords(u.list); grid.setRows(u.list); say('wMsg', u.list.length + 'টি শব্দ প্রকাশ হয়েছে।'); }
+    catch (e) { console.error(e); say('wMsg', 'সংরক্ষণ হয়নি (অনুমতি বা নেট দেখুন)।', true); }
+  };
+
+  // ---- সংলাপ ----
+  let lastParsed = null;
+  function curWords() { return grid.getRows().map((r) => CC.normalizeWord(r).word).filter(Boolean); }
+  function check() {
+    lastParsed = CC.parseDialogue($('dText').value, curWords());
+    const t = lastParsed.lines.reduce((a, l) => a + l.tokens.length, 0), m = lastParsed.lines.reduce((a, l) => a + l.tokens.filter((x) => x.w).length, 0);
+    say('dMsg', lastParsed.lines.length + 'টি লাইন, ' + t + 'টি শব্দের মধ্যে ' + m + 'টি ডিকশনারির সঙ্গে মিলেছে।', m < t);
+    $('dUn').innerHTML = lastParsed.unmatched.length ? '<p class="ad-warn">ডিকশনারিতে নেই (যোগ করুন, বা চাইলে এভাবেই রাখুন):</p><div class="ad-chips ar">' + lastParsed.unmatched.map((u) => '<span>' + esc(u) + '</span>').join('') + '</div>' : '';
+  }
+  $('dCheck').onclick = check;
+  $('dSave').onclick = async () => {
+    const id = $('dId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!id || !$('dText').value.trim()) return say('dMsg', 'আইডি ও সংলাপ দুটোই দিন।', true);
+    check();
+    try {
+      await Content.saveDialogue({ id, title: $('dTitle').value.trim() || id, order: +$('dOrder').value || 0, lines: lastParsed.lines, v: 0 });
+      say('dMsg', 'সংলাপ প্রকাশ হয়েছে।'); drawDialogues(await Content.load(true));
+    } catch (e) { console.error(e); say('dMsg', 'সংরক্ষণ হয়নি।', true); }
+  };
+  function drawDialogues(L) {
+    $('dList').innerHTML = (L.dialogues || []).map((d) => '<li><span>' + esc(d.title) + '<br><small>' + esc(d.id) + ' · ' + d.lines + ' লাইন</small></span><span><button class="sx-btn alt" data-e="' + esc(d.id) + '">সম্পাদনা</button> <button class="sx-btn alt" data-x="' + esc(d.id) + '">মুছুন</button></span></li>').join('') || '<li class="sx-empty">এখনো কোনো সংলাপ নেই।</li>';
+    $('dList').querySelectorAll('[data-e]').forEach((b) => b.onclick = async () => {
+      const d = await Content.dialogue(b.dataset.e); if (!d) return;
+      $('dId').value = d.id; $('dTitle').value = d.title; $('dOrder').value = d.order || '';
+      $('dText').value = d.lines.map((l) => l.ar + ' | ' + l.bn).join('\n'); check(); scrollTo(0, 0);
+    });
+    $('dList').querySelectorAll('[data-x]').forEach((b) => b.onclick = async () => {
+      if (!confirm('সংলাপটি মুছবেন?')) return; await Content.deleteDialogue(b.dataset.x); drawDialogues(await Content.load(true));
+    });
+  }
+
+  // ---- জমা ----
+  async function subs() {
+    let list = []; try { list = await Content.pendingSubmissions(); } catch (e) { console.warn(e); }
+    $('subN').textContent = list.length ? '(' + list.length + ')' : '';
+    $('subList').innerHTML = list.map((s) => '<div class="sx-box" style="margin-bottom:10px"><b>' + esc(s.name || 'শিক্ষার্থী') + '</b> · ' + s.items.length + 'টি শব্দ<div class="ad-chips ar">' +
+      s.items.slice(0, 20).map((w) => '<span style="background:#eef6f5;border-color:#8ab6b0">' + esc(w.ar) + '</span>').join('') + '</div><div class="ad-row"><button class="sx-btn" data-ok="' + esc(s.id) + '">অনুমোদন ও যোগ</button> <button class="sx-btn alt" data-no="' + esc(s.id) + '">বাতিল</button></div></div>').join('') || '<p class="sx-empty">অপেক্ষমাণ কোনো জমা নেই।</p>';
+    list.forEach((s) => {
+      const ok = document.querySelector('[data-ok="' + s.id + '"]'), no = document.querySelector('[data-no="' + s.id + '"]');
+      ok.onclick = () => { // গ্রিডে যোগ করে দেখানো হয়; "সংরক্ষণ ও প্রকাশ" চাপলে সবার জন্য খোলে
+        const ws = s.items.map((w) => CC.normalizeWord(w).word).filter(Boolean).map((w) => Object.assign(w, { v: 1 }));
+        grid.setRows(CC.upsert(curWords(), ws).list); Content.resolveSubmission(s.id, 'approved').then(subs);
+        document.querySelector('#tabs [data-t=words]').click(); say('wMsg', ws.length + 'টি শব্দ গ্রিডে যোগ হয়েছে। দেখে "সংরক্ষণ ও প্রকাশ" চাপুন।');
+      };
+      no.onclick = () => Content.resolveSubmission(s.id, 'rejected').then(subs);
+    });
+  }
+
+  // ---- ব্যাকআপ ----
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+  $('exp').onclick = async () => { download('content-seed.json', JSON.stringify(await Content.exportAll())); say('bMsg', 'ব্যাকআপ নামানো হয়েছে।'); };
+  $('imp').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return; e.target.value = '';
+    try { await Content.importAll(JSON.parse(await f.text())); const L = await Content.load(true); grid.setRows(L.words); drawDialogues(L); say('bMsg', 'ফেরানো হয়েছে।'); } catch (err) { console.error(err); say('bMsg', 'ফাইল ঠিক নয় বা অনুমতি নেই।', true); }
+  };
+</script>
+</body>
+</html>

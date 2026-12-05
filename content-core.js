@@ -1,0 +1,216 @@
+/*
+ * content-core.js: শব্দ ও সংলাপের ডেটা-যুক্তি (Firebase ছাড়া, তাই আলাদাভাবে পরীক্ষা করা যায়)।
+ * শব্দ-তালিকা এক সমতল টেবিল: প্রতিটি শব্দ এক সারি, এক্সেলের মতো। ইসম ও ফি'ল একই কাঠামোয়, কলাম আলাদা।
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.ContentCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+
+  // কলামের তালিকা: key, বাংলা শিরোনাম, কোন ধরনে দেখাবে (both/ism/fil)। নতুন কলাম লাগলে শুধু এখানে এক সারি যোগ করুন।
+  var COLUMNS = [
+    { key: 'type',   label: 'ধরন',          kind: 'both', hint: 'ইসম / ফি\'ল' },
+    { key: 'ar',     label: 'আরবি',         kind: 'both' },
+    { key: 'bn',     label: 'অর্থ',          kind: 'both' },
+    { key: 'sing',   label: 'একবচন',        kind: 'ism' },
+    { key: 'dual',   label: 'দ্বিবচন',       kind: 'ism' },
+    { key: 'plural', label: 'বহুবচন',       kind: 'ism' },
+    { key: 'gender', label: 'লিঙ্গ',         kind: 'ism' },
+    { key: 'madi',   label: 'মাদী',         kind: 'fil' },
+    { key: 'mudari', label: 'মুদারি\'',     kind: 'fil' },
+    { key: 'fail',   label: 'ফাইলুন',       kind: 'fil' },
+    { key: 'masdar', label: 'মাসদার',       kind: 'fil' },
+    { key: 'amr',    label: 'আমর',          kind: 'fil' },
+    { key: 'nahi',   label: 'নাহি',          kind: 'fil' },
+    { key: 'bab',    label: 'বাব',           kind: 'fil' },
+    { key: 'root',   label: 'ধাতু',          kind: 'both' },
+    { key: 'exAr',   label: 'বাক্য (আরবি)',   kind: 'both' },
+    { key: 'exBn',   label: 'বাক্যের অর্থ',    kind: 'both' },
+    { key: 'v',      label: 'যাচাই',         kind: 'both', hint: '১ = যাচাই হয়েছে' }
+  ];
+  var KEYS = COLUMNS.map(function (c) { return c.key; });
+
+  // শিরোনামের বিকল্প নাম (এক্সেল/CSV-র ওপরের সারি বাংলা বা ইংরেজি যেকোনোটি হতে পারে)
+  var ALIASES = {
+    type: ['type', 'ধরন', 'টাইপ', 'প্রকার'],
+    ar: ['ar', 'আরবি', 'শব্দ', 'arabic', 'word'],
+    bn: ['bn', 'অর্থ', 'meaning', 'বাংলা'],
+    sing: ['sing', 'singular', 'একবচন'],
+    dual: ['dual', 'দ্বিবচন', 'দুইবচন'],
+    plural: ['plural', 'বহুবচন'],
+    gender: ['gender', 'লিঙ্গ', 'লিংগ'],
+    madi: ['madi', 'মাদী', 'মাযী', 'মাজি'],
+    mudari: ['mudari', 'মুদারি', 'মুযারি', 'মুদারে', 'মুজারি'],
+    fail: ['fail', 'ফাইলুন', 'ফায়েল', 'ফাইল'],
+    masdar: ['masdar', 'মাসদার', 'মাছদার'],
+    amr: ['amr', 'আমর', 'আমার'],
+    nahi: ['nahi', 'নাহি', 'নাহী'],
+    bab: ['bab', 'বাব'],
+    root: ['root', 'ধাতু', 'মূল', 'মাদ্দাহ'],
+    exAr: ['exar', 'বাক্য', 'বাক্যআরবি', 'উদাহরণ', 'উদাহরণআরবি', 'বাক্য(আরবি)'],
+    exBn: ['exbn', 'বাক্যেরঅর্থ', 'উদাহরণেরঅর্থ', 'বাক্যবাংলা', 'বাক্যঅর্থ'],
+    v: ['v', 'যাচাই', 'verified']
+  };
+
+  function str(x) { return x == null ? '' : String(x).replace(/\s+/g, ' ').trim(); }
+
+  function hkey(h) { return str(h).toLowerCase().replace(/[\s'’`ʼ\-_().]/g, ''); }
+
+  // আরবি থেকে হারাকাত ও রূপভেদ সরিয়ে তুলনার রূপ
+  function strip(s) {
+    return str(s)
+      .replace(/[ً-ٰٟۖ-ۭـ]/g, '')
+      .replace(/[آأإٱ]/g, 'ا')
+      .replace(/ى/g, 'ي');
+  }
+
+  function normType(t) {
+    var k = hkey(t);
+    if (!k) return '';
+    if (['ism', 'ইসম', 'noun', 'اسم', 'اِسم', 'নাউন'].indexOf(k) >= 0 || k === strip('اِسْمٌ')) return 'ism';
+    if (['fil', 'fiil', 'ফিল', 'ফেল', 'verb', 'فعل', 'ক্রিয়া'].indexOf(k) >= 0 || k === strip('فِعْلٌ')) return 'fil';
+    return '';
+  }
+
+  function makeId(type, ar) {
+    return type + '_' + strip(ar).replace(/\s+/g, '_');
+  }
+
+  // এক সারি (key→মান) থেকে পরিষ্কার শব্দ। বাদ গেলে {error} ফেরত।
+  function normalizeWord(row) {
+    var w = {};
+    KEYS.forEach(function (k) { w[k] = str(row[k]); });
+    w.type = normType(w.type);
+    if (!w.type) {
+      // ধরন না থাকলে কলাম দেখে অনুমান: মাদী/মুদারি' থাকলে ফি'ল, নইলে ইসম
+      w.type = (w.madi || w.mudari || w.masdar) ? 'fil' : 'ism';
+    }
+    if (!w.ar) w.ar = w.type === 'fil' ? w.madi : w.sing;
+    if (!w.ar) return { error: 'আরবি শব্দ নেই' };
+    if (w.type === 'fil' && !w.madi) w.madi = w.ar;
+    if (w.type === 'ism' && !w.sing) w.sing = w.ar;
+    w.v = (w.v === '1' || w.v === '১' || w.v.toLowerCase() === 'true' || w.v === 'হ্যাঁ' || w.v === '✓') ? 1 : 0;
+    w.id = makeId(w.type, w.ar);
+    return { word: w };
+  }
+
+  // টেবিল (সারির সারি, প্রথম সারি শিরোনাম বা শিরোনাম ছাড়া) → শব্দ
+  function parseTable(rows) {
+    rows = (rows || []).filter(function (r) { return r && r.some(function (c) { return str(c); }); });
+    if (!rows.length) return { words: [], errors: [] };
+    var map = {}, first = rows[0], hits = 0;
+    first.forEach(function (h, i) {
+      var k = hkey(h);
+      for (var key in ALIASES) if (ALIASES[key].map(hkey).indexOf(k) >= 0) { map[i] = key; hits++; break; }
+    });
+    var body;
+    if (hits >= 2) body = rows.slice(1);
+    else { map = {}; KEYS.forEach(function (k, i) { map[i] = k; }); body = rows; } // শিরোনাম নেই: ডিফল্ট ক্রম
+    var words = [], errors = [];
+    body.forEach(function (r, n) {
+      var o = {};
+      Object.keys(map).forEach(function (i) { if (r[i] != null) o[map[i]] = r[i]; });
+      var res = normalizeWord(o);
+      if (res.error) errors.push({ row: n + (hits >= 2 ? 2 : 1), msg: res.error });
+      else words.push(res.word);
+    });
+    return { words: words, errors: errors };
+  }
+
+  // সরল CSV/TSV পার্সার (উদ্ধৃতিচিহ্নসহ)
+  function parseDelimited(text) {
+    text = String(text || '').replace(/^﻿/, '');
+    var delim = (text.split('\n')[0].split('\t').length > 1) ? '\t' : ',';
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === delim) { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+    row.push(cur); rows.push(row);
+    return rows;
+  }
+
+  // নতুন শব্দ মিলিয়ে দেওয়া: একই id থাকলে নতুনটি পুরোনোটিকে বদলায়
+  function upsert(list, incoming) {
+    var idx = {}, out = list.slice();
+    out.forEach(function (w, i) { idx[w.id] = i; });
+    var added = 0, updated = 0;
+    incoming.forEach(function (w) {
+      if (w.id in idx) { out[idx[w.id]] = w; updated++; }
+      else { idx[w.id] = out.length; out.push(w); added++; }
+    });
+    return { list: out, added: added, updated: updated };
+  }
+
+  function shard(list, size) {
+    size = size || 150;
+    var out = [];
+    for (var i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+    return out;
+  }
+
+  // সংলাপের শব্দ মেলানো: সূচক = প্রতিটি রূপ (হারাকাত ছাড়া) → শব্দের id
+  var FORM_KEYS = ['ar', 'sing', 'dual', 'plural', 'madi', 'mudari', 'fail', 'masdar', 'amr', 'nahi'];
+  function buildIndex(words) {
+    var idx = {};
+    words.forEach(function (w) {
+      FORM_KEYS.forEach(function (k) {
+        // এক ঘরে একাধিক রূপ থাকতে পারে (/ বা ، দিয়ে আলাদা)
+        str(w[k]).split(/[\/،,؛;]/).forEach(function (part) {
+          var s = strip(part);
+          if (s && !(s in idx)) idx[s] = w.id;
+        });
+      });
+    });
+    return idx;
+  }
+
+  var PREFIXES = ['', 'ال', 'و', 'وال', 'ف', 'فال', 'ب', 'بال', 'ل', 'لل', 'ك', 'كال'];
+  function matchToken(tok, idx) {
+    var s = strip(tok).replace(/[.,!?؟،:;"“”()]/g, '');
+    if (!s) return null;
+    for (var i = 0; i < PREFIXES.length; i++) {
+      var p = PREFIXES[i];
+      if (p && s.indexOf(p) === 0 && s.length > p.length + 1) {
+        var rest = s.slice(p.length);
+        if (rest in idx) return idx[rest];
+        if (p.slice(-2) === 'لل' && ('ل' + rest) in idx) return idx['ل' + rest];
+      }
+      if (!p && s in idx) return idx[s];
+    }
+    return null;
+  }
+
+  // "আরবি | বাংলা" লাইন → সংলাপের লাইন, প্রতিটি শব্দ ডিকশনারির সঙ্গে মেলানো
+  function parseDialogue(text, words) {
+    var idx = buildIndex(words || []);
+    var lines = [], unmatched = {};
+    String(text || '').split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var parts = line.split('|');
+      var ar = str(parts[0]), bn = str(parts.slice(1).join('|'));
+      if (!ar) return;
+      var toks = ar.split(' ').filter(Boolean).map(function (t) {
+        var w = matchToken(t, idx);
+        if (!w) unmatched[strip(t).replace(/[.,!?؟،:;]/g, '')] = t;
+        return w ? { t: t, w: w } : { t: t };
+      });
+      lines.push({ ar: ar, bn: bn, tokens: toks });
+    });
+    return { lines: lines, unmatched: Object.keys(unmatched).map(function (k) { return unmatched[k]; }) };
+  }
+
+  return {
+    COLUMNS: COLUMNS, KEYS: KEYS, strip: strip, normType: normType, makeId: makeId,
+    normalizeWord: normalizeWord, parseTable: parseTable, parseDelimited: parseDelimited,
+    upsert: upsert, shard: shard, buildIndex: buildIndex, matchToken: matchToken, parseDialogue: parseDialogue
+  };
+});
