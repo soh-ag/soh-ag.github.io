@@ -28,10 +28,14 @@
     .dc-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .dc-card { background: var(--card); border: 1.5px solid var(--mint-b); border-radius: 16px; padding: 14px 16px; }
     .dc-top { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; }
-    .dc-forms { display: flex; gap: 18px; direction: rtl; flex-wrap: wrap; font-size: 30px; line-height: 1.8; }
-    .dc-forms small { display: block; font-size: 12px; line-height: 1.3; color: var(--slate); direction: ltr; text-align: right; }
-    .dc-forms .dc-main { color: var(--ink); }
-    .dc-meaning { font-size: 17px; margin: 2px 0 6px; }
+    .dc-hd { display: flex; flex-direction: column; gap: 0; }
+    .dc-ar { direction: rtl; text-align: right; font-size: 38px; line-height: 1.7; color: var(--ink); }
+    .dc-ar .sep { color: var(--mint-b); margin: 0 6px; font-size: 26px; }
+    .dc-meaning { font-size: 19px; font-weight: 700; margin: 0 0 6px; color: var(--teal); }
+    .dc-sub { display: flex; direction: rtl; gap: 10px; margin: 6px 0 2px; }
+    .dc-sub > div { flex: 1; background: #fff; border: 1.5px solid var(--mint-b); border-radius: 12px; padding: 4px 10px; text-align: right; }
+    .dc-sub small { display: block; font-size: 13px; color: var(--slate); direction: ltr; text-align: right; }
+    .dc-sub .ar { font-size: 24px; line-height: 1.7; }
     .dc-ex { background: var(--mint); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
     .dc-ex .ex-ar { font-size: 22px; line-height: 1.9; direction: rtl; text-align: right; }
     .dc-ex .ex-ar mark { background: #ffe9b8; color: inherit; border-radius: 6px; padding: 0 3px; }
@@ -110,11 +114,12 @@
     if (w.type === 'ism') {
       const t = S.nounTable(w);
       const pl = t.plural.forms ? t.plural.forms.rafa : t.plural.rafa;
-      return '<div class="dc-forms ar"><div class="dc-main">' + esc(t.sing.rafa) + '<small>একবচন</small></div><div>' + esc(t.dual.rafa) + '<small>দ্বিবচন' + (t.auto.dual ? ' · অনুমান' : '') + '</small></div><div>' + esc(pl) + '<small>বহুবচন' + (t.auto.plural ? ' · অনুমান' : '') + '</small></div></div>';
+      return '<div class="dc-hd"><div class="dc-ar ar">' + esc(t.sing.rafa) + '</div><div class="dc-meaning">' + esc(w.bn) + '</div></div>' +
+        '<div class="dc-sub ar"><div>' + esc(t.dual.rafa) + '<small>দ্বিবচন' + (t.auto.dual ? ' · অনুমান' : '') + '</small></div><div>' + esc(pl) + '<small>বহুবচন' + (t.auto.plural ? ' · অনুমান' : '') + '</small></div></div>';
     }
     const g = gen(w);
     const madi = w.madi || (g.ok ? S.formStr(g.forms.madi) : w.ar), mud = w.mudari || (g.ok ? S.formStr(g.forms.mudari) : '');
-    return '<div class="dc-forms ar"><div class="dc-main">' + esc(madi) + '<small>মাদী</small></div>' + (mud ? '<div>' + esc(mud) + '<small>মুদারি\'</small></div>' : '') + '</div>';
+    return '<div class="dc-hd"><div class="dc-ar ar">' + esc(madi) + (mud ? '<span class="sep">–</span>' + esc(mud) : '') + '</div><div class="dc-meaning">' + esc(w.bn) + '</div></div>';
   }
 
   function actions(w) {
@@ -127,8 +132,8 @@
     const g = gen(w), tags = [];
     tags.push(w.type === 'ism' ? '<span class="dc-tag">ইসম' + (w.gender ? ' · ' + esc(w.gender) : '') + '</span>' : '<span class="dc-tag">ফি\'ল' + (w.bab ? ' · ' + esc(w.bab) : '') + '</span>');
     if (!w.v) tags.push('<span class="dc-tag warn">যাচাই বাকি</span>');
-    return '<article class="dc-card" data-id="' + esc(w.id) + '"><div class="dc-top"><div>' + head(w) + '</div></div>' +
-      '<div class="dc-meaning">' + esc(w.bn) + '</div><div class="dc-meta">' + tags.join('') + '</div>' + exampleHtml(w) +
+    return '<article class="dc-card" data-id="' + esc(w.id) + '"><div class="dc-top"><div style="flex:1">' + head(w) + '</div></div>' +
+      '<div class="dc-meta">' + tags.join('') + '</div>' + exampleHtml(w) +
       '<div class="dc-actwrap">' + actions(w) + '</div><div class="dc-panel" hidden></div></article>';
   }
 
@@ -149,7 +154,9 @@
     if (arabic && q.length >= 2) {
       const V = S.analyze(q, words), N = S.analyzeNoun(q, words);
       V.concat(N).forEach((r) => { if (r.wordId) ids[r.wordId] = 1; });
-      showAnalysis(q, V, N);
+      // শুধু শব্দের নিজের রূপ (মাথার শব্দ) খুঁজলে বিশ্লেষণ বক্স অপ্রয়োজনীয়: কার্ডই যথেষ্ট
+      const sq = S.strip(q), isHead = words.some((w) => ['ar', 'sing', 'madi'].some((k) => w[k] && S.strip(w[k]) === sq));
+      if (!isHead) showAnalysis(q, V, N);
     }
     // ট্যাব-সংখ্যা
     const list = words.filter((w) => w.type === type && matches(w, q, ids) && chipOk(w));
@@ -182,10 +189,35 @@
     buildAnim(w, panel.querySelector('.p-anim'), null);
     if (o.detail) toggleDetail(card, true);
   }
-  function buildAnim(w, el, hl) {
-    if (w.type === 'ism') { A.noun(el, S.nounTable(w), { highlight: hl && hl.key }); return; }
+  // শব্দের গঠন-গল্পের ডেটা
+  function storyFor(w) {
+    if (w.type === 'ism') {
+      const t = S.nounTable(w), pl = t.plural.forms ? t.plural.forms.rafa : t.plural.rafa, word = t.sing.rafa;
+      const segs = /ةٌ$/.test(word) ? [{ t: word.slice(0, -2), k: 'root' }, { t: word.slice(-2), k: 'extra', n: 'ة = স্ত্রীলিঙ্গের চিহ্ন' }] : [{ t: word, k: 'root' }];
+      return { segs, root: S.parseRoot(w.root) || null, meaning: w.bn,
+        core: [{ key: 'sing', l: 'একবচন', ar: word }, { key: 'dual', l: 'দ্বিবচন', ar: t.dual.rafa }, { key: 'plural', l: 'বহুবচন', ar: pl }] };
+    }
     const g = gen(w);
-    if (g.ok) { A.sagir(el, g, { highlight: hl && hl.key }); return; }
+    if (!g.ok) return null;
+    const d = S.storyData(g, 'madi', 0);
+    d.core = d.core.map((c) => c.key === 'masdar' ? c : c);
+    if (!d.core.some((c) => c.key === 'masdar') && w.masdar) d.core.push({ key: 'masdar', l: 'মাসদার', ar: w.masdar });
+    d.meaning = w.bn;
+    return d;
+  }
+  function buildAnim(w, el, hl) {
+    const d = storyFor(w);
+    if (d) {
+      el.innerHTML = '<div class="p-story"></div><div class="p-grid" hidden></div>';
+      A.story(el.querySelector('.p-story'), d, {});
+      if (w.type === 'fil') {
+        const g = gen(w), gridEl = el.querySelector('.p-grid');
+        gridEl.hidden = false;
+        gridEl.innerHTML = '<h3 style="font-size:15px;margin:12px 0 4px">সরফ সগির</h3><div class="sg"></div>';
+        A.sagir(gridEl.querySelector('.sg'), g, { highlight: hl && hl.key });
+      }
+      return;
+    }
     const names = [['madi', 'মাদী'], ['mudari', 'মুদারি\''], ['fail', 'ফাইলুন'], ['masdar', 'মাসদার'], ['amr', 'আমর'], ['nahi', 'নাহি']];
     el.innerHTML = '<p class="dc-tag warn" style="display:inline-block">এই ধাতুর (দুর্বল, হামযাযুক্ত বা মুদ্দাআফ) রূপ অটো-তৈরি হয় না; নিচে ডিকশনারির দেওয়া রূপ।</p><div class="sa-grid">' +
       names.map((n) => w[n[0]] ? '<div class="sa-card"><div class="l">' + n[1] + '</div><div class="f ar">' + esc(w[n[0]]) + '</div></div>' : '').join('') + '</div>';
@@ -222,7 +254,7 @@
   function showAnalysis(q, V, N) {
     const el = $('analysis');
     if (!V.length && !N.length) { el.innerHTML = '<div class="dc-an"><h3>“' + esc(q) + '”</h3><p style="margin:0;color:var(--slate)">এই রূপ ডিকশনারিতে বা অটো-বিশ্লেষণে মেলেনি। অটো-বিশ্লেষণ এখন শুধু সুস্থ ধাতুর ক্রিয়ায় চলে।</p></div>'; return; }
-    const vs = V.slice(0, 5), ns = N.slice(0, 5);
+    const vs = V.slice(0, 3), ns = N.slice(0, 4), more = Math.max(0, V.length - 3);
     el.innerHTML = '<div class="dc-an"><h3>“' + esc(q) + '” — এর সম্ভাব্য বিশ্লেষণ</h3>' +
       vs.map((r, i) => {
         const w = r.wordId && L.byId[r.wordId];
@@ -230,13 +262,16 @@
           (w ? ' · <span class="dc-tag ok">ডিকশনারি: ' + esc(w.bn) + '</span>' : ' <span class="dc-tag warn">অটো-তৈরি, যাচাই বাকি</span>') + '</div>' +
           '<div class="dc-act"><button type="button" data-an="v' + i + '">সরফ দেখুন</button></div><div class="an-p" id="an-v' + i + '" hidden></div></div>';
       }).join('') +
-      ns.map((r) => { const w = L.byId[r.wordId]; return '<div class="it"><span class="ar">' + esc(r.ar) + '</span> — <b>' + esc(r.label) + '</b> · <span class="dc-tag ok">' + esc(w.bn) + '</span></div>'; }).join('') + '</div>';
+      ns.map((r) => { const w = L.byId[r.wordId]; return '<div class="it"><span class="ar">' + esc(r.ar) + '</span> — <b>' + esc(r.label) + '</b> · <span class="dc-tag ok">' + esc(w.bn) + '</span></div>'; }).join('') + (more ? '<p style="margin:8px 0 0;font-size:13px;color:var(--slate)">আরও ' + bn(more) + 'টি সম্ভাবনা আছে। হরকত যোগ করে খুঁজলে সংখ্যা কমে।</p>' : '') + '</div>';
     el.querySelectorAll('[data-an]').forEach((b) => b.onclick = () => {
       const i = +b.dataset.an.slice(1), r = vs[i], p = $('an-' + b.dataset.an);
       p.hidden = !p.hidden; if (p.hidden) { p.innerHTML = ''; return; }
       const g = S.generateVerb(r.root, r.babKey, { masdar: r.wordId && L.byId[r.wordId] && L.byId[r.wordId].masdar });
-      p.innerHTML = '<div class="p-anim"></div><div class="k-box"></div>';
-      A.sagir(p.querySelector('.p-anim'), g, { highlight: r.key });
+      const wd = r.wordId && L.byId[r.wordId], d = S.storyData(g, r.key, r.idx);
+      if (wd) { d.meaning = wd.bn; if (wd.masdar && !d.core.some((c) => c.key === 'masdar')) d.core.push({ key: 'masdar', l: 'মাসদার', ar: wd.masdar }); }
+      p.innerHTML = '<div class="p-anim"></div><h3 style="font-size:15px;margin:12px 0 4px">সরফ সগির</h3><div class="sg"></div><h3 style="font-size:15px;margin:12px 0 4px">সরফ কবির</h3><div class="k-box"></div>';
+      A.story(p.querySelector('.p-anim'), d, {});
+      A.sagir(p.querySelector('.sg'), g, { highlight: r.key });
       A.kabir(p.querySelector('.k-box'), g, { highlight: { key: r.key, idx: r.idx } });
     });
   }
