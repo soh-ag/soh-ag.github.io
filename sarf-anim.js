@@ -134,7 +134,7 @@
     var html = '<div class="sa st">' + ctlHtml() +
       '<div class="st-row" id="row">' + gs.map(function (g) { return '<span class="st-seg" data-k="' + g.k + '">' + esc(g.t) + '</span>'; }).join('') + '</div>' +
       '<div class="st-note" id="notes"></div>' +
-      (d.root && d.root.length ? '<div class="st-roots" id="roots"><small>মূল হরফ</small><div>' + d.root.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>' : '') +
+      (d.root && d.root.length ? '<div class="st-roots" id="roots"><small>মূল হরফ' + (d.rootGuess ? ' (অনুমান)' : '') + '</small><div>' + d.root.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>' : '') +
       '<div class="st-core" id="core">' + (d.core || []).map(function (c) {
         return '<div class="st-chip" data-k="' + esc(c.key || '') + '"><span class="st-a">' + esc(c.ar) + '</span><span class="st-n">' + esc(c.l) + '</span></div>';
       }).join('') + '</div>' +
@@ -145,8 +145,8 @@
     var groups = [];
     groups.push({ note: '', run: function () {
       row.classList.add('split');
-      segEls.forEach(function (sp) { if (sp.getAttribute('data-k') !== 'root') sp.classList.add('dim'); });
-      notesEl.innerHTML = notes.length ? notes.map(function (g) { return '<div><span class="ar">' + esc(g.t) + '</span> = ' + esc(g.n) + '</div>'; }).join('') : '';
+      segEls.forEach(function (sp) { if (sp.getAttribute('data-k') === 'extra') sp.classList.add('dim'); });
+      notesEl.innerHTML = notes.map(function (g) { return '<div><span class="ar">' + esc(g.t) + '</span> = ' + esc(g.n) + '</div>'; }).join('') + (d.extraNotes || []).map(function (t) { return '<div>' + esc(t) + '</div>'; }).join('');
       notesEl.classList.add('show');
     }, undo: function () { row.classList.remove('split'); segEls.forEach(function (sp) { sp.classList.remove('dim'); }); notesEl.classList.remove('show'); } });
     groups.push({ note: '', run: function () {
