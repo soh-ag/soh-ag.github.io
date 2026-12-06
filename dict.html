@@ -28,6 +28,7 @@
     .dc-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .dc-card { background: var(--card); border: 1.5px solid var(--mint-b); border-radius: 16px; padding: 14px 16px; }
     .dc-top { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; }
+    .dc-sub1 { font-size: 13.5px; color: var(--slate); margin-top: 2px; }
     .dc-hd { display: flex; flex-direction: column; gap: 0; }
     .dc-ar { direction: rtl; text-align: right; font-size: 38px; line-height: 1.7; color: var(--ink); }
     .dc-ar .sep { color: var(--mint-b); margin: 0 6px; font-size: 26px; }
@@ -110,6 +111,16 @@
     return '<div class="dc-ex"><div class="ex-ar ar">' + ar + '</div>' + (w.exBn ? '<div class="ex-bn">' + esc(w.exBn) + '</div>' : '') + '</div>';
   }
 
+  // ফি'লের কোন রূপ বড় করে দেখাব: সার্চে যে রূপ লেখা হয়েছে সেটি, নইলে মাদী
+  const FK = [['madi', 'মাদী'], ['mudari', 'মুদারি\''], ['fail', 'ফাইলুন'], ['masdar', 'মাসদার'], ['amr', 'আমর'], ['nahi', 'নাহি']];
+  function focusForm(w) {
+    const g = gen(w), q = S.strip(($('q') && $('q').value) || '');
+    const val = (k) => w[k] || (g.ok && g.forms[k] ? S.formStr(g.forms[k]) : '');
+    if (q.length >= 2 && /[؀-ۿ]/.test(q)) {
+      for (const [k, l] of FK) { const v = val(k); if (v && S.strip(v) === q) return { key: k, l, ar: v }; }
+    }
+    return { key: 'madi', l: 'মাদী', ar: val('madi') || w.ar };
+  }
   function head(w) {
     if (w.type === 'ism') {
       const t = S.nounTable(w);
@@ -117,9 +128,8 @@
       return '<div class="dc-hd"><div class="dc-ar ar">' + esc(t.sing.rafa) + '</div><div class="dc-meaning">' + esc(w.bn) + '</div></div>' +
         '<div class="dc-sub ar"><div>' + esc(t.dual.rafa) + '<small>দ্বিবচন' + (t.auto.dual ? ' · অনুমান' : '') + '</small></div><div>' + esc(pl) + '<small>বহুবচন' + (t.auto.plural ? ' · অনুমান' : '') + '</small></div></div>';
     }
-    const g = gen(w);
-    const madi = w.madi || (g.ok ? S.formStr(g.forms.madi) : w.ar), mud = w.mudari || (g.ok ? S.formStr(g.forms.mudari) : '');
-    return '<div class="dc-hd"><div class="dc-ar ar">' + esc(madi) + (mud ? '<span class="sep">–</span>' + esc(mud) : '') + '</div><div class="dc-meaning">' + esc(w.bn) + '</div></div>';
+    const f = focusForm(w);
+    return '<div class="dc-hd"><div class="dc-ar ar">' + esc(f.ar) + '</div>' + (f.key !== 'madi' ? '<div class="dc-sub1">এই রূপ: ' + f.l + '</div>' : '') + '<div class="dc-meaning">' + esc(w.bn) + '</div></div>';
   }
 
   function actions(w) {
@@ -218,7 +228,8 @@
     }
     const g = gen(w);
     if (!g.ok) return null;
-    const d = S.storyData(g, 'madi', 0);
+    const fk = focusForm(w).key;
+    const d = S.storyData(g, g.forms[fk] ? fk : 'madi', 0);
     d.core = d.core.map((c) => c.key === 'masdar' ? c : c);
     if (!d.core.some((c) => c.key === 'masdar') && w.masdar) d.core.push({ key: 'masdar', l: 'মাসদার', ar: w.masdar });
     d.meaning = w.bn;
