@@ -15,7 +15,7 @@
       files: ['dialogues.html', 'viewer.html'],
       icon: 'M4 5.5h16v10.5H9.5L4 20.5z' },
     { id: 'words', label: 'শব্দ', href: 'words.html',
-      files: ['words.html', 'ism.html', 'fil.html', 'flashcards.html', 'quizzes.html', 'irab_quiz.html',
+      files: ['words.html', 'dict.html', 'ism.html', 'fil.html', 'flashcards.html', 'quizzes.html', 'irab_quiz.html',
               'irab-quiz.html', 'kataba_quiz.html', 'sarf_quiz_2.html'],
       icon: 'M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM8.5 16.5H18' },
     { id: 'me', label: 'সাইন-ইন', href: 'me.html',

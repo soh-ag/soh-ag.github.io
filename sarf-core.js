@@ -304,6 +304,38 @@
     });
     return rank(res);
   }
+
+  // ইসমের সব রূপ (খোঁজার জন্য): [{ar, label}]
+  function nounForms(w) {
+    var t = nounTable(w), out = [];
+    function add(ar, label) { if (ar) out.push({ ar: ar, label: label }); }
+    add(t.sing.rafa, 'একবচন (রফা\')'); add(t.sing.nasb, 'একবচন (নসব)'); add(t.sing.jarr, 'একবচন (জর)');
+    add(t.dual.rafa, 'দ্বিবচন (রফা\')'); add(t.dual.nasbJarr, 'দ্বিবচন (নসব/জর)');
+    if (t.plural.forms) { add(t.plural.forms.rafa, 'বহুবচন (রফা\')'); add(t.plural.forms.nasb, 'বহুবচন (নসব)'); add(t.plural.forms.jarr, 'বহুবচন (জর)'); }
+    else { add(t.plural.rafa, 'বহুবচন (রফা\')'); add(t.plural.nasbJarr, 'বহুবচন (নসব/জর)'); }
+    return out;
+  }
+  var NOUN_PREFIX = ['', 'ال', 'وال', 'فال', 'بال', 'كال', 'لل', 'و', 'ف', 'ب', 'ل', 'ك'];
+  function nounCandidates(q) {
+    var out = {};
+    NOUN_PREFIX.forEach(function (p) {
+      if (!p) { out[q] = 1; return; }
+      if (q.indexOf(p) === 0 && q.length > p.length + 1) { out[q.slice(p.length)] = 1; if (p === 'لل') out['ال' + q.slice(2)] = 1; }
+    });
+    return Object.keys(out);
+  }
+  // ইসমের রূপ ডিকশনারি থেকে খোঁজা। ফল: [{wordId, label, ar}]
+  function analyzeNoun(input, words) {
+    var cands = nounCandidates(strip(input)), res = [], seen = {};
+    (words || []).forEach(function (w) {
+      if (w.type !== 'ism') return;
+      nounForms(w).forEach(function (f) {
+        if (cands.indexOf(strip(f.ar)) >= 0 && !seen[w.id + f.label]) { seen[w.id + f.label] = 1; res.push({ wordId: w.id, label: f.label, ar: f.ar, source: 'dict' }); }
+      });
+    });
+    return res;
+  }
+
   function rank(res) {
     return res.sort(function (a, b) {
       return (a.source === 'dict' ? 0 : 1) - (b.source === 'dict' ? 0 : 1) || (b.knownRoot ? 1 : 0) - (a.knownRoot ? 1 : 0) ||
@@ -315,6 +347,6 @@
     BABS: BABS, SAGIR: SAGIR, KABIR: KABIR, PERSONS: PERSONS, LABELS: LABELS,
     units: units, str: str, segs: segs, canon: canon, soft: soft, strip: strip,
     parseBab: parseBab, parseRoot: parseRoot, isSound: isSound,
-    generateVerb: generateVerb, formStr: formStr, nounTable: nounTable, stateForms: stateForms, analyze: analyze
+    generateVerb: generateVerb, formStr: formStr, nounTable: nounTable, nounForms: nounForms, analyzeNoun: analyzeNoun, stateForms: stateForms, analyze: analyze
   };
 });
