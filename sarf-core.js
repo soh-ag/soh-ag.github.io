@@ -26,7 +26,7 @@
     return SHADDA + m.replace(SHADDA, '');
   }
   function str(us) { return us.map(function (u) { return u.c + u.m; }).join(''); }
-  function segs(us) { return us.map(function (u) { return { t: u.c + u.m, k: u.k }; }); }
+  function segs(us) { return us.map(function (u) { var o = { t: u.c + u.m, k: u.k }; if (u.n) o.n = u.n; return o; }); }
   function clone(us) { return us.map(function (u) { return { c: u.c, m: u.m, k: u.k }; }); }
   function canon(s) { return str(units(s)); }
   function strip(s) {
@@ -79,10 +79,11 @@
   }
 
   // টেমপ্লেট (ف ع ل = ধাতুর ১ম, ২য়, ৩য় অক্ষর) থেকে ইউনিট
-  function fill(template, r) {
+  function fill(template, r, extraNote) {
     var map = { 'ف': r[0], 'ع': r[1], 'ل': r[2] };
     return units(template).map(function (u) {
       if (map[u.c]) { return { c: map[u.c], m: u.m, k: 'root' }; }
+      if (extraNote) u.n = extraNote;
       return u;
     });
   }
@@ -94,11 +95,13 @@
   }
 
   // রূপের ইউনিট-সংযোজন
-  function conj(base, lastMark, extra, prefix) {
+  function conj(base, lastMark, extra, prefix, pn, sn) {
     var us = clone(base);
-    if (prefix) { us[0] = { c: prefix, m: us[0].m, k: 'extra' }; }
+    if (prefix) { us[0] = { c: prefix, m: us[0].m, k: 'extra', n: pn || '' }; }
     us[us.length - 1].m = lastMark;
-    return us.concat(units(extra, 'extra'));
+    var ex = units(extra, 'extra');
+    if (sn) ex.forEach(function (u) { u.n = sn; });
+    return us.concat(ex);
   }
 
   var PERSONS = [
@@ -119,13 +122,19 @@
   var IMP_SFX = [[SUKUN, ''], ['َ', 'ا'], ['ُ', 'وا'], ['ِ', 'ي'], ['َ', 'ا'], [SUKUN, 'نَ']];
   var NAHI_SFX = IMP_SFX;
 
+
+  var MADI_N = ['', 'দ্বিবচনের চিহ্ন', 'বহুবচন পুংলিঙ্গের চিহ্ন', 'স্ত্রীলিঙ্গের চিহ্ন', 'স্ত্রী দ্বিবচনের চিহ্ন', 'স্ত্রী বহুবচনের চিহ্ন',
+    'তুমি (পুং)-এর চিহ্ন', 'তোমরা দুজনের চিহ্ন', 'তোমরা (পুং)-এর চিহ্ন', 'তুমি (স্ত্রী)-এর চিহ্ন', 'তোমরা দুজনের চিহ্ন', 'তোমরা (স্ত্রী)-এর চিহ্ন', 'আমি-র চিহ্ন', 'আমরা-র চিহ্ন'];
+  var MUD_N = ['', 'দ্বিবচনের চিহ্ন', 'বহুবচন পুংলিঙ্গের চিহ্ন', '', 'দ্বিবচনের চিহ্ন', 'স্ত্রী বহুবচনের চিহ্ন', '', 'দ্বিবচনের চিহ্ন', 'বহুবচন পুংলিঙ্গের চিহ্ন',
+    'একবচন স্ত্রীলিঙ্গের চিহ্ন', 'দ্বিবচনের চিহ্ন', 'স্ত্রী বহুবচনের চিহ্ন', '', ''];
+  var MUD_PN = { 'ي': 'মুদারি\' (সে/তারা)', 'ت': 'মুদারি\' (তুমি/সে স্ত্রী)', 'أ': 'মুদারি\' (আমি)', 'ن': 'মুদারি\' (আমরা)' };
+  var IMP_N = ['', 'দ্বিবচনের চিহ্ন', 'বহুবচনের চিহ্ন', 'স্ত্রীলিঙ্গের চিহ্ন', 'দ্বিবচনের চিহ্ন', 'স্ত্রী বহুবচনের চিহ্ন'];
+
   function paradigm(base, table, mudari) {
     return table.map(function (s, i) {
       var us;
-      if (mudari) {
-        us = conj(base, s[1], s[2], s[0]);
-        // أنا: প্রিফিক্স হরকত বেস থেকেই আসে (أَ / أُ)
-      } else us = conj(base, s[0], s[1], null);
+      if (mudari) us = conj(base, s[1], s[2], s[0], MUD_PN[s[0]], MUD_N[i]);
+      else us = conj(base, s[0], s[1], null, '', MADI_N[i]);
       return { p: PERSONS[i], segs: segs(us), ar: str(us) };
     });
   }
@@ -143,9 +152,9 @@
     if (BABS[b].t) {
       var x = BABS[b].t; T = [x[0], x[1], x[2], x[3], x[4], x[5], x[6], x[7]];
     } else T = thulathiTemplates(b);
-    var U = T.map(function (s) { return s ? fill(s, r) : null; });
+    var U = T.map(function (s, i) { return s ? fill(s, r, (BABS[b].t && i < 4 && i !== 1 ? 'বাবের অতিরিক্ত হরফ' : (BABS[b].t && i === 1 ? 'বাবের অতিরিক্ত হরফ' : ''))) : null; });
     var madi = U[0], mud = U[1], amr = U[2];
-    var masdarGiven = opts.masdar ? units(canon(opts.masdar), 'extra') : null;
+    var masdarGiven = opts.masdar ? units(canon(opts.masdar), 'plain') : null;
     var forms = {
       madi: segs(madi), mudari: segs(mud), fail: segs(U[4]), mafool: segs(U[5]), madiM: segs(U[6]), mudariM: segs(U[7]),
       amr: segs(amr), masdar: U[3] ? segs(U[3]) : (masdarGiven ? segs(masdarGiven) : null), masdarAuto: !!U[3]
@@ -156,9 +165,9 @@
     var kabir = {
       madi: paradigm(madi, MADI_SFX, false),
       mudari: paradigm(mud, MUD_SFX, true),
-      amr: IMP_SFX.map(function (s, i) { var us = conj(amr, s[0], s[1], null); return { p: PERSONS_IMP[i], segs: segs(us), ar: str(us) }; }),
+      amr: IMP_SFX.map(function (s, i) { var us = conj(amr, s[0], s[1], null, '', IMP_N[i]); return { p: PERSONS_IMP[i], segs: segs(us), ar: str(us) }; }),
       nahi: NAHI_SFX.map(function (s, i) {
-        var us = units('لَا ', 'extra').concat(conj(mud, s[0], s[1], 'ت'));
+        var us = units('لَا ', 'extra').map(function (u) { u.n = 'নিষেধের লা'; return u; }).concat(conj(mud, s[0], s[1], 'ت', 'মুদারি\' (তুমি)', IMP_N[i]));
         return { p: PERSONS_IMP[i], segs: segs(us), ar: str(us) };
       }),
       madiM: paradigm(U[6], MADI_SFX, false),
@@ -168,6 +177,17 @@
   }
 
   function formStr(segList) { return segList ? segList.map(function (s) { return s.t; }).join('') : ''; }
+
+
+  // গল্পের উপাদান: একটি রূপকে ভেঙে (উপসর্গ/ধাতু/প্রত্যয়) দেখানোর জন্য
+  // ফেরত: { segs:[{t,k,n}], root:[...], core:[{l, ar, key}] }
+  function storyData(gen, key, idx) {
+    var list = KABIR_KEYS.indexOf(key) >= 0 ? gen.kabir[key][idx || 0].segs : gen.forms[key];
+    var core = [
+      { key: 'madi', l: 'মাদী' }, { key: 'mudari', l: 'মুদারি\'' }, { key: 'fail', l: 'ফাইলুন' }, { key: 'masdar', l: 'মাসদার' }
+    ].map(function (c) { return { key: c.key, l: c.l, ar: gen.forms[c.key] ? formStr(gen.forms[c.key]) : '' }; }).filter(function (c) { return c.ar; });
+    return { segs: list, root: gen.root, core: core };
+  }
 
   // সরফ সগিরের ৯ রূপ, নির্দিষ্ট ক্রমে
   var SAGIR = [
@@ -347,6 +367,6 @@
     BABS: BABS, SAGIR: SAGIR, KABIR: KABIR, PERSONS: PERSONS, LABELS: LABELS,
     units: units, str: str, segs: segs, canon: canon, soft: soft, strip: strip,
     parseBab: parseBab, parseRoot: parseRoot, isSound: isSound,
-    generateVerb: generateVerb, formStr: formStr, nounTable: nounTable, nounForms: nounForms, analyzeNoun: analyzeNoun, stateForms: stateForms, analyze: analyze
+    generateVerb: generateVerb, formStr: formStr, storyData: storyData, nounTable: nounTable, nounForms: nounForms, analyzeNoun: analyzeNoun, stateForms: stateForms, analyze: analyze
   };
 });

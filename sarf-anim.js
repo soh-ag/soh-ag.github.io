@@ -8,8 +8,8 @@
 (function (root) {
   var CSS = [
     '.sa{font-size:15px}',
-    '.sa-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}',
-    '.sa-ctl button{font:inherit;font-size:13.5px;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--mint-b,#8AB6B0);background:#fff;color:var(--ink,#0F2922);cursor:pointer}',
+    '.sa-ctl{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin:0 0 6px}',
+    '.sa-ctl button{font:inherit;font-size:13px;min-height:32px;padding:0 10px;border-radius:999px;border:1.5px solid var(--mint-b,#8AB6B0);background:#fff;color:var(--ink,#0F2922);cursor:pointer}',
     '.sa-ctl button.on{background:var(--teal,#0F766E);border-color:var(--teal,#0F766E);color:#fff}',
     '.sa-ctl .sp{margin-inline-start:auto;display:flex;gap:4px}',
     '.sa-word{display:flex;justify-content:center;align-items:baseline;gap:0;direction:rtl;font-size:34px;line-height:2;min-height:70px;flex-wrap:wrap}',
@@ -22,6 +22,22 @@
     '.sa-hide{opacity:0;transform:translateX(18px)}',
     '.sa-show{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}',
     '.sa-note{text-align:center;color:var(--slate,#475569);font-size:13.5px;min-height:1.6em;margin:2px 0 8px}',
+    '.st-row{display:flex;justify-content:center;direction:rtl;flex-wrap:wrap;gap:0;transition:gap .5s;font-size:38px;line-height:1.8;margin-top:4px}',
+    '.st-row.split{gap:14px}',
+    '.st-seg{color:var(--ink,#0F2922);transition:color .5s,opacity .5s}',
+    '.st-seg.dim{opacity:.4}.st-seg.hot{color:var(--teal,#0F766E)}',
+    '.st-note{min-height:0;font-size:14px;color:var(--slate,#475569);text-align:center;opacity:0;transition:opacity .5s;margin:2px 0}',
+    '.st-note.show{opacity:1;min-height:24px}.st-note .ar{font-size:20px;color:var(--amber,#B45309)}',
+    '.st-roots{text-align:center;opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s;margin-top:6px}',
+    '.st-roots.show{opacity:1;transform:none}.st-roots small{display:block;font-size:12.5px;color:var(--slate,#475569)}',
+    '.st-roots div{display:flex;direction:rtl;justify-content:center;gap:12px;font-size:32px}',
+    '.st-roots span{border:1.5px solid var(--teal,#0F766E);color:var(--teal,#0F766E);background:var(--mint,#EEF6F5);border-radius:10px;padding:0 14px}',
+    '.st-core{display:flex;direction:rtl;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}',
+    '.st-chip{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;border:1.5px solid var(--mint-b,#8AB6B0);border-radius:12px;padding:6px 6px;text-align:center;background:#F6F9F8;flex:1 1 76px;min-width:76px;cursor:pointer}',
+    '.st-chip.show{opacity:1;transform:none}',
+    '.st-chip .st-a{display:block;font-size:24px;line-height:1.6;direction:rtl}',
+    '.st-chip .st-n{display:block;font-size:13px;color:var(--slate,#475569);direction:ltr}',
+    '.st-mean{text-align:center;margin-top:10px;font-size:16px;opacity:0;transition:opacity .5s}.st-mean.show{opacity:1}',
     '.sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;direction:rtl}',
     '.sa-card{border:1.5px solid var(--mint-b,#8AB6B0);border-radius:14px;padding:8px 10px;background:#fff;text-align:center;cursor:pointer}',
     '.sa-card.hl{border-color:var(--teal,#0F766E);box-shadow:0 0 0 3px rgba(15,118,110,.18);background:var(--mint,#EEF6F5)}',
@@ -58,7 +74,7 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function segHtml(segs, cls) {
-    return segs.map(function (g) { return '<span class="' + (cls || '') + ' ' + (g.k === 'root' ? 'root' : 'extra') + '">' + esc(g.t) + '</span>'; }).join('');
+    return segs.map(function (g) { return '<span class="' + (cls || '') + ' ' + (g.k === 'root' ? 'root' : g.k === 'extra' ? 'extra' : 'plain') + '">' + esc(g.t) + '</span>'; }).join('');
   }
   var reduce = false;
   try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
@@ -81,15 +97,14 @@
     }
     function pause() { if (timer) { clearInterval(timer); timer = null; } mark(); }
     function reset() { groups.forEach(function (g) { if (g.undo) g.undo(); }); idx = 0; if (noteEl) noteEl.textContent = ''; }
-    function mark() { var p = ctl.querySelector('[data-a=play]'); if (p) p.textContent = timer ? '⏸ থামান' : '▶ চালান'; }
+    function mark() { var p = ctl.querySelector('[data-a=play]'); if (p) p.textContent = timer ? '⏸' : '▶'; }
     ctl.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-a'); if (!a) return;
       if (a === 'play') { timer ? pause() : play(); }
       else if (a === 'next') { pause(); step(); }
       else if (a === 'again') { pause(); reset(); play(); }
-      else if (a === 'normal' || a === 'slow') {
-        slow = a === 'slow';
-        ctl.querySelectorAll('[data-a=normal],[data-a=slow]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-a') === a); });
+      else if (a === 'slow') {
+        slow = !slow; e.target.classList.toggle('on', slow);
         if (timer) { pause(); play(); }
       }
     });
@@ -97,40 +112,63 @@
     return { play: play, pause: pause };
   }
   function ctlHtml() {
-    return '<div class="sa-ctl"><button type="button" data-a="play">⏸ থামান</button><button type="button" data-a="next">পরের ধাপ ▸</button>' +
-      '<button type="button" data-a="again">↻ আবার</button><span class="sp"><button type="button" class="on" data-a="normal">স্বাভাবিক</button><button type="button" data-a="slow">ধীরে</button></span></div>';
+    return '<div class="sa-ctl"><button type="button" data-a="play">⏸</button><button type="button" data-a="next">পরের ধাপ ▸</button>' +
+      '<button type="button" data-a="again">↻ আবার</button><span class="sp"><button type="button" data-a="slow">ধীরে</button></span></div>';
   }
   function reveal(e) { e.classList.remove('sa-hide'); e.classList.add('sa-show'); }
   function hide(e) { e.classList.remove('sa-show'); e.classList.add('sa-hide'); }
 
-  // ---- সরফ সগির ----
-  function sagir(el, gen, o) {
-    inject(); o = o || {};
-    var S = root.SarfCore, hl = o.highlight || '';
-    var src = gen.forms.madi;
-    var html = '<div class="sa">' + ctlHtml() +
-      '<div class="sa-word" id="w">' + segHtml(src, 'sa-u') + '</div>' +
-      '<div class="sa-roots sa-hide" id="r">' + gen.root.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
-      '<div class="sa-note" id="n"></div>' +
-      '<div class="sa-key"><span><i class="r">●</i> মূল হরফ</span><span><i class="e">●</i> অতিরিক্ত হরফ</span></div>' +
-      '<div class="sa-grid">' + S.SAGIR.map(function (m) {
-        var f = gen.forms[m.key];
-        var body = f ? segHtml(f) : '<span style="color:#94a3b8;font-size:16px">ডিকশনারি থেকে দিন</span>';
-        var note = (m.key === 'masdar' && f && !gen.forms.masdarAuto) ? 'ডিকশনারির রূপ' : '';
-        return '<div class="sa-card sa-hide' + (hl === m.key ? ' hl' : '') + '" data-k="' + m.key + '"><div class="l">' + esc(m.bn) + '</div><div class="f">' + body + '</div><div class="n">' + note + '</div></div>';
-      }).join('') + '</div></div>';
-    el.innerHTML = html;
-    var word = el.querySelector('#w'), roots = el.querySelector('#r'), cards = el.querySelectorAll('.sa-card');
-    var groups = [
-      { note: 'শব্দ থেকে অতিরিক্ত হরফ আলাদা করি…', run: function () { word.classList.add('sa-drop'); }, undo: function () { word.classList.remove('sa-drop'); } },
-      { note: 'বাকি থাকল মূল হরফ', run: function () { reveal(roots); }, undo: function () { hide(roots); } }
-    ];
-    cards.forEach(function (c) {
-      var m = S.SAGIR.filter(function (x) { return x.key === c.getAttribute('data-k'); })[0];
-      groups.push({ note: m.bn + ' (' + m.ar + ')', run: function () { reveal(c); }, undo: function () { hide(c); } });
+  // ---- শব্দের গঠন (গল্প): পুরো শব্দ → ভাগ ও ব্যাখ্যা → মূল হরফ → মূল চার → অর্থ ----
+  function groupSegs(segs) {
+    var out = [];
+    segs.forEach(function (g) {
+      var last = out[out.length - 1];
+      if (last && last.k === g.k && (last.n || '') === (g.n || '')) last.t += g.t; else out.push({ t: g.t, k: g.k, n: g.n || '' });
     });
-    cards.forEach(function (c) { c.addEventListener('click', function () { if (o.onPick) o.onPick(c.getAttribute('data-k')); }); });
-    return timeline(el.firstChild, groups, el.querySelector('#n'));
+    return out;
+  }
+  function story(el, d, o) {
+    inject(); o = o || {};
+    var gs = groupSegs(d.segs);
+    var notes = gs.filter(function (g) { return g.k !== 'root' && g.n; });
+    var html = '<div class="sa st">' + ctlHtml() +
+      '<div class="st-row" id="row">' + gs.map(function (g) { return '<span class="st-seg" data-k="' + g.k + '">' + esc(g.t) + '</span>'; }).join('') + '</div>' +
+      '<div class="st-note" id="notes"></div>' +
+      (d.root && d.root.length ? '<div class="st-roots" id="roots"><small>মূল হরফ</small><div>' + d.root.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>' : '') +
+      '<div class="st-core" id="core">' + (d.core || []).map(function (c) {
+        return '<div class="st-chip" data-k="' + esc(c.key || '') + '"><span class="st-a">' + esc(c.ar) + '</span><span class="st-n">' + esc(c.l) + '</span></div>';
+      }).join('') + '</div>' +
+      (d.meaning ? '<div class="st-mean" id="mean">অর্থ: ' + esc(d.meaning) + '</div>' : '') + '</div>';
+    el.innerHTML = html;
+    var root = el.firstChild, row = root.querySelector('#row'), segEls = row.querySelectorAll('.st-seg');
+    var notesEl = root.querySelector('#notes'), rootsEl = root.querySelector('#roots'), chips = root.querySelectorAll('.st-chip'), mean = root.querySelector('#mean');
+    var groups = [];
+    groups.push({ note: '', run: function () {
+      row.classList.add('split');
+      segEls.forEach(function (sp) { if (sp.getAttribute('data-k') !== 'root') sp.classList.add('dim'); });
+      notesEl.innerHTML = notes.length ? notes.map(function (g) { return '<div><span class="ar">' + esc(g.t) + '</span> = ' + esc(g.n) + '</div>'; }).join('') : '';
+      notesEl.classList.add('show');
+    }, undo: function () { row.classList.remove('split'); segEls.forEach(function (sp) { sp.classList.remove('dim'); }); notesEl.classList.remove('show'); } });
+    groups.push({ note: '', run: function () {
+      segEls.forEach(function (sp) { if (sp.getAttribute('data-k') === 'root') sp.classList.add('hot'); });
+      if (rootsEl) rootsEl.classList.add('show');
+    }, undo: function () { segEls.forEach(function (sp) { sp.classList.remove('hot'); }); if (rootsEl) rootsEl.classList.remove('show'); } });
+    chips.forEach(function (c) { groups.push({ note: '', run: function () { c.classList.add('show'); }, undo: function () { c.classList.remove('show'); } }); });
+    if (mean) groups.push({ note: '', run: function () { mean.classList.add('show'); }, undo: function () { mean.classList.remove('show'); } });
+    chips.forEach(function (c) { c.addEventListener('click', function () { if (o.onPick) o.onPick(c.getAttribute('data-k')); }); });
+    return timeline(root, groups, null);
+  }
+
+  // ---- সরফ সগির: ৯ রূপের ছক (ডান থেকে বামে), ইনপুট রূপ হাইলাইট ----
+  function sagir(el, gen, o) {
+    inject(); o = o || {}; var S = root.SarfCore, hl = o.highlight || '';
+    el.innerHTML = '<div class="sa"><div class="sa-key"><span><i class="r">●</i> মূল হরফ</span><span><i class="e">●</i> অতিরিক্ত হরফ</span></div><div class="sa-grid">' +
+      S.SAGIR.map(function (m) {
+        var f = gen.forms[m.key];
+        var body = f ? segHtml(f) : '<span style="color:#94a3b8;font-size:15px">ডিকশনারি থেকে দিন</span>';
+        return '<div class="sa-card' + (hl === m.key ? ' hl' : '') + '" data-k="' + m.key + '"><div class="l">' + esc(m.bn) + '</div><div class="f">' + body + '</div></div>';
+      }).join('') + '</div></div>';
+    return null;
   }
 
   // ---- সরফ কবির ----
@@ -168,5 +206,5 @@
     return timeline(el.firstChild, groups, el.querySelector('#n'));
   }
 
-  root.SarfAnim = { sagir: sagir, kabir: kabir, noun: noun, esc: esc };
+  root.SarfAnim = { story: story, sagir: sagir, kabir: kabir, noun: noun, esc: esc };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
