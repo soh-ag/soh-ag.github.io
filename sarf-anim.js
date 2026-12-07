@@ -206,5 +206,5 @@
     return timeline(el.firstChild, groups, el.querySelector('#n'));
   }
 
-  root.SarfAnim = { story: story, sagir: sagir, kabir: kabir, noun: noun, esc: esc };
+  root.SarfAnim = { inject: inject, story: story, sagir: sagir, kabir: kabir, noun: noun, esc: esc };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
