@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="app.css">
   <script src="nav.js"></script>
   <script src="font-scale.js"></script>
+  <script type="module" src="store.js"></script>
   <script src="content-core.js"></script>
   <script src="sarf-core.js"></script>
   <script src="sarf-anim.js"></script>
+  <script src="word-view.js"></script>
   <style>
     .dc-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 6px; }
     .dc-tools input[type=search] { flex: 1; min-width: 200px; font: inherit; font-size: 20px; padding: 8px 14px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; }
@@ -108,7 +110,8 @@
 
   function stat(id) { const s = window.Store && window.Store.get('words', id); return s ? s.status : ''; }
 
-  function gen(w) { return w.type === 'fil' && w.root && w.bab ? S.generateVerb(w.root, w.bab, { masdar: w.masdar }) : { ok: false }; }
+  const gen = WordView.gen;
+  const buildAnim = (w, el, hl) => WordView.buildAnim(w, el, w.type === 'fil' ? focusForm(w) : null, hl);
 
   function exampleHtml(w) {
     if (!w.exAr) return '';
@@ -222,59 +225,6 @@
     if (o.detail) toggleDetail(card, true);
   }
   // শব্দের গঠন-গল্পের ডেটা
-  function storyFor(w) {
-    if (w.type === 'ism') {
-      const t = S.nounTable(w), pl = t.plural.forms ? t.plural.forms.rafa : t.plural.rafa, word = t.sing.rafa;
-      const cl = word.match(/[\u0621-\u064A][\u064B-\u0652\u0670\u0640]*/g) || [word];
-      const base = (c) => c.charAt(0).replace(/[أإآٱ]/, 'ا');
-      const LONG = /^[اويى]$/;
-      let root = S.parseRoot(w.root) || null, guess = false;
-      if (!root) {
-        let ls = cl.map((c, i) => ({ i, b: base(c), c }));
-        if (ls.length > 3 && ls[0].b === 'م' && /[\u064F\u064E\u0650]/.test(ls[0].c)) ls = ls.slice(1);
-        ls = ls.filter((x, k) => !(x.b === 'ة') && !(k > 0 && LONG.test(x.b) && !/[\u064E\u064F\u0650\u0651\u0652]/.test(x.c.slice(1).replace(/[\u064B-\u064D]/g, ''))));
-        if (ls.length === 3) { root = ls.map((x) => x.b === 'ا' ? 'أ' : x.b); guess = true; }
-      }
-      const rl = root ? root.map((c) => c.replace(/[أإآٱ]/, 'ا')) : [];
-      let ri = 0;
-      const segs = cl.map((c, i) => {
-        const b = base(c);
-        if (b === 'ة') return { t: c, k: 'extra', n: 'ة = স্ত্রীলিঙ্গের চিহ্ন' };
-        if (rl.length && ri < rl.length && b === rl[ri] && !(i === 0 && cl.length > 3 && b === 'م' && rl[0] !== 'م')) { ri++; return { t: c, k: 'root' }; }
-        if (rl.length) return { t: c, k: 'extra', n: i === 0 ? 'শুরুর বাড়তি হরফ (ওজনের অংশ)' : 'ওজনের বাড়তি হরফ' };
-        return { t: c, k: 'plain' };
-      });
-      const tn = /[\u064B-\u064D]$/.test(word) ? ['শেষের তানবীন: নাকিরা (অনির্দিষ্ট)'] : [];
-      return { segs, root: rl.length ? root : null, rootGuess: guess, extraNotes: tn, meaning: w.bn,
-        core: [{ key: 'sing', l: 'একবচন', ar: word }, { key: 'dual', l: 'দ্বিবচন', ar: t.dual.rafa }, { key: 'plural', l: 'বহুবচন', ar: pl }] };
-    }
-    const g = gen(w);
-    if (!g.ok) return null;
-    const fk = focusForm(w).key;
-    const d = S.storyData(g, g.forms[fk] ? fk : 'madi', 0);
-    d.core = d.core.map((c) => c.key === 'masdar' ? c : c);
-    if (!d.core.some((c) => c.key === 'masdar') && w.masdar) d.core.push({ key: 'masdar', l: 'মাসদার', ar: w.masdar });
-    d.meaning = w.bn;
-    return d;
-  }
-  function buildAnim(w, el, hl) {
-    const d = storyFor(w);
-    if (d) {
-      el.innerHTML = '<div class="p-story"></div><div class="p-grid" hidden></div>';
-      A.story(el.querySelector('.p-story'), d, {});
-      if (w.type === 'fil') {
-        const g = gen(w), gridEl = el.querySelector('.p-grid');
-        gridEl.hidden = false;
-        gridEl.innerHTML = '<h3 style="font-size:15px;margin:12px 0 4px">সরফ সগির</h3><div class="sg"></div>';
-        A.sagir(gridEl.querySelector('.sg'), g, { highlight: hl && hl.key });
-      }
-      return;
-    }
-    A.inject();
-    const names = [['madi', 'মাদী'], ['mudari', 'মুদারি\''], ['fail', 'ফাইলুন'], ['masdar', 'মাসদার'], ['amr', 'আমর'], ['nahi', 'নাহি']];
-    el.innerHTML = '<p class="dc-tag warn" style="display:inline-block">এই ধাতুর (দুর্বল, হামযাযুক্ত বা মুদ্দাআফ) রূপ অটো-তৈরি হয় না; নিচে ডিকশনারির দেওয়া রূপ।</p><div class="sa-grid">' +
-      names.map((n) => w[n[0]] ? '<div class="sa-card"><div class="l">' + n[1] + '</div><div class="f ar">' + esc(w[n[0]]) + '</div></div>' : '').join('') + '</div>';
-  }
   function toggleDetail(card, force) {
     const id = card.dataset.id, w = L.byId[id], el = card.querySelector('.p-detail'), o = open[id];
     const want = force === true ? true : el.hidden; o.detail = want; el.hidden = !want;

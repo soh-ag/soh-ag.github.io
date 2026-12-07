@@ -340,7 +340,7 @@
     var out = {};
     NOUN_PREFIX.forEach(function (p) {
       if (!p) { out[q] = 1; return; }
-      if (q.indexOf(p) === 0 && q.length > p.length + 1) { out[q.slice(p.length)] = 1; if (p === 'لل') out['ال' + q.slice(2)] = 1; }
+      if (q.indexOf(p) === 0 && q.length > p.length + (p.length === 1 ? 2 : 1)) { out[q.slice(p.length)] = 1; if (p === 'لل') out['ال' + q.slice(2)] = 1; }
     });
     return Object.keys(out);
   }

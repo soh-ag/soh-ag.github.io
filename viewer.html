@@ -3,98 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>সংলাপ — আরবি কুইজ</title>
+  <title>সংলাপ পড়া — আরবি অনুশীলন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="auth.js"></script>
+  <link rel="stylesheet" href="app.css">
   <script src="nav.js"></script>
   <script src="font-scale.js"></script>
+  <script src="content-core.js"></script>
+  <script src="sarf-core.js"></script>
+  <script src="sarf-anim.js"></script>
+  <script src="word-view.js"></script>
+  <script type="module" src="store.js"></script>
+  <style>
+    .vw-back { font-size: 14px; color: var(--teal); text-decoration: none; }
+    .vw-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .vw-bar button { font: inherit; font-size: 14px; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+    .vw-bar button.on { background: var(--teal); color: #fff; }
+    .vw-lines { display: flex; flex-direction: column; gap: 12px; }
+    .vw-line { background: var(--card); border: 1.5px solid var(--mint-b); border-radius: 16px; padding: 12px 14px; }
+    .vw-sp { font-size: 13.5px; font-weight: 700; color: var(--teal); margin-bottom: 2px; }
+    .vw-line.alt .vw-sp { color: var(--amber); }
+    .vw-ar { display: flex; flex-wrap: wrap; direction: rtl; gap: 0 12px; font-size: 32px; line-height: 1.8; }
+    .vw-w { font: inherit; font-size: inherit; line-height: inherit; color: var(--ink); background: none; border: 1.5px solid transparent; border-radius: 10px; padding: 0 6px; cursor: pointer;
+            text-decoration: underline dotted #94A3B8; text-decoration-thickness: 1px; text-underline-offset: 9px; min-height: 44px; }
+    .vw-w.sel { background: var(--mint); border-color: var(--teal); text-decoration: none; color: var(--teal); }
+    .vw-bn { font-size: 15.5px; color: var(--slate); margin-top: 2px; }
+    .hide-bn .vw-bn { display: none; }
+    .vw-panel { margin-top: 10px; border-top: 1.5px dashed var(--mint-b); padding-top: 10px; }
+    .vw-ph { display: flex; direction: rtl; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+    .vw-ph .vw-a { font-size: 34px; line-height: 1.6; }
+    .vw-ph .vw-m { direction: ltr; font-size: 18px; font-weight: 700; color: var(--teal); margin-right: auto; }
+    .vw-form { font-size: 13.5px; color: var(--slate); margin: 0 0 2px; }
+    .vw-miss { background: #fff4e5; border: 1px solid #f1c48a; color: #92400e; border-radius: 12px; padding: 8px 12px; font-size: 14.5px; margin: 6px 0; }
+    .vw-act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .vw-act button, .vw-act a { font: inherit; font-size: 14px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .vw-act .ok { background: #e3f6ea; border-color: #8fd1a6; color: #14532d; }
+    .vw-done { margin: 18px 0 8px; width: 100%; }
+    .vw-hint { font-size: 13.5px; color: var(--slate); margin: 0 0 10px; }
+    .vw-grid { margin-top: 8px; }
+    .vw-tog { font: inherit; font-size: 14px; min-height: 38px; width: 100%; margin-top: 8px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: var(--mint); color: var(--teal); cursor: pointer; }
+    @media (min-width: 900px) { .vw-lines { max-width: 760px; } }
+  </style>
 </head>
 <body>
-  <div class="dlg-wrap" id="app">
-    <div class="sub-tabs" id="subTabs"></div>
+<main class="sx-wrap">
+  <a class="vw-back" href="dialogues.html">← সব সংলাপ</a>
+  <h1 id="title" style="margin:6px 0 2px;font-size:24px">…</h1>
+  <p class="vw-hint">যেকোনো আরবি শব্দে ট্যাপ করুন।</p>
+  <div class="vw-bar"><button type="button" id="tgBn" class="on">বাংলা অনুবাদ</button></div>
+  <div class="vw-lines" id="lines"></div>
+  <button type="button" class="sx-btn vw-done" id="done">পড়া শেষ হয়েছে</button>
+</main>
+<script type="module">
+  import { Content } from './content.js';
+  const S = window.SarfCore, A = window.SarfAnim, CC = window.ContentCore, WV = window.WordView;
+  const $ = (id) => document.getElementById(id), esc = A.esc;
+  const id = new URLSearchParams(location.search).get('id');
+  let words = [], idx = {}, dlg = null, openAt = null;
 
-    <header class="dlg-hero">
-      <div>
-        <span class="dlg-badge" id="heroBadge">লোড হচ্ছে...</span>
-        <h1 id="heroTitle">অনুগ্রহ করে অপেক্ষা করুন</h1>
-        <p id="heroSub">সংলাপ ডেটা লোড হচ্ছে।</p>
-      </div>
-      <div class="dlg-hero-ar ar" id="heroAr">الْحِوَارُ</div>
-    </header>
+  function stat(wid) { const s = window.Store && window.Store.get('words', wid); return s ? s.status : ''; }
 
-    <div id="contentArea"></div>
-    <div class="page-nav-bottom" id="bottomNav"></div>
-  </div>
+  function paintDone() {
+    const p = window.Store && window.Store.get('dialogues', id), b = $('done');
+    b.textContent = p && p.done ? '✓ পড়া হয়েছে (আবার চাপলে বাতিল)' : 'পড়া শেষ হয়েছে';
+  }
+  $('done').onclick = () => {
+    if (!window.Store) return;
+    const p = window.Store.get('dialogues', id);
+    window.Store.put('dialogues', id, { done: !(p && p.done), at: Date.now() }); paintDone();
+  };
+  $('tgBn').onclick = () => { const on = $('tgBn').classList.toggle('on'); $('lines').classList.toggle('hide-bn', !on); };
 
-  <script>
-  (async function () {
-    const bd = "০১২৩৪৫৬৭৮৯";
-    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
-    const id = new URLSearchParams(location.search).get("id") || "family-home";
+  function render() {
+    $('title').textContent = dlg.title || id;
+    $('lines').innerHTML = dlg.lines.map((ln, i) =>
+      '<article class="vw-line' + (i % 2 ? ' alt' : '') + '" data-i="' + i + '">' +
+      (ln.speakerBn || ln.speaker ? '<div class="vw-sp">' + esc(ln.speakerBn || ln.speaker) + '</div>' : '') +
+      '<div class="vw-ar ar">' + (ln.tokens && ln.tokens.length ? ln.tokens : String(ln.ar || '').split(/\s+/).map((t) => ({ t }))).map((t, j) =>
+        '<button type="button" class="vw-w" data-j="' + j + '">' + esc(t.t) + '</button>').join('') + '</div>' +
+      '<div class="vw-bn">' + esc(ln.bn || '') + '</div><div class="vw-panel" hidden></div></article>').join('');
+    paintDone();
+  }
 
-    const res = await fetch(`data/${encodeURIComponent(id)}.json`, { cache: "no-store" });
-    const data = await res.json();
+  function closePanel() {
+    if (!openAt) return;
+    const line = $('lines').querySelector('.vw-line[data-i="' + openAt.i + '"]');
+    if (line) { line.querySelector('.vw-panel').hidden = true; line.querySelector('.vw-panel').innerHTML = ''; line.querySelectorAll('.vw-w.sel').forEach((b) => b.classList.remove('sel')); }
+    openAt = null;
+  }
 
-    document.getElementById("heroBadge").textContent = data.badge || "সংলাপ";
-    document.getElementById("heroTitle").textContent = data.titleBn || "";
-    document.getElementById("heroSub").textContent = data.subtitleBn || "";
-    document.getElementById("heroAr").textContent = data.titleAr || "";
-    document.title = `${data.titleBn} — সংলাপ`;
-
-    document.getElementById("subTabs").innerHTML = `
-      <a href="viewer.html?type=dialogue&id=${encodeURIComponent(id)}" class="cur">সংলাপ</a>
-      <a href="ism.html?id=${encodeURIComponent(id)}">ইসম ও কুইজ</a>
-      <a href="fil.html?id=${encodeURIComponent(id)}">ফি'ল ও কুইজ</a>
-      <a href="quizzes.html?id=${encodeURIComponent(id)}">সকল কুইজ</a>
-    `;
-
-    const castHtml = (data.cast || []).map((c) => `<span class="cast-chip"><b class="ar">${c.ar}</b> ${c.bn}</span>`).join("");
-    const turnsHtml = (data.dialogue || []).map((t) => `
-      <article class="turn ${t.role || "teacher"}">
-        <div class="turn-head">
-          <span class="spk"><span class="ar">${t.arSpeaker || ""}</span> • ${t.speaker || ""}</span>
-          <span class="turn-num">${toBn(t.num)}</span>
-        </div>
-        <div class="turn-ar ar">${t.ar}</div>
-        <div class="turn-bn">${t.bn}</div>
-      </article>
-    `).join("");
-
-    document.getElementById("contentArea").innerHTML = `
-      <div class="cast-bar"><span class="cast-title">কথোপকথনে:</span>${castHtml}</div>
-      <div class="dlg-controls">
-        <button type="button" id="btnBoth" class="on">আরবি ও বাংলা দুটোই</button>
-        <button type="button" id="btnOnlyAr">বাংলা লুকাও (শুধু আরবি)</button>
-        <button type="button" id="btnOnlyBn">আরবি লুকাও (শুধু বাংলা)</button>
-      </div>
-      <div class="dlg-list" id="dlgList">${turnsHtml}</div>
-    `;
-
-    const listEl = document.getElementById("dlgList");
-    const bBoth = document.getElementById("btnBoth");
-    const bAr = document.getElementById("btnOnlyAr");
-    const bBn = document.getElementById("btnOnlyBn");
-
-    function setMode(mode, btn) {
-      listEl.classList.remove("hide-ar", "hide-bn");
-      [bBoth, bAr, bBn].forEach((b) => b.classList.remove("on"));
-      btn.classList.add("on");
-      if (mode === "ar") listEl.classList.add("hide-bn");
-      if (mode === "bn") listEl.classList.add("hide-ar");
+  function openWord(line, btn) {
+    const i = +line.dataset.i, j = +btn.dataset.j;
+    if (openAt && openAt.i === i && openAt.j === j) { closePanel(); return; }
+    closePanel();
+    const tk = (dlg.lines[i].tokens && dlg.lines[i].tokens[j]) || { t: btn.textContent };
+    openAt = { i, j }; btn.classList.add('sel');
+    const panel = line.querySelector('.vw-panel'); panel.hidden = false;
+    const r = WV.resolve(tk.t, words, tk.w);
+    const word = tk.t.replace(/[.,!?؟،:;"“”()]/g, '');
+    if (!r) {
+      panel.innerHTML = '<div class="vw-ph"><div class="vw-a ar">' + esc(word) + '</div></div><div class="vw-miss">এই শব্দটি এখনো শব্দ-ভান্ডারে নেই।</div><div class="vw-act"><button type="button" data-x="close">বন্ধ করুন</button></div>';
+    } else {
+      const w = r.w;
+      panel.innerHTML = '<div class="vw-ph"><div class="vw-a ar">' + esc(word) + '</div><div class="vw-m">' + esc(w.bn) + '</div></div>' +
+        (r.label ? '<p class="vw-form">এই রূপ: ' + esc(r.label) + '</p>' : '') +
+        '<div class="vw-anim"></div>' +
+        '<div class="vw-act" data-id="' + esc(w.id) + '"><button type="button" data-x="add"></button><a href="words.html?q=' + encodeURIComponent(S.strip(w.type === 'ism' ? (w.sing || w.ar) : (w.madi || w.ar))) + '">শব্দ-ভান্ডারে দেখুন</a><button type="button" data-x="close">বন্ধ করুন</button></div>';
+      const an = panel.querySelector('.vw-anim');
+      WV.buildAnim(w, an, r.pick, r.pick);
+      const grid = an.querySelector('.p-grid');
+      if (grid && !grid.hidden) {
+        grid.hidden = true;
+        const t = document.createElement('button'); t.type = 'button'; t.className = 'vw-tog'; t.textContent = 'সরফ সগির দেখুন ▾';
+        t.onclick = () => { grid.hidden = !grid.hidden; t.textContent = grid.hidden ? 'সরফ সগির দেখুন ▾' : 'সরফ সগির বন্ধ করুন ▴'; };
+        grid.parentNode.insertBefore(t, grid);
+      }
+      paintAdd(panel.querySelector('[data-x=add]'), w.id);
     }
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+  }
+  function paintAdd(b, wid) {
+    const st = stat(wid); b.className = st ? 'ok' : '';
+    b.textContent = st ? '✓ তাকরারে আছে (সরান)' : 'তাকরারে যোগ করুন';
+  }
 
-    bBoth.onclick = () => setMode("both", bBoth);
-    bAr.onclick = () => setMode("ar", bAr);
-    bBn.onclick = () => setMode("bn", bBn);
+  $('lines').addEventListener('click', (e) => {
+    const w = e.target.closest('.vw-w'), line = e.target.closest('.vw-line');
+    if (w && line) { openWord(line, w); return; }
+    const x = e.target.closest('[data-x]'); if (!x) return;
+    if (x.dataset.x === 'close') closePanel();
+    else if (x.dataset.x === 'add' && window.Store) {
+      const wid = x.parentNode.dataset.id;
+      if (stat(wid)) window.Store.remove('words', wid); else window.Store.put('words', wid, { status: 'tikrar', target: 20, count: 0, step: 0 });
+      paintAdd(x, wid);
+    }
+  });
 
-    document.getElementById("bottomNav").innerHTML = `
-      <a href="dialogues.html" class="alt">← সকল সংলাপ</a>
-      <a href="ism.html?id=${encodeURIComponent(id)}">পরবর্তী: ইসম ও কুইজ →</a>
-    `;
+  (async () => {
+    const L = await Content.load(); words = L.words.filter((w) => w.ar);
+    dlg = id ? await Content.dialogue(id) : null;
+    if (!dlg || !dlg.lines) { $('title').textContent = 'সংলাপ পাওয়া যায়নি'; $('done').hidden = true; return; }
+    render();
+    ['store-change', 'store-ready'].forEach((ev) => window.addEventListener(ev, paintDone));
   })();
-  </script>
+</script>
 </body>
 </html>
