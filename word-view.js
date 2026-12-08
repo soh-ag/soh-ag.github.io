@@ -14,12 +14,7 @@
       const base = (c) => c.charAt(0).replace(/[أإآٱ]/, 'ا');
       const LONG = /^[اويى]$/;
       let root = S.parseRoot(w.root) || null, guess = false;
-      if (!root) {
-        let ls = cl.map((c, i) => ({ i, b: base(c), c }));
-        if (ls.length > 3 && ls[0].b === 'م' && /[\u064F\u064E\u0650]/.test(ls[0].c)) ls = ls.slice(1);
-        ls = ls.filter((x, k) => !(x.b === 'ة') && !(k > 0 && LONG.test(x.b) && !/[\u064E\u064F\u0650\u0651\u0652]/.test(x.c.slice(1).replace(/[\u064B-\u064D]/g, ''))));
-        if (ls.length === 3) { root = ls.map((x) => x.b === 'ا' ? 'أ' : x.b); guess = true; }
-      }
+      if (!root) { const g = S.guessRoot(w); if (g && g.root) { root = S.parseRoot(g.root); guess = !!root; } }
       const rl = root ? root.map((c) => c.replace(/[أإآٱ]/, 'ا')) : [];
       let ri = 0;
       const segs = cl.map((c, i) => {

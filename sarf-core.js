@@ -356,6 +356,105 @@
     return res;
   }
 
+
+  // ---------- ধাতু অনুমান ----------
+  // ফল: { root:'ك ت ب', sure:true/false, why:'কারণ' } বা null। sure=false মানে মানুষের দেখা দরকার।
+  var LONGV = /^[اويى]$/;
+  function hb(c) { return c.replace(/[أإآٱ]/g, 'أ').replace(/[ؤئء]/g, 'أ').replace(/ى/g, 'ي'); }
+  function fmtRoot(ls) { return ls.map(function (c) { return c === 'ه' ? 'هـ' : c; }).join(' '); }
+  function verbLetters(s, expand) {   // শব্দ → মূল-অক্ষরের তালিকা; expand হলে শাদ্দা = দুই অক্ষর
+    var out = [];
+    units(canon(s)).forEach(function (u) {
+      if (u.c === ' ') return;
+      out.push(u.c);
+      if (expand && u.m.indexOf(SHADDA) >= 0) out.push(u.c);
+    });
+    return out;
+  }
+  function isA(c) { return /[اأإآٱ]/.test(c || ''); }
+  var MAZID_DROP = {   // বাব → বাদ যাবে এমন অবস্থান/অক্ষর
+    m1: function (l) { return isA(l[0]) ? l.slice(1) : l; },
+    m2: function (l) { return l; },
+    m3: function (l) { return l[1] === 'ا' ? l.slice(0, 1).concat(l.slice(2)) : l; },
+    m4: function (l) { return l[0] === 'ت' ? l.slice(1) : l; },
+    m5: function (l) { return l[0] === 'ت' && l[2] === 'ا' ? [l[1]].concat(l.slice(3)) : l; },
+    m6: function (l) { return isA(l[0]) && l[1] === 'ن' ? l.slice(2) : l; },
+    m7: function (l) { return isA(l[0]) && l[2] === 'ت' ? [l[1]].concat(l.slice(3)) : l; },
+    m8: function (l) { return isA(l[0]) && l[1] === 'س' && l[2] === 'ت' ? l.slice(3) : l; }
+  };
+  function mudariCore(mud) {   // মুদারি' থেকে প্রথম হরফ বাদ দিয়ে অক্ষর
+    var l = verbLetters(mud, false);
+    return l.slice(1);
+  }
+  function guessVerbRoot(w) {
+    var madi = w.madi || w.ar || '', bab = parseBab(w.bab || '');
+    if (!madi) return null;
+    var thul = bab && /^n/.test(bab), mz = bab && /^m/.test(bab);
+    var L;
+    if (mz) { L = MAZID_DROP[bab](verbLetters(madi, bab !== 'm2' && bab !== 'm4')); }
+    else L = verbLetters(madi, true);
+    var why = bab ? '' : 'বাব দেওয়া নেই, তাই কেবল অক্ষর গুনে';
+    var sure = !!bab;
+    if (L.length !== 3) {
+      if (!bab) { // বাব ছাড়া: ৪+ অক্ষর হলে অনুমান করা যায় না
+        return null;
+      }
+      return { root: '', sure: false, why: 'বাব অনুযায়ী ৩ অক্ষর মেলেনি (' + L.join('') + ')' };
+    }
+    // দুর্বল অক্ষর
+    var mud = mudariCore(w.mudari || '');
+    if (thul && mud.length >= 3) {
+      if (L[1] === 'ا') { var mid = mud[mud.length - 2]; if (mid === 'و' || mid === 'ي') { L[1] = mid; why = 'মুদারি\' থেকে মধ্য হরফ'; } else { L[1] = 'و'; sure = false; why = 'মধ্য হরফ ا: و ধরা হয়েছে'; } }
+      if (L[2] === 'ا' || L[2] === 'ي') { var lst = mud[mud.length - 1]; if (lst === 'و' || lst === 'ي') { L[2] = lst; why = why || 'মুদারি\' থেকে শেষ হরফ'; } else if (L[2] === 'ا') { L[2] = 'ي'; sure = false; why = 'শেষ হরফ ا: ي ধরা হয়েছে'; } }
+    } else {
+      if (L[1] === 'ا') { L[1] = 'و'; sure = false; why = 'মধ্য হরফ ا: و ধরা হয়েছে, দেখে নিন'; }
+      if (L[2] === 'ا') { L[2] = 'ي'; sure = false; why = 'শেষ হরফ ا: ي ধরা হয়েছে, দেখে নিন'; }
+    }
+    var root = L.map(hb);
+    // সুস্থ ধাতু হলে বাব দিয়ে ক্রিয়া বানিয়ে মিলিয়ে দেখি
+    if (bab && isSound(root)) {
+      var g = generateVerb(root, bab, {});
+      if (g.ok) {
+        var a = strip(formStr(g.forms.madi)).replace(/[ءؤئ]/g, 'ا'), b = strip(madi).replace(/[ءؤئ]/g, 'ا');
+        if (a === b) why = 'বাব দিয়ে ক্রিয়া বানিয়ে মিলেছে';
+        else { sure = false; why = 'বানানো ক্রিয়া (' + formStr(g.forms.madi) + ') মেলেনি'; }
+      }
+    } else if (!why) why = 'দ্বিত্ব/দুর্বল ধাতু: ছাঁচ দেখে';
+    return { root: fmtRoot(root), sure: sure, why: why };
+  }
+  function guessIsmRoot(w, words) {
+    var word = w.sing || w.ar || '';
+    if (!word) return null;
+    // আগে: এই শব্দ কোনো ক্রিয়ার মাসদার/ফা'ইল কি না
+    var key = strip(word);
+    var hit = (words || []).filter(function (x) { return x.type === 'fil' && x.root && [x.masdar, x.fail, x.ar].some(function (y) { return y && strip(y) === key; }); })[0];
+    if (hit) return { root: hit.root, sure: true, why: 'ক্রিয়া ' + (hit.madi || hit.ar) + '-এর সাথে মিলেছে' };
+    var us = units(canon(word)).filter(function (u) { return u.c !== ' '; });
+    if (us.length > 4 && us[0].c === 'ا' && us[1] && us[1].c === 'ل') us = us.slice(2);
+    var cl = us.map(function (u) { return { b: u.c.replace(/[أإآٱ]/, 'ا'), m: u.m }; });
+    var n0 = cl.length;
+    if (n0 > 3 && cl[0].b === 'م' && /[َُِ]/.test(cl[0].m)) cl = cl.slice(1);
+    var VOW = { 'ا': 'َ', 'و': 'ُ', 'ي': 'ِ' };
+    cl = cl.filter(function (x, k) {
+      if (x.b === 'ة') return false;
+      if (k > 0 && LONGV.test(x.b)) {
+        var mm = x.m.replace(/[ًٌٍ]/g, '');
+        if (!/[َُِّْ]/.test(mm)) return false;
+        if (mm === 'ْ' && cl[k - 1].m.slice(-1) === VOW[x.b]) return false;
+      }
+      return true;
+    });
+    var ex = []; cl.forEach(function (x) { ex.push(x); if (x.m.indexOf(SHADDA) >= 0 && cl.length === 2) ex.push(x); });
+    if (ex.length === 3) return { root: fmtRoot(ex.map(function (x) { return hb(x.b); })), sure: false, why: 'শব্দের গড়ন দেখে অনুমান' };
+    return { root: '', sure: false, why: 'গড়ন থেকে বোঝা গেল না' };
+  }
+  // w: স্বাভাবিক করা শব্দ; words: পুরো ডিকশনারি (ঐচ্ছিক)
+  function guessRoot(w, words) {
+    if (w.type === 'fil') return guessVerbRoot(w);
+    if (w.type === 'ism') return guessIsmRoot(w, words);
+    return null;
+  }
+
   function rank(res) {
     return res.sort(function (a, b) {
       return (a.source === 'dict' ? 0 : 1) - (b.source === 'dict' ? 0 : 1) || (b.knownRoot ? 1 : 0) - (a.knownRoot ? 1 : 0) ||
@@ -367,6 +466,6 @@
     BABS: BABS, SAGIR: SAGIR, KABIR: KABIR, PERSONS: PERSONS, LABELS: LABELS,
     units: units, str: str, segs: segs, canon: canon, soft: soft, strip: strip,
     parseBab: parseBab, parseRoot: parseRoot, isSound: isSound,
-    generateVerb: generateVerb, formStr: formStr, storyData: storyData, nounTable: nounTable, nounForms: nounForms, analyzeNoun: analyzeNoun, stateForms: stateForms, analyze: analyze
+    generateVerb: generateVerb, guessRoot: guessRoot, formStr: formStr, storyData: storyData, nounTable: nounTable, nounForms: nounForms, analyzeNoun: analyzeNoun, stateForms: stateForms, analyze: analyze
   };
 });

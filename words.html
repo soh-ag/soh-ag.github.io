@@ -56,6 +56,7 @@
     .dc-letters button { flex: none; font-size: 22px; min-width: 40px; min-height: 40px; border: 1.5px solid var(--mint-b); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; font-family: inherit; }
     .dc-letters button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .dc-tabs[hidden], .dc-letters[hidden], .dc-hk[hidden], .dc-more[hidden] { display: none; }
+    .dc-sbtn { font: inherit; font-size: 15px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; cursor: pointer; white-space: nowrap; }
     .dc-hkb.on { background: var(--teal); color: #fff; }
     .dc-hkb { font-size: 22px; min-width: 48px; min-height: 48px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; color: var(--teal); cursor: pointer; }
     .dc-gh { font-size: 15.5px; margin: 16px 0 2px; color: var(--teal); grid-column: 1 / -1; }
@@ -100,7 +101,7 @@
   <p class="sx-hello" style="margin-bottom:4px">আরবি শব্দ বা বাংলা অর্থ লিখে খুঁজুন (হরকতসহ বা ছাড়া)। খোঁজার সময় সব ধরন একসাথে আসে, না খুঁজলে ধরন ও বর্ণ ধরে ঘুরে দেখা যায়।</p>
   <div class="dc-lnks"><a href="quizzes.html">কুইজ দিন</a></div>
 
-  <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"><button type="button" class="dc-hkb" id="hkb" aria-label="আরবি কিবোর্ড" title="আরবি কিবোর্ড (হরকতসহ)">⌨</button></div>
+  <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"><button type="button" class="dc-sbtn" id="sbtn" aria-label="খুঁজুন">খুঁজুন</button><button type="button" class="dc-hkb" id="hkb" aria-label="আরবি কিবোর্ড" title="আরবি কিবোর্ড (হরকতসহ)">⌨</button></div>
   <div id="kbbox"></div>
   <div class="dc-tabs" id="tabs"><button data-t="ism" class="on">ইসম</button><button data-t="fil">ফি'ল</button><button data-t="oth">অন্যান্য</button></div>
   <div class="dc-letters ar" id="letters" hidden></div>
@@ -121,7 +122,10 @@
   let type = ['ism', 'fil', 'oth'].indexOf(params.get('type')) >= 0 ? params.get('type') : 'ism', letter = '', isAdmin = false, chip = 'all', shown = 40, words = [], L = null;
   const open = {};   // কার্ডের খোলা অবস্থা: id → {more, detail}
 
-  const kb = ArKb.mount($('kbbox'), $('q'), { onToggle: (on) => $('hkb').classList.toggle('on', on) });
+  const doSearch = () => { shown = 40; render(); if (kb.isOpen() && window.innerWidth < 900) kb.toggle(false); $('q').blur(); const t = $('count') || $('list'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const kb = ArKb.mount($('kbbox'), $('q'), { onToggle: (on) => $('hkb').classList.toggle('on', on), onEnter: doSearch });
+  $('sbtn').onclick = doSearch;
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doSearch(); } });
   $('hkb').onclick = () => kb.toggle();
 
   function stat(id) { const s = window.Store && window.Store.get('words', id); return s ? s.status : ''; }

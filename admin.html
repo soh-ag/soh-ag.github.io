@@ -13,8 +13,9 @@
   <script src="nav.js"></script>
   <script src="font-scale.js"></script>
   <script src="content-core.js"></script>
+  <script src="sarf-core.js"></script>
   <script src="grid.js"></script>
-  <script src="check-files.js" data-need="content-core,grid"></script>
+  <script src="check-files.js" data-need="content-core,grid,sarf-core"></script>
 </head>
 <body>
 <main class="sx-wrap">
@@ -37,9 +38,11 @@
       <div class="ad-row">
         <label class="sx-btn alt" style="cursor:pointer">ফাইল (CSV / Excel)<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden></label>
         <button type="button" class="sx-btn alt" id="tpl">খালি টেমপ্লেট (CSV)</button>
+        <button type="button" class="sx-btn alt" id="guessRoot">root অনুমান</button>
         <button type="button" class="sx-btn" id="saveWords">সংরক্ষণ ও প্রকাশ</button>
       </div>
       <div class="sx-msg" id="wMsg"></div>
+      <div id="rootBox" hidden></div>
       <div id="wgrid"></div>
     </section>
 
@@ -170,6 +173,41 @@
     } catch (err) { console.error(err); say('wMsg', 'ফাইল পড়া যায়নি।', true); }
   };
   $('tpl').onclick = () => download('words-template.csv', '﻿' + CC.COLUMNS.map((c) => c.label).join(',') + '\n', 'text/csv');
+
+  // ---- root অনুমান (শুধু খালি root ঘরে) ----
+  $('guessRoot').onclick = () => {
+    const S = window.SarfCore, rows = grid.getRows(), all = curWords(), items = [], skip = [];
+    rows.forEach((r, i) => {
+      if (String(r.root || '').trim()) return;
+      const w = CC.normalizeWord(r).word; if (!w || (w.type !== 'fil' && w.type !== 'ism')) return;
+      const g = S.guessRoot(w, all);
+      if (g && g.root) items.push({ i, w, g }); else skip.push({ w, g });
+    });
+    const box = $('rootBox'); box.hidden = false;
+    if (!items.length && !skip.length) { box.innerHTML = '<div class="sx-box"><p>সব ফি\'ল ও ইসমের root আগেই ভরা আছে।</p></div>'; return; }
+    box.innerHTML = '<div class="sx-box"><h3 style="margin:0 0 6px">root অনুমান: যাচাই করে নিন</h3>' +
+      '<p style="margin:0 0 8px">✓ = নিশ্চিত (বাব দিয়ে ক্রিয়া বানিয়ে মিলেছে বা ক্রিয়ার সাথে মিলেছে)। ؟ = অনুমান, নিজে দেখে টিক দিন বা ঘরে ঠিক করে লিখুন। শুধু টিক দেওয়াগুলো বসবে।</p>' +
+      '<div class="ad-row"><button type="button" class="sx-btn alt" id="rtSure">শুধু ✓ গুলো বাছুন</button><button type="button" class="sx-btn alt" id="rtAll">সব বাছুন</button><button type="button" class="sx-btn alt" id="rtNone">কোনোটিই না</button></div>' +
+      '<div style="overflow-x:auto"><table class="ad-rt" style="border-collapse:collapse;width:100%;margin:8px 0">' +
+      items.map((x, k) => '<tr style="border-top:1px solid #dbe8e5"><td style="padding:6px"><input type="checkbox" data-k="' + k + '"' + (x.g.sure ? ' checked' : '') + ' aria-label="বসান"></td>' +
+        '<td class="ar" style="font-size:22px;padding:6px">' + esc(x.w.type === 'fil' ? (x.w.madi || x.w.ar) : (x.w.sing || x.w.ar)) + '</td>' +
+        '<td style="padding:6px"><small>' + (x.w.type === 'fil' ? 'ফি\'ল' : 'ইসম') + '</small></td>' +
+        '<td style="padding:6px"><input type="text" class="ar" data-r="' + k + '" value="' + esc(x.g.root) + '" size="8" style="font-size:20px;text-align:center"></td>' +
+        '<td style="padding:6px"><b style="color:' + (x.g.sure ? '#0F766E' : '#b45309') + '">' + (x.g.sure ? '✓' : '؟') + '</b> <small>' + esc(x.g.why) + '</small></td></tr>').join('') +
+      '</table></div><div class="ad-row"><button type="button" class="sx-btn" id="rtApply">টিক দেওয়াগুলো গ্রিডে বসান</button><button type="button" class="sx-btn alt" id="rtClose">বন্ধ</button></div><div class="sx-msg" id="rtMsg"></div>' +
+      (skip.length ? '<p style="margin-top:10px"><b>বোঝা যায়নি (নিজে লিখতে হবে):</b></p><div class="ad-chips ar">' + skip.map((x) => '<span>' + esc(x.w.type === 'fil' ? (x.w.madi || x.w.ar) : (x.w.sing || x.w.ar)) + '</span>').join('') + '</div>' : '') + '</div>';
+    const cbs = () => [...box.querySelectorAll('input[type=checkbox]')];
+    $('rtSure').onclick = () => cbs().forEach((c) => c.checked = !!items[c.dataset.k].g.sure);
+    $('rtAll').onclick = () => cbs().forEach((c) => c.checked = true);
+    $('rtNone').onclick = () => cbs().forEach((c) => c.checked = false);
+    $('rtClose').onclick = () => { box.hidden = true; };
+    $('rtApply').onclick = () => {
+      const cur = grid.getRows(); let n = 0;
+      cbs().forEach((c) => { if (!c.checked) return; const k = +c.dataset.k, v = box.querySelector('[data-r="' + k + '"]').value.trim(); if (v) { cur[items[k].i].root = v; n++; } });
+      grid.setRows(cur); $('rtMsg').textContent = n + 'টি root বসেছে। এখন উপরের "সংরক্ষণ ও প্রকাশ" চাপুন।'; $('rtMsg').className = 'sx-msg ad-ok';
+    };
+  };
+
   $('saveWords').onclick = async () => {
     const rows = grid.getRows().filter((x) => Object.keys(x).some((k) => String(x[k] || '').trim()));
     const ws = [], bad = [];
