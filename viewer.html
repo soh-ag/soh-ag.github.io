@@ -110,9 +110,11 @@
       panel.innerHTML = '<div class="vw-ph"><div class="vw-a ar">' + esc(word) + '</div><div class="vw-m">' + esc(w.bn) + '</div></div>' +
         (r.label ? '<p class="vw-form">এই রূপ: ' + esc(r.label) + '</p>' : '') +
         '<div class="vw-anim"></div>' +
-        '<div class="vw-act" data-id="' + esc(w.id) + '"><button type="button" data-x="add"></button><a href="words.html?q=' + encodeURIComponent(S.strip(w.type === 'ism' ? (w.sing || w.ar) : (w.madi || w.ar))) + '">শব্দ-ভান্ডারে দেখুন</a><button type="button" data-x="close">বন্ধ করুন</button></div>';
+        '<div class="vw-act" data-id="' + esc(w.id) + '"><button type="button" data-x="add"></button><a href="words.html?q=' + encodeURIComponent(S.strip(w.type === 'ism' ? (w.sing || w.ar) : w.type === 'fil' ? (w.madi || w.ar) : w.ar)) + '">শব্দ-ভান্ডারে দেখুন</a><button type="button" data-x="close">বন্ধ করুন</button></div>';
       const an = panel.querySelector('.vw-anim');
-      WV.buildAnim(w, an, r.pick, r.pick);
+      if (w.type !== 'ism' && w.type !== 'fil') {
+        an.innerHTML = '<p class="vw-form">ধরন: ' + ({ harf: 'হরফ', zamir: 'সর্বনাম', nam: 'নাম' }[w.type] || 'অন্যান্য') + '</p>' + (w.exAr ? '<div class="vw-miss" style="background:var(--mint);border-color:var(--mint-b);color:var(--ink)"><div class="ar" style="font-size:22px;direction:rtl">' + esc(w.exAr) + '</div><div style="font-size:14px;color:var(--slate)">' + esc(w.exBn || '') + '</div></div>' : '');
+      } else WV.buildAnim(w, an, r.pick, r.pick);
       const grid = an.querySelector('.p-grid');
       if (grid && !grid.hidden) {
         grid.hidden = true;

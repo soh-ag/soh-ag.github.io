@@ -38,9 +38,25 @@
     .dc-bar .l, .dc-bar .r { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .dc-bar button { font: inherit; font-size: 13.5px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
     .dc-bar button.ok { border-color: #8fd1a6; color: #14532d; background: #e3f6ea; }
-    .dc-more-bar { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 40px; margin-top: 8px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: var(--mint); color: var(--teal); font: inherit; font-size: 14.5px; cursor: pointer; }
-    .dc-more-bar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-    .dc-more-bar.open svg { transform: rotate(180deg); }
+    .dc-card { position: relative; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .dc-card.xp { cursor: pointer; }
+    .dc-card.xp:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 8px 18px rgba(15, 118, 110, .12); }
+    .dc-card.xp:active { transform: translateY(0) scale(.995); }
+    .dc-card.xp:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .dc-chev { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; color: var(--teal); }
+    .dc-chev svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+    .dc-card.open .dc-chev svg { transform: rotate(180deg); }
+    .dc-card.open { cursor: default; }
+    .dc-card.open .dc-ex, .dc-card.open .dc-hd { cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { .dc-card, .dc-chev svg { transition: none; } .dc-card.xp:hover { transform: none; } }
+    .dc-pill { font: inherit; font-size: 14px; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+    .dc-letters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; margin: 4px 0; -webkit-overflow-scrolling: touch; }
+    .dc-letters button { flex: none; font-size: 22px; min-width: 40px; min-height: 40px; border: 1.5px solid var(--mint-b); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; font-family: inherit; }
+    .dc-letters button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .dc-tabs[hidden], .dc-letters[hidden], .dc-hk[hidden], .dc-more[hidden] { display: none; }
+    .dc-hkb { font-size: 20px; min-width: 48px; min-height: 48px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; color: var(--teal); cursor: pointer; }
+    .dc-gh { font-size: 15.5px; margin: 16px 0 2px; color: var(--teal); grid-column: 1 / -1; }
+    .dc-gh small { color: var(--slate); font-weight: 400; }
     .dc-lnks { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 0; }
     .dc-lnks a { font-size: 14px; color: var(--teal); border: 1.5px solid var(--mint-b); border-radius: 999px; padding: 4px 14px; text-decoration: none; background: #fff; }
     .dc-ar { direction: rtl; text-align: right; font-size: 38px; line-height: 1.6; color: var(--ink); }
@@ -78,12 +94,13 @@
 <body>
 <main class="sx-wrap">
   <h1 style="margin:0 0 4px;font-size:24px">শব্দ</h1>
-  <p class="sx-hello" style="margin-bottom:4px">ইসম ও ফি'লের অভিধান। যেকোনো আরবি শব্দ (হরকতসহ বা ছাড়া) লিখে খুঁজুন।</p>
+  <p class="sx-hello" style="margin-bottom:4px">আরবি শব্দ বা বাংলা অর্থ লিখে খুঁজুন (হরকতসহ বা ছাড়া)। খোঁজার সময় সব ধরন একসাথে আসে, না খুঁজলে ধরন ও বর্ণ ধরে ঘুরে দেখা যায়।</p>
   <div class="dc-lnks"><a href="quizzes.html">কুইজ দিন</a></div>
 
-  <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"></div>
-  <div class="dc-hk" id="hk" aria-label="হরকত"></div>
-  <div class="dc-tabs" id="tabs"><button data-t="all" class="on">সব</button><button data-t="ism">ইসম</button><button data-t="fil">ফি'ল</button></div>
+  <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"><button type="button" class="dc-hkb" id="hkb" aria-label="হরকতের বাটন দেখান" title="হরকত">ـَـُ</button></div>
+  <div class="dc-hk" id="hk" aria-label="হরকত" hidden></div>
+  <div class="dc-tabs" id="tabs"><button data-t="ism" class="on">ইসম</button><button data-t="fil">ফি'ল</button><button data-t="oth">অন্যান্য</button></div>
+  <div class="dc-letters ar" id="letters" hidden></div>
   <div class="dc-chips" id="chips"></div>
   <div id="analysis"></div>
   <div class="dc-count" id="count"></div>
@@ -98,7 +115,7 @@
   const bd = '০১২৩৪৫৬৭৮৯', bn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
   const STATUS = { tikrar: 'তাকরারে', known: 'জানি', master: 'মাস্টার' };
   const params = new URLSearchParams(location.search);
-  let type = ['ism', 'fil'].indexOf(params.get('type')) >= 0 ? params.get('type') : 'all', isAdmin = false, chip = 'all', shown = 40, words = [], L = null;
+  let type = ['ism', 'fil', 'oth'].indexOf(params.get('type')) >= 0 ? params.get('type') : 'ism', letter = '', isAdmin = false, chip = 'all', shown = 40, words = [], L = null;
   const open = {};   // কার্ডের খোলা অবস্থা: id → {more, detail}
 
   // হরকত বার
@@ -107,6 +124,8 @@
     b.onclick = () => { const i = $('q'), a = i.selectionStart, z = i.selectionEnd; i.setRangeText(h, a, z, 'end'); i.focus(); i.dispatchEvent(new Event('input')); };
     $('hk').appendChild(b);
   });
+
+  $('hkb').onclick = () => { $('hk').hidden = !$('hk').hidden; };
 
   function stat(id) { const s = window.Store && window.Store.get('words', id); return s ? s.status : ''; }
 
@@ -136,24 +155,34 @@
     }
     return { key: 'madi', l: 'মাদী', ar: val('madi') || w.ar };
   }
-  function typeTag(w) { return w.type === 'ism' ? '<span class="dc-tag">ইসম' + (w.gender ? ' · ' + esc(w.gender) : '') + '</span>' : '<span class="dc-tag">ফি\'ল' + (w.bab ? ' · ' + esc(w.bab) : '') + '</span>'; }
+  const TYPE_BN = { ism: 'ইসম', fil: 'ফি\'ল', harf: 'হরফ', zamir: 'সর্বনাম', nam: 'নাম' };
+  const GROUP = (w) => (w.type === 'ism' || w.type === 'fil' ? w.type : 'oth');
+  const HEAD = (w) => (w.type === 'fil' ? (w.madi || w.ar) : w.type === 'ism' ? (w.sing || w.ar) : w.ar) || '';
+  const expandable = (w) => w.type === 'ism' || w.type === 'fil';
+  function typeTag(w) {
+    if (w.type === 'ism') return '<span class="dc-tag">ইসম' + (w.gender ? ' · ' + esc(w.gender) : '') + '</span>';
+    if (w.type === 'fil') return '<span class="dc-tag">ফি\'ল' + (w.bab ? ' · ' + esc(w.bab) : '') + '</span>';
+    return '<span class="dc-tag">' + (TYPE_BN[w.type] || 'অন্যান্য') + '</span>';
+  }
   function head(w) {
     if (w.type === 'ism') {
-      const t = S.nounTable(w);
-      const pl = t.plural.forms ? t.plural.forms.rafa : t.plural.rafa;
-      return '<div class="dc-hd"><div class="dc-ar ar">' + esc(t.sing.rafa) + '</div>' + typeTag(w) + '<div class="dc-meaning">' + esc(w.bn) + '</div></div>' +
-        '<div class="dc-sub ar"><div>' + esc(t.dual.rafa) + '<small>দ্বিবচন' + (t.auto.dual ? ' · অনুমান' : '') + '</small></div><div>' + esc(pl) + '<small>বহুবচন' + (t.auto.plural ? ' · অনুমান' : '') + '</small></div></div>';
+      const t = S.nounTable(w), pl = t.plural.forms ? t.plural.forms.rafa : t.plural.rafa;
+      return '<div class="dc-hd"><div class="dc-ar ar">' + esc(t.sing.rafa) + '</div>' + typeTag(w) + '<div class="dc-meaning">' + esc(w.bn) + '</div>' +
+        '<div class="dc-sub1">বহুবচন: <span class="ar" style="font-size:19px">' + esc(pl) + '</span></div></div>';
     }
+    if (w.type !== 'fil') return '<div class="dc-hd"><div class="dc-ar ar">' + esc(w.ar) + '</div>' + typeTag(w) + '<div class="dc-meaning">' + esc(w.bn) + '</div></div>';
     const f = focusForm(w);
     return '<div class="dc-hd"><div class="dc-ar ar">' + esc(f.ar) + '</div>' + typeTag(w) + '<div class="dc-meaning">' + esc(w.bn) + '</div>' + (f.key !== 'madi' ? '<div class="dc-sub1">এই রূপ: ' + f.l + '</div>' : '') + '</div>';
   }
 
   function autoFlag(w) {
     if (w.type === 'ism') { const t = S.nounTable(w); return !!(t.auto.dual || t.auto.plural); }
-    const g = gen(w); return g.ok && (!w.madi || !w.mudari);
+    if (w.type === 'fil') { const g = gen(w); return g.ok && (!w.madi || !w.mudari); }
+    return false;
   }
+  // "অটো তৈরি" শুধু এডমিনের জন্য; শিক্ষার্থী শুধু "যাচাই বাকি" দেখে
   function badge(w) {
-    const au = autoFlag(w);
+    const au = isAdmin && autoFlag(w);
     const txt = au && !w.v ? 'অটো তৈরি · যাচাই বাকি' : !w.v ? 'যাচাই বাকি' : au ? 'অটো তৈরি' : '';
     return txt ? '<span class="dc-tag warn">' + txt + '</span>' : '';
   }
@@ -161,16 +190,14 @@
     const st = stat(w.id);
     return st ? '<span class="dc-tag ok">' + STATUS[st] + '</span><button type="button" data-a="unadd">সরান</button>' : '<button type="button" data-a="add">তাকরারে যোগ করুন</button>';
   }
-  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const CHEV = '<span class="dc-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
   function adminBtn(w) { return isAdmin ? '<button type="button" data-a="verify" class="' + (w.v ? 'ok' : '') + '">' + (w.v ? '✓ যাচাই হয়েছে' : 'যাচাই করুন') + '</button>' : ''; }
   function cardHtml(w) {
-    return '<article class="dc-card" data-id="' + esc(w.id) + '"><div class="dc-bar"><div class="l dc-actwrap">' + actions(w) + '</div><div class="r">' + adminBtn(w) + badge(w) + '</div></div>' +
-      head(w) + exampleHtml(w) +
-      '<button type="button" class="dc-more-bar" data-a="more" aria-label="আরও দেখুন">' + CHEV + '<span>আরও</span></button><div class="dc-panel" hidden></div></article>';
+    const xp = expandable(w);
+    return '<article class="dc-card' + (xp ? ' xp' : '') + '" data-id="' + esc(w.id) + '"' + (xp ? ' tabindex="0" aria-expanded="false"' : '') + '><div class="dc-bar"><div class="l dc-actwrap">' + actions(w) + '</div><div class="r">' + adminBtn(w) + badge(w) + (xp ? CHEV : '') + '</div></div>' +
+      head(w) + exampleHtml(w) + '<div class="dc-panel" hidden></div></article>';
   }
-  function setMoreBtn(card, on) {
-    const b = card.querySelector('[data-a=more]'); b.classList.toggle('open', on); b.querySelector('span').textContent = on ? 'বন্ধ করুন' : 'আরও';
-  }
+  function setMoreBtn(card, on) { card.classList.toggle('open', on); card.setAttribute('aria-expanded', on ? 'true' : 'false'); }
 
   function matches(w, q, ids) {
     if (ids[w.id]) return true;
@@ -193,16 +220,38 @@
       const sq = S.strip(q), isHead = words.some((w) => ['ar', 'sing', 'madi'].some((k) => w[k] && S.strip(w[k]) === sq));
       if (!isHead) showAnalysis(q, V, N);
     }
-    // ট্যাব-সংখ্যা
-    const list = words.filter((w) => (type === 'all' || w.type === type) && matches(w, q, ids) && chipOk(w));
-    const counts = { all: 0, ism: 0, fil: 0 };
-    words.forEach((w) => { if (matches(w, q, ids) && chipOk(w)) { counts[w.type]++; counts.all++; } });
-    document.querySelectorAll('#tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.t === type); b.textContent = ({ all: 'সব', ism: 'ইসম', fil: 'ফি\'ল' }[b.dataset.t]) + ' (' + bn(counts[b.dataset.t]) + ')'; });
+    const searching = q.length > 0, cmp = (x, y) => S.strip(HEAD(x)).localeCompare(S.strip(HEAD(y)), 'ar');
+    const ORD = { fil: 0, ism: 1, oth: 2 }, GN = { fil: 'ফি\'ল', ism: 'ইসম', oth: 'অন্যান্য (হরফ, সর্বনাম, নাম)' };
+    const base = words.filter((w) => matches(w, q, ids) && chipOk(w));
+    const counts = { ism: 0, fil: 0, oth: 0 };
+    base.forEach((w) => counts[GROUP(w)]++);
+    $('tabs').hidden = searching;
+    document.querySelectorAll('#tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.t === type); b.textContent = ({ ism: 'ইসম', fil: 'ফি\'ল', oth: 'অন্যান্য' }[b.dataset.t]) + ' (' + bn(counts[b.dataset.t]) + ')'; });
+    let list, tabList = [];
+    if (searching) {
+      list = base.slice().sort((x, y) => ORD[GROUP(x)] - ORD[GROUP(y)] || cmp(x, y));
+      $('letters').hidden = true;
+    } else {
+      tabList = base.filter((w) => GROUP(w) === type).sort(cmp);
+      const lt = {}; tabList.forEach((w) => { lt[letterOf(w)] = 1; });
+      const ls = Object.keys(lt).sort((x, y) => x.localeCompare(y, 'ar'));
+      if (letter && !lt[letter]) letter = '';
+      $('letters').hidden = tabList.length < 12 || ls.length < 2;
+      $('letters').innerHTML = '<button type="button" data-l="" class="' + (letter ? '' : 'on') + '" style="font-size:14px">সব</button>' + ls.map((l) => '<button type="button" data-l="' + l + '" class="' + (letter === l ? 'on' : '') + '">' + l + '</button>').join('');
+      list = letter ? tabList.filter((w) => letterOf(w) === letter) : tabList;
+    }
     $('count').textContent = list.length ? 'দেখানো হচ্ছে: ' + bn(Math.min(shown, list.length)) + ' / ' + bn(list.length) : (words.length ? 'কিছু পাওয়া যায়নি।' : 'এখনো কোনো শব্দ প্রকাশ হয়নি।');
-    $('list').innerHTML = list.slice(0, shown).map(cardHtml).join('');
+    let html = '', lastG = '';
+    list.slice(0, shown).forEach((w) => {
+      const g = GROUP(w);
+      if (searching && g !== lastG) { html += '<h2 class="dc-gh">' + GN[g] + ' <small>(' + bn(counts[g]) + ')</small></h2>'; lastG = g; }
+      html += cardHtml(w);
+    });
+    $('list').innerHTML = html;
     $('more').hidden = list.length <= shown;
     $('list').querySelectorAll('.dc-card').forEach((c) => { const o = open[c.dataset.id]; if (o && o.more) toggleMore(c, true); });
   }
+  function letterOf(w) { return S.strip(HEAD(w)).replace(/[أإآٱ]/g, 'ا').charAt(0); }
   function chipOk(w) {
     const st = stat(w.id);
     return chip === 'all' || (chip === 'new' && !st) || chip === st || (chip === 'unv' && !w.v);
@@ -220,18 +269,25 @@
     o.more = want; panel.hidden = !want;
     setMoreBtn(card, want);
     if (!want) { panel.innerHTML = ''; return; }
-    panel.innerHTML = '<div class="p-anim"></div><button type="button" class="dc-more-bar" data-a="detail"><span>বিস্তারিত</span></button><div class="p-detail" hidden></div>';
+    panel.innerHTML = '<div class="p-anim"></div><div class="dc-act"><button type="button" class="dc-pill" data-a="detail"><span>' + detailLabel(w, false) + '</span></button></div><div class="p-detail" hidden></div>';
     buildAnim(w, panel.querySelector('.p-anim'), null);
     if (o.detail) toggleDetail(card, true);
   }
-  // শব্দের গঠন-গল্পের ডেটা
+  function detailLabel(w, on) { return (w.type === 'ism' ? 'ই\'রাবের অবস্থা' : 'সরফ কবির') + (on ? ' বন্ধ করুন' : ' দেখুন'); }
   function toggleDetail(card, force) {
     const id = card.dataset.id, w = L.byId[id], el = card.querySelector('.p-detail'), o = open[id];
     const want = force === true ? true : el.hidden; o.detail = want; el.hidden = !want;
-    card.querySelector('[data-a=detail] span').textContent = want ? 'বিস্তারিত বন্ধ করুন' : 'বিস্তারিত';
+    card.querySelector('[data-a=detail] span').textContent = detailLabel(w, want);
     if (!want) { el.innerHTML = ''; return; }
     el.innerHTML = w.type === 'ism' ? ismDetail(w) : filDetail(w, el);
     if (w.type === 'fil') { const g = gen(w); if (g.ok) A.kabir(el.querySelector('.k-box'), g, {}); }
+  }
+  function family(w) {
+    if (!w.root) return '';
+    const key = (x) => S.strip(String(x || '')).replace(/[\s,\-ـ]+/g, '');
+    const rel = words.filter((x) => x.id !== w.id && x.root && key(x.root) === key(w.root));
+    if (!rel.length) return '';
+    return '<h3 style="font-size:15px;margin:12px 0 4px">একই মূলের শব্দ</h3><div class="dc-meta">' + rel.map((x) => '<span class="dc-tag"><span class="ar" style="font-size:18px">' + esc(HEAD(x)) + '</span> ' + esc(x.bn) + '</span>').join('') + '</div>';
   }
   function filDetail(w) {
     const g = gen(w), chips = [];
@@ -239,7 +295,7 @@
     if (w.bab) chips.push('বাব: <span class="ar">' + esc(w.bab) + '</span>');
     return '<div class="dc-meta">' + chips.map((c) => '<span class="dc-tag">' + c + '</span>').join('') + '</div>' +
       (g.ok ? '<h3 style="font-size:15px;margin:8px 0 4px">সরফ কবির</h3><div class="k-box"></div><p class="dc-tag warn" style="display:inline-block">অটো-তৈরি রূপ, যাচাই বাকি</p>'
-        : '<p class="dc-tag warn">সরফ কবির অটো-তৈরি নেই: এই ধাতুর জন্য এডমিন হাতে দিলে এখানে আসবে।</p>');
+        : '<p class="dc-tag warn">সরফ কবির অটো-তৈরি নেই: এই ধাতুর জন্য এডমিন হাতে দিলে এখানে আসবে।</p>') + family(w);
   }
   function ismDetail(w) {
     const t = S.nounTable(w);
@@ -250,7 +306,7 @@
       row('একবচন', t.sing) + dualRow(t.dual) + plRow(t.plural) + '</table>' +
       (t.plural.kind ? '<div class="dc-meta"><span class="dc-tag">' + esc(t.plural.kind) + '</span></div>' : '') +
       '<details style="margin-top:10px"><summary style="cursor:pointer">অন্য লিঙ্গের রূপ (' + esc(t.other.gender) + ') <span class="dc-tag warn">নিয়মের অনুমান, সব শব্দে খাটে না</span></summary>' +
-      '<table class="dc-tbl"><tr><th></th><th>রফা\'</th><th>নসব</th><th>জর</th></tr>' + row('একবচন', t.other.sing) + dualRow(t.other.dual) + '<tr><th>বহুবচন</th><td class="ar">' + esc(t.other.plural.rafa) + '</td><td class="ar" colspan="2">' + esc(t.other.plural.nasbJarr) + '</td></tr></table></details>';
+      '<table class="dc-tbl"><tr><th></th><th>রফা\'</th><th>নসব</th><th>জর</th></tr>' + row('একবচন', t.other.sing) + dualRow(t.other.dual) + '<tr><th>বহুবচন</th><td class="ar">' + esc(t.other.plural.rafa) + '</td><td class="ar" colspan="2">' + esc(t.other.plural.nasbJarr) + '</td></tr></table></details>' + family(w);
   }
 
   // ---- খোঁজার বিশ্লেষণ ----
@@ -284,14 +340,23 @@
   $('tabs').addEventListener('click', (e) => { if (e.target.dataset.t) { type = e.target.dataset.t; shown = 40; render(); } });
   $('chips').addEventListener('click', (e) => { if (e.target.dataset.c) { chip = e.target.dataset.c; shown = 40; drawChips(); render(); } });
   $('more').onclick = () => { shown += 40; render(); };
+  $('letters').addEventListener('click', (e) => { const b = e.target.closest('button[data-l]'); if (b) { letter = b.dataset.l; shown = 40; render(); } });
   $('list').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-a]'); if (!b) return;
-    const card = b.closest('.dc-card'), id = card.dataset.id, a = b.dataset.a;
-    if (a === 'more') toggleMore(card);
-    else if (a === 'verify') verify(card, b);
-    else if (a === 'detail') toggleDetail(card);
-    else if (a === 'add' && window.Store) { window.Store.put('words', id, { status: 'tikrar', target: 20, count: 0, step: 0 }); card.querySelector('.dc-actwrap').innerHTML = actions(L.byId[id]); reopen(card); }
-    else if (a === 'unadd' && window.Store) { window.Store.remove('words', id); card.querySelector('.dc-actwrap').innerHTML = actions(L.byId[id]); reopen(card); }
+    const b = e.target.closest('button[data-a]');
+    if (b) {
+      const card = b.closest('.dc-card'), id = card.dataset.id, a = b.dataset.a;
+      if (a === 'verify') verify(card, b);
+      else if (a === 'detail') toggleDetail(card);
+      else if (a === 'add' && window.Store) { window.Store.put('words', id, { status: 'tikrar', target: 20, count: 0, step: 0 }); card.querySelector('.dc-actwrap').innerHTML = actions(L.byId[id]); }
+      else if (a === 'unadd' && window.Store) { window.Store.remove('words', id); card.querySelector('.dc-actwrap').innerHTML = actions(L.byId[id]); }
+      return;
+    }
+    if (e.target.closest('a, button, .dc-panel')) return;
+    if (window.getSelection && String(window.getSelection()).length) return;   // লেখা বেছে নেওয়ার সময় কার্ড খুলবে না
+    const card = e.target.closest('.dc-card.xp'); if (card) toggleMore(card);
+  });
+  $('list').addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('xp')) { e.preventDefault(); toggleMore(e.target); }
   });
   async function verify(card, b) {
     const w = L.byId[card.dataset.id]; b.disabled = true; b.textContent = 'সংরক্ষণ হচ্ছে…';
@@ -302,7 +367,6 @@
       bar.innerHTML = adminBtn(nw) + badge(nw);
     } catch (e) { b.disabled = false; b.textContent = 'সংরক্ষণ হয়নি, আবার চেষ্টা করুন'; }
   }
-  function reopen(card) { const o = open[card.dataset.id]; if (o && o.more) setMoreBtn(card, true); }
 
   (async () => {
     L = await Content.load(); words = L.words.filter((w) => w.ar);

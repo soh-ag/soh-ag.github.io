@@ -10,7 +10,7 @@
 
   // কলামের তালিকা: key, বাংলা শিরোনাম, কোন ধরনে দেখাবে (both/ism/fil)। নতুন কলাম লাগলে শুধু এখানে এক সারি যোগ করুন।
   var COLUMNS = [
-    { key: 'type',   label: 'ধরন',          kind: 'both', hint: 'ইসম / ফি\'ল' },
+    { key: 'type',   label: 'ধরন',          kind: 'both', hint: 'ইসম / ফি\'ল / হরফ / সর্বনাম / নাম' },
     { key: 'ar',     label: 'আরবি',         kind: 'both' },
     { key: 'bn',     label: 'অর্থ',          kind: 'both' },
     { key: 'sing',   label: 'একবচন',        kind: 'ism' },
@@ -70,6 +70,9 @@
     if (!k) return '';
     if (['ism', 'ইসম', 'noun', 'اسم', 'اِسم', 'নাউন'].indexOf(k) >= 0 || k === strip('اِسْمٌ')) return 'ism';
     if (['fil', 'fiil', 'ফিল', 'ফেল', 'verb', 'فعل', 'ক্রিয়া'].indexOf(k) >= 0 || k === strip('فِعْلٌ')) return 'fil';
+    if (['harf', 'হরফ', 'particle', 'حرف', 'حَرْف'].indexOf(k) >= 0 || k === strip('حَرْفٌ')) return 'harf';
+    if (['zamir', 'সর্বনাম', 'pronoun', 'ضمير', 'ضَمِير'].indexOf(k) >= 0 || k === strip('ضَمِيرٌ')) return 'zamir';
+    if (['nam', 'নাম', 'name', 'علم', 'عَلَم', 'নামবাচক'].indexOf(k) >= 0 || k === strip('عَلَمٌ')) return 'nam';
     return '';
   }
 
@@ -86,7 +89,7 @@
       // ধরন না থাকলে কলাম দেখে অনুমান: মাদী/মুদারি' থাকলে ফি'ল, নইলে ইসম
       w.type = (w.madi || w.mudari || w.masdar) ? 'fil' : 'ism';
     }
-    if (!w.ar) w.ar = w.type === 'fil' ? w.madi : w.sing;
+    if (!w.ar) w.ar = w.type === 'fil' ? w.madi : (w.type === 'ism' ? w.sing : '');
     if (!w.ar) return { error: 'আরবি শব্দ নেই' };
     if (w.type === 'fil' && !w.madi) w.madi = w.ar;
     if (w.type === 'ism' && !w.sing) w.sing = w.ar;
