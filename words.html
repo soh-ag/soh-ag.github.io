@@ -6,7 +6,7 @@
   <title>শব্দ — আরবি অনুশীলন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="app.css">
   <script src="nav.js"></script>
@@ -16,6 +16,8 @@
   <script src="sarf-core.js"></script>
   <script src="sarf-anim.js"></script>
   <script src="word-view.js"></script>
+  <script src="arkb.js"></script>
+  <script src="check-files.js" data-need="content-core,sarf-core,sarf-anim,word-view,arkb"></script>
   <style>
     .dc-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 6px; }
     .dc-tools input[type=search] { flex: 1; min-width: 200px; font: inherit; font-size: 20px; padding: 8px 14px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; }
@@ -54,7 +56,8 @@
     .dc-letters button { flex: none; font-size: 22px; min-width: 40px; min-height: 40px; border: 1.5px solid var(--mint-b); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; font-family: inherit; }
     .dc-letters button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .dc-tabs[hidden], .dc-letters[hidden], .dc-hk[hidden], .dc-more[hidden] { display: none; }
-    .dc-hkb { font-size: 20px; min-width: 48px; min-height: 48px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; color: var(--teal); cursor: pointer; }
+    .dc-hkb.on { background: var(--teal); color: #fff; }
+    .dc-hkb { font-size: 22px; min-width: 48px; min-height: 48px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; color: var(--teal); cursor: pointer; }
     .dc-gh { font-size: 15.5px; margin: 16px 0 2px; color: var(--teal); grid-column: 1 / -1; }
     .dc-gh small { color: var(--slate); font-weight: 400; }
     .dc-lnks { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 0; }
@@ -97,8 +100,8 @@
   <p class="sx-hello" style="margin-bottom:4px">আরবি শব্দ বা বাংলা অর্থ লিখে খুঁজুন (হরকতসহ বা ছাড়া)। খোঁজার সময় সব ধরন একসাথে আসে, না খুঁজলে ধরন ও বর্ণ ধরে ঘুরে দেখা যায়।</p>
   <div class="dc-lnks"><a href="quizzes.html">কুইজ দিন</a></div>
 
-  <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"><button type="button" class="dc-hkb" id="hkb" aria-label="হরকতের বাটন দেখান" title="হরকত">ـَـُ</button></div>
-  <div class="dc-hk" id="hk" aria-label="হরকত" hidden></div>
+  <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"><button type="button" class="dc-hkb" id="hkb" aria-label="আরবি কিবোর্ড" title="আরবি কিবোর্ড (হরকতসহ)">⌨</button></div>
+  <div id="kbbox"></div>
   <div class="dc-tabs" id="tabs"><button data-t="ism" class="on">ইসম</button><button data-t="fil">ফি'ল</button><button data-t="oth">অন্যান্য</button></div>
   <div class="dc-letters ar" id="letters" hidden></div>
   <div class="dc-chips" id="chips"></div>
@@ -118,14 +121,8 @@
   let type = ['ism', 'fil', 'oth'].indexOf(params.get('type')) >= 0 ? params.get('type') : 'ism', letter = '', isAdmin = false, chip = 'all', shown = 40, words = [], L = null;
   const open = {};   // কার্ডের খোলা অবস্থা: id → {more, detail}
 
-  // হরকত বার
-  'َ ِ ُ ْ ّ ٌ ً ٍ'.split(' ').forEach((h) => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'ـ' + h; b.setAttribute('aria-label', 'হরকত ' + h);
-    b.onclick = () => { const i = $('q'), a = i.selectionStart, z = i.selectionEnd; i.setRangeText(h, a, z, 'end'); i.focus(); i.dispatchEvent(new Event('input')); };
-    $('hk').appendChild(b);
-  });
-
-  $('hkb').onclick = () => { $('hk').hidden = !$('hk').hidden; };
+  const kb = ArKb.mount($('kbbox'), $('q'), { onToggle: (on) => $('hkb').classList.toggle('on', on) });
+  $('hkb').onclick = () => kb.toggle();
 
   function stat(id) { const s = window.Store && window.Store.get('words', id); return s ? s.status : ''; }
 
@@ -211,14 +208,14 @@
 
   function render() {
     const q = $('q').value.trim(), arabic = /[؀-ۿ]/.test(q);
-    let ids = {};
+    let ids = {}, emptyHit = '';
     $('analysis').innerHTML = '';
     if (arabic && q.length >= 2) {
       const V = S.analyze(q, words), N = S.analyzeNoun(q, words);
       V.concat(N).forEach((r) => { if (r.wordId) ids[r.wordId] = 1; });
       // শুধু শব্দের নিজের রূপ (মাথার শব্দ) খুঁজলে বিশ্লেষণ বক্স অপ্রয়োজনীয়: কার্ডই যথেষ্ট
       const sq = S.strip(q), isHead = words.some((w) => ['ar', 'sing', 'madi'].some((k) => w[k] && S.strip(w[k]) === sq));
-      if (!isHead) showAnalysis(q, V, N);
+      if (!isHead) { if (V.length || N.length) showAnalysis(q, V, N); else emptyHit = q; }
     }
     const searching = q.length > 0, cmp = (x, y) => S.strip(HEAD(x)).localeCompare(S.strip(HEAD(y)), 'ar');
     const ORD = { fil: 0, ism: 1, oth: 2 }, GN = { fil: 'ফি\'ল', ism: 'ইসম', oth: 'অন্যান্য (হরফ, সর্বনাম, নাম)' };
@@ -247,6 +244,8 @@
       if (searching && g !== lastG) { html += '<h2 class="dc-gh">' + GN[g] + ' <small>(' + bn(counts[g]) + ')</small></h2>'; lastG = g; }
       html += cardHtml(w);
     });
+    // কিছু না পেলে (শব্দ-তালিকাতেও না) তবেই "মেলেনি" বার্তা: টাইপ করার মাঝপথে বিরক্ত করে না
+    if (emptyHit && !list.length) showAnalysis(emptyHit, [], []);
     $('list').innerHTML = html;
     $('more').hidden = list.length <= shown;
     $('list').querySelectorAll('.dc-card').forEach((c) => { const o = open[c.dataset.id]; if (o && o.more) toggleMore(c, true); });
@@ -270,7 +269,8 @@
     setMoreBtn(card, want);
     if (!want) { panel.innerHTML = ''; return; }
     panel.innerHTML = '<div class="p-anim"></div><div class="dc-act"><button type="button" class="dc-pill" data-a="detail"><span>' + detailLabel(w, false) + '</span></button></div><div class="p-detail" hidden></div>';
-    buildAnim(w, panel.querySelector('.p-anim'), null);
+    try { buildAnim(w, panel.querySelector('.p-anim'), null); }
+    catch (err) { console.error(err); panel.querySelector('.p-anim').innerHTML = '<p class="dc-tag warn">অ্যানিমেশন চালু হয়নি (' + esc(err.message) + '). sarf-core.js, sarf-anim.js, word-view.js নতুন সংস্করণে আছে কিনা দেখুন।</p>'; }
     if (o.detail) toggleDetail(card, true);
   }
   function detailLabel(w, on) { return (w.type === 'ism' ? 'ই\'রাবের অবস্থা' : 'সরফ কবির') + (on ? ' বন্ধ করুন' : ' দেখুন'); }
@@ -369,7 +369,8 @@
   }
 
   (async () => {
-    L = await Content.load(); words = L.words.filter((w) => w.ar);
+    const adopt = (r) => { L = r; words = r.words.filter((w) => w.ar); };
+    adopt(await Content.loadFast((r) => { adopt(r); render(); }));
     const chk = async () => { const was = isAdmin; isAdmin = await Content.isAdmin().catch(() => false); if (isAdmin !== was && !document.querySelector('.dc-card .sa-ctl')) render(); };
     chk(); ['store-auth', 'store-ready'].forEach((ev) => window.addEventListener(ev, chk));
     drawChips();

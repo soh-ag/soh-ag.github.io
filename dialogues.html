@@ -6,7 +6,7 @@
   <title>সংলাপ — আরবি অনুশীলন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="app.css">
   <script src="nav.js"></script>
@@ -47,7 +47,7 @@
         (p && p.done ? '<span class="dl-ok">✓ পড়া হয়েছে</span>' : '') + '</a>';
     }).join('');
   }
-  (async () => { L = await Content.load(); draw(); ['store-change', 'store-ready'].forEach((e) => window.addEventListener(e, draw)); })();
+  (async () => { L = await Content.loadFast((r) => { L = r; draw(); }); draw(); ['store-change', 'store-ready'].forEach((e) => window.addEventListener(e, draw)); })();
 </script>
 </body>
 </html>

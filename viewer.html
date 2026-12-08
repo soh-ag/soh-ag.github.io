@@ -6,7 +6,7 @@
   <title>সংলাপ পড়া — আরবি অনুশীলন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="app.css">
   <script src="nav.js"></script>
@@ -15,6 +15,7 @@
   <script src="sarf-core.js"></script>
   <script src="sarf-anim.js"></script>
   <script src="word-view.js"></script>
+  <script src="check-files.js" data-need="content-core,sarf-core,sarf-anim,word-view"></script>
   <script type="module" src="store.js"></script>
   <style>
     .vw-back { font-size: 14px; color: var(--teal); text-decoration: none; }
@@ -114,7 +115,7 @@
       const an = panel.querySelector('.vw-anim');
       if (w.type !== 'ism' && w.type !== 'fil') {
         an.innerHTML = '<p class="vw-form">ধরন: ' + ({ harf: 'হরফ', zamir: 'সর্বনাম', nam: 'নাম' }[w.type] || 'অন্যান্য') + '</p>' + (w.exAr ? '<div class="vw-miss" style="background:var(--mint);border-color:var(--mint-b);color:var(--ink)"><div class="ar" style="font-size:22px;direction:rtl">' + esc(w.exAr) + '</div><div style="font-size:14px;color:var(--slate)">' + esc(w.exBn || '') + '</div></div>' : '');
-      } else WV.buildAnim(w, an, r.pick, r.pick);
+      } else { try { WV.buildAnim(w, an, r.pick, r.pick); } catch (err) { console.error(err); an.innerHTML = '<p class="vw-miss">অ্যানিমেশন চালু হয়নি (' + esc(err.message) + '). sarf-core.js, sarf-anim.js, word-view.js নতুন সংস্করণে আছে কিনা দেখুন।</p>'; } }
       const grid = an.querySelector('.p-grid');
       if (grid && !grid.hidden) {
         grid.hidden = true;
@@ -144,8 +145,9 @@
   });
 
   (async () => {
-    const L = await Content.load(); words = L.words.filter((w) => w.ar);
-    dlg = id ? await Content.dialogue(id) : null;
+    const L = await Content.loadFast((r) => { words = r.words.filter((w) => w.ar); });
+    words = L.words.filter((w) => w.ar);
+    dlg = id ? await Content.dialogue(id, (d) => { dlg = d; closePanel(); render(); }) : null;
     if (!dlg || !dlg.lines) { $('title').textContent = 'সংলাপ পাওয়া যায়নি'; $('done').hidden = true; return; }
     render();
     ['store-change', 'store-ready'].forEach((ev) => window.addEventListener(ev, paintDone));

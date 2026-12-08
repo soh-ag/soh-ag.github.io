@@ -19,17 +19,21 @@ async function ready() { if (window.Store && window.Store.ready) await window.St
 
 function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) { return null; } }
 function writeCache(c) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch (e) { /* ভরা থাকলে চলবে */ } }
+const DCACHE = 'soh_dlg_v1_';
+function readD(id) { try { return JSON.parse(localStorage.getItem(DCACHE + id)); } catch (e) { return null; } }
+function writeD(id, d) { try { localStorage.setItem(DCACHE + id, JSON.stringify(d)); } catch (e) { /* ignore */ } }
+function indexed(res) { res.byId = {}; res.words.forEach(function (w) { res.byId[w.id] = w; }); return res; }
 
 async function fromCloud(c) {
   const metaSnap = await c.getDoc(c.doc(c.db, 'content', 'meta'));
   if (!metaSnap.exists()) return null;
   const meta = metaSnap.data();
   const cache = readCache();
-  if (cache && cache.rev === meta.rev && cache.words) return { rev: meta.rev, words: cache.words, dialogues: meta.dialogues || [], from: 'cache' };
+  if (cache && cache.rev === meta.rev && cache.words) { writeCache({ rev: meta.rev, words: cache.words, dialogues: meta.dialogues || [] }); return { rev: meta.rev, words: cache.words, dialogues: meta.dialogues || [], from: 'cache' }; }
   const parts = await Promise.all(Array.from({ length: meta.shards || 0 }, (_, i) => c.getDoc(c.doc(c.db, 'content', 'words_' + i))));
   const words = [];
   parts.forEach(function (p) { if (p.exists()) words.push.apply(words, p.data().items || []); });
-  writeCache({ rev: meta.rev, words: words });
+  writeCache({ rev: meta.rev, words: words, dialogues: meta.dialogues || [] });
   return { rev: meta.rev, words: words, dialogues: meta.dialogues || [], from: 'cloud' };
 }
 
@@ -58,13 +62,39 @@ export const Content = {
     loaded = res;
     return res;
   },
-  async dialogue(id) {
-    const c = await ready();
-    if (c) {
-      try { const s = await c.getDoc(c.doc(c.db, 'content', 'dlg_' + id)); if (s.exists()) return s.data(); } catch (e) { console.warn(e); }
+  // দ্রুত লোড: আগে দেখা কনটেন্ট ব্রাউজারে থাকলে সঙ্গে সঙ্গে সেটি দেয়, পেছনে নতুন কিছু থাকলে onUpdate(নতুন) ডাকে।
+  // প্রথমবার (কিছু জমা নেই) content-seed.json আগে এলে সেটি দেখায়, Firebase এলে বদলে দেয়।
+  cached() {
+    const c = readCache();
+    if (!c || !c.words || !c.words.length || !c.dialogues) return null;
+    return indexed({ rev: c.rev, words: c.words, dialogues: c.dialogues, from: 'cache' });
+  },
+  async loadFast(onUpdate) {
+    if (loaded) return loaded;
+    let early = this.cached();
+    const same = function (a, b) { return JSON.stringify(a.words) === JSON.stringify(b.words) && JSON.stringify(a.dialogues) === JSON.stringify(b.dialogues); };
+    const sync = this.load().then(function (r) { if (early && onUpdate && !same(r, early)) onUpdate(r); return r; });
+    if (early) { sync.catch(function () {}); return early; }
+    const seed = fromSeed().then(function (r) { return r && r.words.length ? indexed(r) : new Promise(function () {}); });
+    const first = await Promise.race([sync, seed]);
+    if (first.from === 'seed') early = first;
+    return first;
+  },
+  async dialogue(id, onUpdate) {
+    const self = this, cached = readD(id);
+    const fresh = async function () {
+      const c = await ready();
+      if (c) {
+        try { const s = await c.getDoc(c.doc(c.db, 'content', 'dlg_' + id)); if (s.exists()) { const d = s.data(); writeD(id, d); return d; } } catch (e) { console.warn(e); }
+      }
+      const l = await self.load();
+      return l.seed && (l.seed.dialogues || []).find(function (d) { return d.id === id; }) || null;
+    };
+    if (cached) {
+      if (onUpdate) fresh().then(function (d) { if (d && JSON.stringify(d) !== JSON.stringify(cached)) onUpdate(d); }).catch(function () {});
+      return cached;
     }
-    const l = await this.load();
-    return l.seed && (l.seed.dialogues || []).find(function (d) { return d.id === id; }) || null;
+    return fresh();
   },
 
   // ---------- এডমিন ----------
@@ -103,16 +133,16 @@ export const Content = {
     const list = (meta.dialogues || []).filter(function (x) { return x.id !== d.id; });
     list.push({ id: d.id, title: d.title, order: d.order || 0, lines: (d.lines || []).length });
     list.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    await c.setDoc(c.doc(c.db, 'content', 'meta'), { rev: Date.now(), shards: meta.shards || 0, dialogues: list });
-    loaded = null;
+    await c.setDoc(c.doc(c.db, 'content', 'meta'), { rev: meta.rev || Date.now(), shards: meta.shards || 0, dialogues: list });
+    writeD(d.id, d); loaded = null;
   },
   async deleteDialogue(id) {
     const c = await ready();
     await c.deleteDoc(c.doc(c.db, 'content', 'dlg_' + id));
     const m = await c.getDoc(c.doc(c.db, 'content', 'meta'));
     const meta = m.data();
-    await c.setDoc(c.doc(c.db, 'content', 'meta'), { rev: Date.now(), shards: meta.shards || 0, dialogues: (meta.dialogues || []).filter(function (x) { return x.id !== id; }) });
-    loaded = null;
+    await c.setDoc(c.doc(c.db, 'content', 'meta'), { rev: meta.rev || Date.now(), shards: meta.shards || 0, dialogues: (meta.dialogues || []).filter(function (x) { return x.id !== id; }) });
+    try { localStorage.removeItem(DCACHE + id); } catch (e) { /* ignore */ } loaded = null;
   },
   // ব্যাকআপ: সব কনটেন্ট এক JSON-এ (এটাই content-seed.json)
   async exportAll() {

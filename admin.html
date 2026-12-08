@@ -14,6 +14,7 @@
   <script src="font-scale.js"></script>
   <script src="content-core.js"></script>
   <script src="grid.js"></script>
+  <script src="check-files.js" data-need="content-core,grid"></script>
 </head>
 <body>
 <main class="sx-wrap">
@@ -26,6 +27,7 @@
       <button data-t="words" class="on">শব্দ</button>
       <button data-t="dlg">সংলাপ</button>
       <button data-t="sub">জমা <span id="subN"></span></button>
+      <button data-t="json">JSON আপলোড</button>
       <button data-t="bak">ব্যাকআপ</button>
     </div>
 
@@ -64,6 +66,37 @@
     <section id="t-sub" class="sx-box" hidden>
       <h2>শিক্ষার্থীদের জমা</h2>
       <div id="subList"></div>
+    </section>
+
+    <section id="t-json" class="sx-box" hidden>
+      <h2>JSON আপলোড</h2>
+      <p>শব্দ বা সংলাপ JSON ফাইলে তৈরি করে (অথবা নিচের বাক্সে পেস্ট করে) এখান থেকে দিন। আগে "পরীক্ষা করুন" চাপলে কী কী হবে তা দেখানো হয়, কিছু সংরক্ষণ হয় না। টেমপ্লেটে সব ঘরের উদাহরণ আছে।</p>
+
+      <h3 style="margin:14px 0 4px">১. শব্দ</h3>
+      <p style="font-size:14px">তালিকা <code>[ {...}, {...} ]</code> অথবা <code>{"words":[...]}</code>। ঘরের নাম ইংরেজি (<code>type, ar, bn, madi…</code>) বা বাংলা শিরোনাম (<code>ধরন, আরবি, অর্থ…</code>), দুটোই চলে। <code>_</code> দিয়ে শুরু হওয়া ঘর বাদ যায়। একই শব্দ আবার দিলে হালনাগাদ হয়।</p>
+      <div class="ad-row">
+        <label class="sx-btn alt" style="cursor:pointer">JSON ফাইল<input type="file" id="jwFile" accept=".json,.txt" hidden></label>
+        <button type="button" class="sx-btn alt" id="jwTpl">শব্দের টেমপ্লেট নামান</button>
+      </div>
+      <textarea id="jwText" class="ad-ta" dir="ltr" style="min-height:110px" placeholder='[{"type":"ফি&#39;ল","ar":"كَتَبَ","bn":"লেখা"}]'></textarea>
+      <div class="ad-row">
+        <button type="button" class="sx-btn alt" id="jwCheck">পরীক্ষা করুন</button>
+        <button type="button" class="sx-btn" id="jwAdd" disabled>শব্দ-গ্রিডে যোগ করুন</button>
+      </div>
+      <div class="sx-msg" id="jwMsg"></div><div id="jwOut"></div>
+
+      <h3 style="margin:22px 0 4px">২. সংলাপ</h3>
+      <p style="font-size:14px">একটি সংলাপ <code>{"id","title","order","lines":[...]}</code>, বা সংলাপের তালিকা, বা <code>{"dialogues":[...]}</code>। প্রতিটি লাইনে <code>ar</code>, <code>bn</code>, চাইলে <code>speaker</code> (আরবি নাম) ও <code>speakerBn</code>। <code>tokens</code> না দিলে শব্দগুলো ডিকশনারির সঙ্গে নিজে মিলিয়ে নেওয়া হয়।</p>
+      <div class="ad-row">
+        <label class="sx-btn alt" style="cursor:pointer">JSON ফাইল<input type="file" id="jdFile" accept=".json,.txt" hidden></label>
+        <button type="button" class="sx-btn alt" id="jdTpl">সংলাপের টেমপ্লেট নামান</button>
+      </div>
+      <textarea id="jdText" class="ad-ta" dir="ltr" style="min-height:110px" placeholder='{"id":"family-home","title":"ঘর ও পরিবার","lines":[{"ar":"مَنْ هَذَا؟","bn":"এ কে?"}]}'></textarea>
+      <div class="ad-row">
+        <button type="button" class="sx-btn alt" id="jdCheck">পরীক্ষা করুন</button>
+        <button type="button" class="sx-btn" id="jdSave" disabled>সংলাপ প্রকাশ করুন</button>
+      </div>
+      <div class="sx-msg" id="jdMsg"></div><div id="jdOut"></div>
     </section>
 
     <section id="t-bak" class="sx-box" hidden>
@@ -116,7 +149,7 @@
 
   document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => {
     document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
-    ['words', 'dlg', 'sub', 'bak'].forEach((t) => $('t-' + t).hidden = t !== b.dataset.t);
+    ['words', 'dlg', 'sub', 'json', 'bak'].forEach((t) => $('t-' + t).hidden = t !== b.dataset.t);
   });
 
   // ---- শব্দ ----
@@ -199,6 +232,122 @@
       if (!confirm('সংলাপটি মুছবেন?')) return; await Content.deleteDialogue(b.dataset.x); drawDialogues(await Content.load(true));
     });
   }
+
+
+  // ---- JSON আপলোড ----
+  const TPL_W = [{"_help": "এই সারিটি বাদ যায়। নিচের উদাহরণগুলো দেখে নিজের শব্দ লিখুন। type: ইসম / ফি'ল / হরফ / সর্বনাম / নাম। ফি'লে madi, mudari, fail, masdar, amr, nahi, bab, root; ইসমে sing, dual, plural, gender। v: 1 হলে যাচাই হয়েছে।"}, {"type": "ফি'ল", "ar": "كَتَبَ", "bn": "লেখা", "madi": "كَتَبَ", "mudari": "يَكْتُبُ", "fail": "كَاتِبٌ", "masdar": "كِتَابَةٌ", "amr": "اُكْتُبْ", "nahi": "لَا تَكْتُبْ", "bab": "نَصَرَ (ن)", "root": "ك ت ب", "exAr": "كَتَبَ الطَّالِبُ الدَّرْسَ.", "exBn": "ছাত্রটি পাঠ লিখল।", "v": 0}, {"type": "ইসম", "ar": "كِتَابٌ", "bn": "বই", "sing": "كِتَابٌ", "dual": "كِتَابَانِ", "plural": "كُتُبٌ", "gender": "পুংলিঙ্গ", "root": "ك ت ب", "exAr": "هٰذَا كِتَابٌ جَدِيدٌ.", "exBn": "এটি একটি নতুন বই।", "v": 0}, {"type": "হরফ", "ar": "فِي", "bn": "মধ্যে, ভেতরে", "exAr": "الْكِتَابُ فِي الْحَقِيبَةِ.", "exBn": "বইটি ব্যাগের ভেতরে।", "v": 0}, {"type": "সর্বনাম", "ar": "أَنَا", "bn": "আমি", "v": 0}, {"type": "নাম", "ar": "كَمَالٌ", "bn": "কামাল (একটি নাম)", "v": 0}];
+  const TPL_D = {"_help": "id: ইংরেজি অক্ষর/সংখ্যা/-/_। tokens না দিলে শব্দ নিজে মিলে যাবে। কোনো শব্দ হাতে মেলাতে চাইলে লাইনে \"tokens\":[{\"t\":\"كَتَبَ\",\"w\":\"fil_كتب\"},{\"t\":\"الطَّالِبُ\"}] দিন (w = শব্দের id)।", "dialogues": [{"id": "family-home", "title": "ঘর ও পরিবার", "order": 1, "lines": [{"speaker": "كَمَالٌ", "speakerBn": "কামাল", "ar": "مَنْ هَذَا؟", "bn": "এ কে?"}, {"speaker": "قَاسِمٌ", "speakerBn": "কাসিম", "ar": "هَذَا أَبِي.", "bn": "ইনি আমার বাবা।"}]}]};
+  const KEYMAP = {}; CC.COLUMNS.forEach((c) => { KEYMAP[c.label] = c.key; });
+  const TYPE_BN = { ism: 'ইসম', fil: 'ফি\'ল', harf: 'হরফ', zamir: 'সর্বনাম', nam: 'নাম' };
+  const readJsonFile = (inp, ta, out) => { const f = inp.files[0]; if (!f) return; inp.value = ''; f.text().then((t) => { $(ta).value = t; $(out).click(); }); };
+  $('jwFile').onchange = (e) => readJsonFile(e.target, 'jwText', 'jwCheck');
+  $('jdFile').onchange = (e) => readJsonFile(e.target, 'jdText', 'jdCheck');
+  $('jwTpl').onclick = () => download('words-template.json', JSON.stringify(TPL_W, null, 2));
+  $('jdTpl').onclick = () => download('dialogues-template.json', JSON.stringify(TPL_D, null, 2));
+  function jparse(text) {
+    const t = String(text || '').trim(); if (!t) throw new Error('খালি');
+    try { return JSON.parse(t); } catch (e) { throw new Error('JSON ঠিক নয়: ' + e.message); }
+  }
+  const list = (arr, cls) => arr.length ? '<ul style="margin:4px 0 8px 18px;font-size:14px" class="' + (cls || '') + '">' + arr.slice(0, 12).map((x) => '<li>' + esc(x) + '</li>').join('') + (arr.length > 12 ? '<li>…আরও ' + (arr.length - 12) + 'টি</li>' : '') + '</ul>' : '';
+
+  let jWords = null;
+  function wordsFromJson(j) {
+    const arr = Array.isArray(j) ? j : (j && Array.isArray(j.words) ? j.words : null);
+    if (!arr) throw new Error('শব্দের তালিকা পাওয়া যায়নি (দরকার: [ ... ] বা {"words":[ ... ]})');
+    const ok = [], errs = [], unknown = {};
+    arr.forEach((o, i) => {
+      if (!o || typeof o !== 'object' || Array.isArray(o)) { errs.push('#' + (i + 1) + ': শব্দের অবজেক্ট নয়'); return; }
+      const keys = Object.keys(o).filter((k) => k.charAt(0) !== '_');
+      if (!keys.length) return;                       // শুধু _help সারি
+      const row = {};
+      keys.forEach((k) => { const key = KEYMAP[k] || k; if (CC.KEYS.indexOf(key) < 0) unknown[k] = 1; else row[key] = o[k]; });
+      const n = CC.normalizeWord(row);
+      if (n.error) errs.push('#' + (i + 1) + ': ' + n.error + (o.bn ? ' (' + o.bn + ')' : '')); else ok.push(n.word);
+    });
+    return { ok, errs, unknown: Object.keys(unknown) };
+  }
+  $('jwCheck').onclick = () => {
+    jWords = null; $('jwAdd').disabled = true; $('jwOut').innerHTML = '';
+    try {
+      const r = wordsFromJson(jparse($('jwText').value));
+      const cur = curWords(), m = CC.upsert(cur.slice(), r.ok.slice());
+      const by = {}; r.ok.forEach((w) => { by[w.type] = (by[w.type] || 0) + 1; });
+      jWords = { merged: m, count: r.ok.length };
+      $('jwOut').innerHTML = '<p>ধরন অনুযায়ী: ' + Object.keys(by).map((t) => TYPE_BN[t] + ' ' + by[t]).join(', ') + '</p>' +
+        (r.unknown.length ? '<p class="ad-warn">অচেনা ঘর (বাদ যাবে): ' + r.unknown.map(esc).join(', ') + '</p>' : '') +
+        (r.errs.length ? '<p class="ad-warn">এই সারিগুলো বাদ যাবে:</p>' + list(r.errs, 'ad-warn') : '');
+      say('jwMsg', r.ok.length + 'টি শব্দ ঠিক আছে (নতুন ' + m.added + ', হালনাগাদ ' + m.updated + ')' + (r.errs.length ? '; বাদ ' + r.errs.length + 'টি' : '') + '।', r.errs.length > 0);
+      $('jwAdd').disabled = !r.ok.length;
+    } catch (e) { say('jwMsg', e.message, true); }
+  };
+  $('jwAdd').onclick = () => {
+    if (!jWords) return;
+    grid.setRows(jWords.merged.list);
+    document.querySelector('#tabs [data-t=words]').click();
+    say('wMsg', 'JSON থেকে ' + jWords.count + 'টি শব্দ গ্রিডে যোগ হয়েছে। দেখে "সংরক্ষণ ও প্রকাশ" চাপুন।');
+    jWords = null; $('jwAdd').disabled = true;
+  };
+
+  let jDlg = null;
+  function dialoguesFromJson(j, words) {
+    const arr = Array.isArray(j) ? j : (j && Array.isArray(j.dialogues) ? j.dialogues : (j && Array.isArray(j.lines) ? [j] : null));
+    if (!arr) throw new Error('সংলাপ পাওয়া যায়নি (দরকার: {"id","title","lines":[...]} বা তার তালিকা)');
+    const ids = new Set(words.map((w) => w.id)), out = [], errs = [];
+    arr.forEach((d, i) => {
+      const tag = '#' + (i + 1) + (d && d.id ? ' (' + d.id + ')' : '');
+      if (!d || typeof d !== 'object') { errs.push(tag + ': সংলাপের অবজেক্ট নয়'); return; }
+      const id = String(d.id || '').trim();
+      if (!/^[A-Za-z0-9_-]+$/.test(id)) { errs.push(tag + ': id শুধু ইংরেজি অক্ষর, সংখ্যা, - ও _ হতে পারে'); return; }
+      if (!Array.isArray(d.lines) || !d.lines.length) { errs.push(tag + ': lines খালি'); return; }
+      const lines = [], warns = []; let tot = 0, mat = 0; const un = {};
+      d.lines.forEach((ln, k) => {
+        if (!ln || typeof ln.ar !== 'string' || !ln.ar.trim()) { warns.push('লাইন ' + (k + 1) + ': ar নেই, বাদ'); return; }
+        const bnT = typeof ln.bn === 'string' ? ln.bn : '';
+        let toks;
+        if (Array.isArray(ln.tokens) && ln.tokens.length) {
+          toks = ln.tokens.filter((t) => t && typeof t.t === 'string' && t.t).map((t) => {
+            if (t.w && !ids.has(t.w)) { warns.push('লাইন ' + (k + 1) + ': "' + t.t + '" এর w="' + t.w + '" ডিকশনারিতে নেই, মিল বাদ'); return { t: t.t }; }
+            return t.w ? { t: t.t, w: t.w } : { t: t.t };
+          });
+        } else {
+          const text = (ln.speaker ? ln.speaker + ': ' : '') + ln.ar.trim() + ' | ' + (ln.speakerBn ? ln.speakerBn + ': ' : '') + bnT;
+          const pd = CC.parseDialogue(text, words);
+          if (!pd.lines.length) { warns.push('লাইন ' + (k + 1) + ': পড়া যায়নি'); return; }
+          toks = pd.lines[0].tokens;
+          pd.warnings.forEach((w) => warns.push('লাইন ' + (k + 1) + ': ' + w.msg));
+        }
+        toks.forEach((t) => { tot++; if (t.w) mat++; else un[CC.strip(t.t).replace(/[.,!?؟،:;]/g, '')] = t.t; });
+        lines.push({ speaker: ln.speaker || '', speakerBn: ln.speakerBn || '', ar: ln.ar.trim(), bn: bnT, tokens: toks });
+      });
+      if (!lines.length) { errs.push(tag + ': কোনো সঠিক লাইন নেই'); return; }
+      out.push({ d: { id, title: String(d.title || id), order: +d.order || 0, lines, v: d.v ? 1 : 0 }, warns, tot, mat, unmatched: Object.keys(un).map((k) => un[k]) });
+    });
+    return { out, errs };
+  }
+  $('jdCheck').onclick = async () => {
+    jDlg = null; $('jdSave').disabled = true; $('jdOut').innerHTML = '';
+    try {
+      const r = dialoguesFromJson(jparse($('jdText').value), curWords());
+      const exist = new Set(((await Content.load()).dialogues || []).map((x) => x.id));
+      jDlg = r.out.map((x) => x.d);
+      $('jdOut').innerHTML = r.out.map((x) => '<div class="sx-box" style="margin:8px 0"><b>' + esc(x.d.title) + '</b> <small>(' + esc(x.d.id) + ')</small>' + (exist.has(x.d.id) ? ' <span class="ad-warn">⚠ এই id-র আগের সংলাপ বদলে যাবে</span>' : '') +
+        '<br>' + x.d.lines.length + 'টি লাইন, ' + x.tot + 'টি শব্দের মধ্যে ' + x.mat + 'টি ডিকশনারির সঙ্গে মিলেছে।' +
+        (x.warns.length ? '<br><span class="ad-warn">দেখুন:</span>' + list(x.warns, 'ad-warn') : '') +
+        (x.unmatched.length ? '<br><span class="ad-warn">ডিকশনারিতে নেই (যোগ করুন, বা এভাবেই রাখুন):</span><div class="ad-chips ar">' + x.unmatched.slice(0, 60).map((u) => '<span>' + esc(u) + '</span>').join('') + '</div>' : '') + '</div>').join('') +
+        (r.errs.length ? '<p class="ad-warn">এগুলো বাদ যাবে:</p>' + list(r.errs, 'ad-warn') : '');
+      say('jdMsg', r.out.length + 'টি সংলাপ ঠিক আছে' + (r.errs.length ? '; বাদ ' + r.errs.length + 'টি' : '') + '।', r.errs.length > 0 || !r.out.length);
+      $('jdSave').disabled = !r.out.length;
+    } catch (e) { say('jdMsg', e.message, true); }
+  };
+  $('jdSave').onclick = async () => {
+    if (!jDlg) return;
+    try {
+      say('jdMsg', 'সংরক্ষণ হচ্ছে...');
+      for (const d of jDlg) await Content.saveDialogue(d);
+      drawDialogues(await Content.load(true));
+      say('jdMsg', jDlg.length + 'টি সংলাপ প্রকাশ হয়েছে।'); jDlg = null; $('jdSave').disabled = true;
+    } catch (e) { console.error(e); say('jdMsg', 'সংরক্ষণ হয়নি (অনুমতি বা নেট দেখুন)।', true); }
+  };
 
   // ---- জমা ----
   async function subs() {
