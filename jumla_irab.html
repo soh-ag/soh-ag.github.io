@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>জুমলা ই'রাব প্রেজেন্টেশন — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script src="font-scale.js"></script>
+  <style>
+    .jx-picker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+    .jx-picker button{background:#fff;color:var(--teal);border:1.5px solid var(--mint-b);border-radius:9px;min-width:40px;padding:5px 9px;font-weight:700;font-size:14px}
+    .jx-picker button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .jx-card{background:var(--card);border:1.5px solid var(--mint-b);border-radius:16px;padding:16px 14px}
+    .jx-card:fullscreen{background:var(--bg);overflow:auto;padding:24px 28px}
+    .jx-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+    .jx-head h2{margin:0;font-size:19px;color:var(--ink)}
+    .jx-meta{color:var(--teal);font-size:13px;font-weight:700;background:var(--mint);border:1px solid var(--mint-b);border-radius:999px;padding:2px 11px}
+    .jx-trans{color:var(--slate);font-size:15px;margin:6px 0 4px}
+    .jx-scroll{overflow-x:auto;padding:10px 2px 12px}
+    .jx-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(104px,1fr));min-width:calc(var(--n)*104px);justify-items:center;align-items:start}
+    .jx-grid .w{font-size:27px;font-weight:700;line-height:1.7;opacity:0;transform:translateY(12px);transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms),color .3s}
+    .jx-grid .w.on{opacity:1;transform:none}
+    .jx-grid .w.cur{color:var(--teal)}
+    .jx-grid .m{direction:ltr;font-size:15px;font-weight:700;text-align:center;opacity:0;transform:translateY(-6px);transition:all .45s ease}
+    .jx-grid .m.on{opacity:1;transform:none}
+    .jx-grid .arr{width:2px;height:26px;background:var(--c);position:relative;margin:4px 0 5px;transform:scaleY(0);transform-origin:top;transition:transform .35s ease .15s}
+    .jx-grid .arr::after{content:"";position:absolute;bottom:-3px;left:-4px;border:5px solid transparent;border-top:7px solid var(--c);border-bottom:0}
+    .jx-grid .arr.on{transform:scaleY(1)}
+    .jx-grid .t{align-self:stretch;width:calc(100% - 10px);min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 6px;border:2px solid;border-radius:13px;font-weight:700;color:var(--ink);opacity:0;transform:scale(.7);transition:all .45s cubic-bezier(.3,1.5,.5,1) .3s}
+    .jx-grid .t.cream{background:#FDF8F0;border-color:#D4B483}
+    .jx-grid .t.mint{background:#EEF6F5;border-color:#8AB6B0}
+    .jx-grid .t.on{opacity:1;transform:scale(1)}
+    .jx-grid .t.cur{box-shadow:0 0 0 4px rgba(15,118,110,.28);transform:scale(1.05)}
+    .jx-grid .sline{width:2px;background:var(--slate);transform:scaleY(0);transform-origin:top;transition:transform .5s ease .4s}
+    .jx-grid .sline.on{transform:scaleY(1)}
+    .jx-grid .brk{justify-self:stretch;margin:0 calc(100% / (var(--k) * 2));height:16px;border:2px solid var(--slate);border-top:none;transform:scaleX(0);transition:transform .5s ease}
+    .jx-grid .brk.on{transform:scaleX(1)}
+    .jx-grid .labc{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-8px);transition:all .45s ease .35s}
+    .jx-grid .labc.on{opacity:1;transform:none}
+    .jx-grid .labc .v{display:block;width:2px;height:14px;background:var(--slate)}
+    .jx-grid .lab{background:#fff;border:2px solid var(--teal);border-radius:13px;padding:8px 14px;font-size:22px;font-weight:700;color:var(--ink);text-align:center}
+    .jx-grid .lab.mut{border-color:var(--amber);color:#B45309;font-size:19px}
+    .jx-grid .labc.cur .lab{box-shadow:0 0 0 4px rgba(15,118,110,.25)}
+    .jx-grid .bus{position:relative;justify-self:stretch;height:26px;opacity:0;transition:opacity .5s ease}
+    .jx-grid .bus.on{opacity:1}
+    .jx-grid .bl{position:absolute;top:0;height:2px;background:var(--slate)}
+    .jx-grid .bd{position:absolute;top:0;left:50%;margin-left:-1px;width:2px;height:100%;background:var(--slate)}
+    .jx-grid .fin{justify-self:center;min-width:240px;background:#fff;border:2.5px solid var(--teal);border-radius:16px;padding:12px 26px;font-size:28px;font-weight:700;color:var(--ink);text-align:center;opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.3,1.5,.5,1) .2s}
+    .jx-grid .fin.on{opacity:1;transform:scale(1)}
+    .jx-grid .fin.cur{box-shadow:0 0 0 5px rgba(15,118,110,.25)}
+    .jx-why{margin-top:12px;background:var(--cream);border:1.5px solid var(--cream-b);border-radius:12px;padding:12px 16px;min-height:110px;animation:jxfade .4s ease}
+    @keyframes jxfade{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .jx-why-t{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+    .jx-why-t .ar{font-size:24px;color:var(--teal)}
+    .jx-why p{margin:4px 0;font-size:15px;line-height:1.65}
+    .jx-why .big{font-size:25px;font-weight:700;text-align:right;color:var(--ink)}
+    .jx-why .pt{color:var(--amber);font-weight:700}
+    .jx-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+    .jx-controls button{padding:7px 14px;font-size:14px}
+    .jx-controls select{font:inherit;font-size:14px;padding:6px 8px;border:1.5px solid var(--mint-b);border-radius:9px;background:#fff}
+    .jx-controls label{font-size:13.5px;color:var(--slate);display:inline-flex;gap:4px;align-items:center}
+    .jx-prog{margin-top:10px}
+    .jx-prog .bar{min-width:0}
+    .jx-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+    @media (max-width:600px){.jx-grid .w{font-size:23px}.jx-grid .fin{font-size:23px;min-width:200px}}
+  </style>
+</head>
+<body>
+  <div class="dlg-wrap">
+    <header class="dlg-hero">
+      <div>
+        <span class="dlg-badge">ই'রাব প্রেজেন্টেশন</span>
+        <h1>জুমলা ই'রাব — ২০ বাক্য</h1>
+        <p>প্রতিটি বাক্যে কোন শব্দ কোন টার্ম এবং কেন — ধাপে ধাপে অ্যানিমেশনে দেখো।</p>
+      </div>
+      <div class="dlg-hero-ar ar">الْجُمْلَةُ وَالْإِعْرَابُ</div>
+    </header>
+
+    <div class="jx-picker" id="picker"></div>
+
+    <section class="jx-card" id="card">
+      <div class="jx-head"><h2 id="jxTitle"></h2><span class="jx-meta" id="jxMeta"></span></div>
+      <div class="jx-trans" id="jxTrans"></div>
+      <div class="jx-scroll" dir="rtl" id="scroll"><div class="jx-grid" id="grid"></div></div>
+      <div class="jx-why" id="why"></div>
+      <div class="jx-prog"><div class="bar"><i id="pbar"></i></div></div>
+      <div class="jx-controls">
+        <button type="button" class="alt" id="bReset">⟲ শুরু থেকে</button>
+        <button type="button" class="alt" id="bPrev">← আগের ধাপ</button>
+        <button type="button" id="bPlay">▶ চালাও</button>
+        <button type="button" class="alt" id="bNext">পরের ধাপ →</button>
+        <button type="button" class="alt" id="bAll">সব দেখাও</button>
+        <select id="speed" aria-label="গতি">
+          <option value="3800">ধীর</option>
+          <option value="2600" selected>স্বাভাবিক</option>
+          <option value="1500">দ্রুত</option>
+        </select>
+        <label><input type="checkbox" id="auto"> অটো পরের বাক্যে যাও</label>
+        <button type="button" class="alt" id="bFull">⛶ ফুলস্ক্রিন</button>
+      </div>
+      <div class="jx-controls" style="margin-top:8px">
+        <button type="button" class="alt" id="sPrev">« আগের বাক্য</button>
+        <button type="button" class="alt" id="sNext">পরের বাক্য »</button>
+        <span class="hint">কিবোর্ড: ← → ধাপ</span>
+      </div>
+    </section>
+
+    <h2 class="sec-title" style="margin-top:22px">এই ২০ বাক্যে ব্যবহৃত টার্ম</h2>
+    <div class="jx-legend" id="legend"></div>
+
+    <div class="page-nav-bottom">
+      <a href="index.html" class="alt">← হোমপেজ</a>
+      <a href="quizzes.html">কুইজ বিভাগ →</a>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const BD = "০১২৩৪৫৬৭৮৯";
+  const bn = (x) => String(x).replace(/[0-9]/g, (d) => BD[d]);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---- টার্ম ----
+  const MA = "فِعْلٌ مَاضٍ", MU = "فِعْلٌ مُضَارِعٌ", FA = "فَاعِلٌ", MF = "مَفْعُولٌ بِهِ",
+        HJ = "حَرْفُ جَرٍّ", MJ = "مَجْرُورٌ", SF = "صِفَةٌ", MW = "مَوْصُوفٌ",
+        MD = "مُضَافٌ", MI = "مُضَافٌ إِلَيْهِ", MB = "مُبْتَدَأٌ", KH = "خَبَرٌ",
+        MUT = "مُتَعَلِّقٌ بِالْفِعْلِ", JF = "جُمْلَةٌ فِعْلِيَّةٌ", JI = "جُمْلَةٌ اسْمِيَّةٌ";
+  const TB = {};
+  TB[MA] = "ফি'ল মাদি"; TB[MU] = "ফি'ল মুদারে"; TB[FA] = "ফা'ইল"; TB[MF] = "মাফ'উল";
+  TB[HJ] = "হরফে জার"; TB[MJ] = "মাজরুর"; TB[SF] = "সিফা"; TB[MW] = "মাওসুফ";
+  TB[MD] = "মুযাফ"; TB[MI] = "মুযাফ ইলাইহি"; TB[MB] = "মুবতাদা"; TB[KH] = "খবর";
+  TB[MUT] = "মুতা'আল্লিক বিল-ফি'ল"; TB[JF] = "জুমলা ফি'লিইয়্যাহ"; TB[JI] = "জুমলা ইসমিইয়্যাহ";
+  const AMBER = [MF, MJ, MI, SF, KH];
+  const c = (...p) => p.join(" وَ");
+  const colorOf = (term) => (AMBER.some((k) => term.split(" وَ").includes(k)) ? "#D97706" : "#0F766E");
+
+  // ---- ২০টি বাক্য (টোকেন: আরবি, বাংলা অর্থ, টার্ম) — ডান থেকে বামে ----
+  const S = [
+    { t: "i", tr: "শিশুর কাপড়টি নতুন।",
+      k: [["ثَوْبُ","কাপড়",c(MB,MD)],["الطِّفْلِ","শিশু",MI],["جَدِيدٌ","নতুন",KH]],
+      g: [[0,1,MB],[2,2,null]] },
+    { t: "i", tr: "বাড়ির রান্নাঘরটি প্রশস্ত।",
+      k: [["مَطْبَخُ","রান্নাঘর",c(MB,MD)],["الْبَيْتِ","বাড়ি",MI],["وَاسِعٌ","প্রশস্ত",KH]],
+      g: [[0,1,MB],[2,2,null]] },
+    { t: "i", tr: "দানশীল লোকটি মসজিদে (আছেন)।",
+      k: [["الرَّجُلُ","লোক",c(MB,MW)],["الْكَرِيمُ","দানশীল",SF],["فِي","মধ্যে / এ",HJ],["الْمَسْجِدِ","মসজিদ",MJ]],
+      g: [[0,1,MB],[2,3,KH]] },
+    { t: "i", tr: "ছেলেটির বোন একজন পরিশ্রমী ছাত্রী।",
+      k: [["أُخْتُ","বোন",c(MB,MD)],["الْوَلَدِ","ছেলে",MI],["طَالِبَةٌ","ছাত্রী",c(KH,MW)],["مُجْتَهِدَةٌ","পরিশ্রমী",SF]],
+      g: [[0,1,MB],[2,3,KH]] },
+    { t: "i", tr: "ছাত্রের বই বড় ব্যাগে (আছে)।",
+      k: [["كِتَابُ","বই",c(MB,MD)],["الطَّالِبِ","ছাত্র",MI],["فِي","মধ্যে / এ",HJ],["الْحَقِيبَةِ","ব্যাগ",c(MJ,MW)],["الْكَبِيرَةِ","বড়",SF]],
+      g: [[0,1,MB],[2,4,KH]] },
+    { t: "i", tr: "মায়ের ঘরটি পুরোনো বাড়িতে (আছে)।",
+      k: [["غُرْفَةُ","ঘর",c(MB,MD)],["الْأُمِّ","মা",MI],["فِي","মধ্যে / এ",HJ],["الْبَيْتِ","বাড়ি",c(MJ,MW)],["الْقَدِيمِ","পুরোনো",SF]],
+      g: [[0,1,MB],[2,4,KH]] },
+    { t: "f", tr: "মা ছোট ঘরের দরজা খোলেন।",
+      k: [["تَفْتَحُ","খোলেন",MU],["الْأُمُّ","মা",FA],["بَابَ","দরজা",c(MF,MD)],["الْغُرْفَةِ","ঘর",c(MI,MW)],["الصَّغِيرَةِ","ছোট",SF]],
+      g: [[0,0,null],[1,1,null],[2,4,MF]] },
+    { t: "f", tr: "বাড়ির মালিক দরজা খুলল।",
+      k: [["فَتَحَ","খুলল",MA],["صَاحِبُ","মালিক",c(FA,MD)],["الْبَيْتِ","বাড়ি",MI],["الْبَابَ","দরজা",MF]],
+      g: [[0,0,null],[1,2,FA],[3,3,null]] },
+    { t: "f", tr: "আহমাদ রান্নাঘরে প্লেটগুলো ধুচ্ছে।",
+      k: [["يَغْسِلُ","ধুচ্ছে",MU],["أَحْمَدُ","আহমাদ",FA],["الْأَطْبَاقَ","প্লেটগুলো",MF],["فِي","মধ্যে / এ",HJ],["الْمَطْبَخِ","রান্নাঘর",MJ]],
+      g: [[0,0,null],[1,1,null],[2,2,null],[3,4,MUT]] },
+    { t: "f", tr: "ভাই বড় তাকের ওপর বইগুলো রাখল।",
+      k: [["وَضَعَ","রাখল",MA],["الْأَخُ","ভাই",FA],["الْكُتُبَ","বইগুলো",MF],["عَلَى","ওপর",HJ],["الرَّفِّ","তাক",c(MJ,MW)],["الْكَبِيرِ","বড়",SF]],
+      g: [[0,0,null],[1,1,null],[2,2,null],[3,5,MUT]] },
+    { t: "f", tr: "দানশীল বাবা বড় মসজিদে গেলেন।",
+      k: [["ذَهَبَ","গেলেন",MA],["الْأَبُ","বাবা",c(FA,MW)],["الْكَرِيمُ","দানশীল",SF],["إِلَى","দিকে / এ",HJ],["الْمَسْجِدِ","মসজিদ",c(MJ,MW)],["الْكَبِيرِ","বড়",SF]],
+      g: [[0,0,null],[1,2,FA],[3,5,MUT]] },
+    { t: "f", tr: "মেয়েটি বাগানে বল দিয়ে খেলছে।",
+      k: [["تَلْعَبُ","খেলছে",MU],["الْبِنْتُ","মেয়ে",FA],["بِ","দিয়ে",HJ],["الْكُرَةِ","বল",MJ],["فِي","মধ্যে / এ",HJ],["الْحَدِيقَةِ","বাগান",MJ]],
+      g: [[0,0,null],[1,1,null],[2,3,MUT],[4,5,MUT]] },
+    { t: "f", tr: "শিশুটি বোতল থেকে ঠান্ডা পানি পান করে।",
+      k: [["يَشْرَبُ","পান করে",MU],["الطِّفْلُ","শিশু",FA],["الْمَاءَ","পানি",c(MF,MW)],["الْبَارِدَ","ঠান্ডা",SF],["مِنَ","থেকে",HJ],["الزُّجَاجَةِ","বোতল",MJ]],
+      g: [[0,0,null],[1,1,null],[2,3,MF],[4,5,MUT]] },
+    { t: "f", tr: "ভাই ফ্রিজ থেকে পানির বোতল আনছে।",
+      k: [["يُحْضِرُ","আনছে",MU],["الْأَخُ","ভাই",FA],["زُجَاجَةَ","বোতল",c(MF,MD)],["الْمَاءِ","পানি",MI],["مِنَ","থেকে",HJ],["الثَّلَّاجَةِ","ফ্রিজ",MJ]],
+      g: [[0,0,null],[1,1,null],[2,3,MF],[4,5,MUT]] },
+    { t: "f", tr: "প্রতিবেশী প্রবল বাতাসের শব্দ শুনল।",
+      k: [["سَمِعَ","শুনল",MA],["الْجَارُ","প্রতিবেশী",FA],["صَوْتَ","শব্দ",c(MF,MD)],["الرِّيحِ","বাতাস",c(MI,MW)],["الْقَوِيَّةِ","প্রবল",SF]],
+      g: [[0,0,null],[1,1,null],[2,4,MF]] },
+    { t: "f", tr: "ছোট ছেলেটি বাগানে প্রতিবেশীকে সাহায্য করল।",
+      k: [["سَاعَدَ","সাহায্য করল",MA],["الْوَلَدُ","ছেলে",c(FA,MW)],["الصَّغِيرُ","ছোট",SF],["الْجَارَ","প্রতিবেশী",MF],["فِي","মধ্যে / এ",HJ],["الْحَدِيقَةِ","বাগান",MJ]],
+      g: [[0,0,null],[1,2,FA],[3,3,null],[4,5,MUT]] },
+    { t: "f", tr: "ছেলেটি বসার ঘরে শিক্ষকের বই পড়ছে।",
+      k: [["يَقْرَأُ","পড়ছে",MU],["الْوَلَدُ","ছেলে",FA],["كِتَابَ","বই",c(MF,MD)],["الْمُعَلِّمِ","শিক্ষক",MI],["فِي","মধ্যে / এ",HJ],["غُرْفَةِ","ঘর",c(MJ,MD)],["الْجُلُوسِ","বসা",MI]],
+      g: [[0,0,null],[1,1,null],[2,3,MF],[4,6,MUT]] },
+    { t: "f", tr: "অতিথি প্রতিবেশীর বাড়িতে সুস্বাদু খাবার খেল।",
+      k: [["أَكَلَ","খেল",MA],["الضَّيْفُ","অতিথি",FA],["طَعَامًا","খাবার",c(MF,MW)],["لَذِيذًا","সুস্বাদু",SF],["فِي","মধ্যে / এ",HJ],["بَيْتِ","বাড়ি",c(MJ,MD)],["الْجَارِ","প্রতিবেশী",MI]],
+      g: [[0,0,null],[1,1,null],[2,3,MF],[4,6,MUT]] },
+    { t: "f", tr: "পরিশ্রমী ছাত্রটি নতুন খাতায় আজকের পাঠ লিখল।",
+      k: [["كَتَبَ","লিখল",MA],["الطَّالِبُ","ছাত্র",c(FA,MW)],["الْمُجْتَهِدُ","পরিশ্রমী",SF],["دَرْسَ","পাঠ",c(MF,MD)],["الْيَوْمِ","আজ",MI],["فِي","মধ্যে / এ",HJ],["الدَّفْتَرِ","খাতা",c(MJ,MW)],["الْجَدِيدِ","নতুন",SF]],
+      g: [[0,0,null],[1,2,FA],[3,4,MF],[5,7,MUT]] },
+    { t: "f", tr: "দানশীল শিক্ষক বোর্ডে একটি সুন্দর বাক্য লিখছেন।",
+      k: [["يَكْتُبُ","লিখছেন",MU],["الْمُعَلِّمُ","শিক্ষক",c(FA,MW)],["الْكَرِيمُ","দানশীল",SF],["جُمْلَةً","বাক্য",c(MF,MW)],["جَمِيلَةً","সুন্দর",SF],["عَلَى","ওপর",HJ],["السَّبُّورَةِ","বোর্ড",MJ]],
+      g: [[0,0,null],[1,2,FA],[3,4,MF],[5,6,MUT]] }
+  ];
+
+  const sentenceText = (s) => s.k.map((x) => x[0]).reduce((a, w, i) => a + (s.k[i - 1] && s.k[i - 1][0] === "بِ" ? "" : " ") + w, "").trim();
+
+  // ---- বিশ্লেষণ: কোন শব্দ কার সাথে সম্পর্কিত ----
+  function analyze(s) {
+    const T = s.k;
+    const P = T.map((t) => t[2].split(" وَ"));
+    const I = T.map(() => ({}));
+    const verb = P.findIndex((p) => p.includes(MA) || p.includes(MU));
+    const mb = P.findIndex((p) => p.includes(MB));
+    const sM = [], sD = [], sJ = [];
+    P.forEach((p, i) => {
+      if (p.includes(SF)) { const m = sM.pop(); I[i].m = m; if (m != null) I[m].s = i; }
+      if (p.includes(MI)) { const d = sD.pop(); I[i].d = d; if (d != null) I[d].i = i; }
+      if (p.includes(MJ)) { I[i].h = sJ.pop(); }
+      if (p.includes(MW)) sM.push(i);
+      if (p.includes(MD)) sD.push(i);
+      if (p.includes(HJ)) sJ.push(i);
+    });
+    return { P, I, verb, mb };
+  }
+
+  function reasonOf(s, A, i, part) {
+    const T = s.k, w = (j) => `<span class="ar">${esc(T[j][0])}</span>`, I = A.I[i];
+    switch (part) {
+      case MA: return `অতীতে কাজটি সম্পন্ন হয়েছে বোঝাচ্ছে, তাই ফি'ল মাদি। বাক্য ফি'ল দিয়ে শুরু হয়েছে — এজন্য পুরো বাক্য জুমলা ফি'লিইয়্যাহ।`;
+      case MU: return `শুরুতে মুদারের হরফ আছে এবং বর্তমান/চলমান কাজ বোঝাচ্ছে, তাই ফি'ল মুদারে। বাক্য ফি'ল দিয়ে শুরু — তাই জুমলা ফি'লিইয়্যাহ।`;
+      case FA: return `${w(A.verb)} কাজটি যে করেছে/করছে সে-ই ফা'ইল। ফি'লের পরে এসেছে এবং পেশযুক্ত (মারফু')।`;
+      case MF: return `${w(A.verb)} কাজটি যার ওপর পড়েছে সেটাই মাফ'উল। এটি যবরযুক্ত (মানসুব)।`;
+      case HJ: return `এটি একটি হরফে জার — এর কাজ হলো পরের ইসমকে জের দেওয়া।`;
+      case MJ: return I.h != null ? `হরফে জার ${w(I.h)}-এর পরে এসেছে এবং জেরযুক্ত, তাই মাজরুর।` : `হরফে জারের পরে এসে জের পেয়েছে, তাই মাজরুর।`;
+      case SF: return I.m != null ? `${w(I.m)}-এর গুণ বর্ণনা করছে। মাওসুফের সাথে ই'রাব, ال/তানবীন ও লিঙ্গ মিলেছে — তাই সিফা।` : `আগের শব্দের গুণ বর্ণনা করছে, তাই সিফা।`;
+      case MW: return I.s != null ? `পরের শব্দ ${w(I.s)} এর গুণ বর্ণনা করছে; যার গুণ বলা হয় সে মাওসুফ।` : `এর গুণ পরে বর্ণনা করা হয়েছে, তাই মাওসুফ।`;
+      case MD: return I.i != null ? `পরের শব্দ ${w(I.i)}-এর সাথে সম্বন্ধ (মালিকানা/সম্পর্ক) তৈরি করেছে। মুযাফের শুরুতে ال ও শেষে তানবীন থাকে না।` : `পরের ইসমের সাথে সম্বন্ধ তৈরি করেছে; ال ও তানবীন নেই।`;
+      case MI: return I.d != null ? `${w(I.d)}-এর সাথে সম্বন্ধযুক্ত শব্দ। মুযাফ ইলাইহি সবসময় জেরযুক্ত হয়।` : `মুযাফের সাথে সম্বন্ধযুক্ত, তাই জেরযুক্ত মুযাফ ইলাইহি।`;
+      case MB: return `বাক্যটি ইসম দিয়ে শুরু হয়েছে; যার সম্পর্কে কিছু বলা হচ্ছে সেটাই মুবতাদা। এটি পেশযুক্ত (মারফু')।`;
+      case KH: return `মুবতাদা ${w(A.mb)} সম্পর্কে যে তথ্য/বিবরণ দেওয়া হচ্ছে সেটাই খবর। এটি পেশযুক্ত (মারফু')।`;
+    }
+    return "";
+  }
+
+  function groupReason(label, words) {
+    const ph = `<span class="ar">${esc(words)}</span>`;
+    switch (label) {
+      case FA: return `${ph} — ফা'ইলের সাথে তার সিফা/মুযাফ ইলাইহি মিলে একটি পূর্ণ অংশ। এই পুরো অংশই কাজটির কর্তা, তাই গোটা অংশটির নাম ফা'ইল।`;
+      case MF: return `${ph} — মাফ'উলের সাথে তার সিফা/মুযাফ ইলাইহি মিলে একটি পূর্ণ অংশ। কাজটি এই পুরো অংশের ওপর পড়েছে।`;
+      case MUT: return `${ph} — হরফে জার + মাজরুর (ও তার সাথের অংশ) মিলে ফি'লের সাথে যুক্ত; কাজটি কোথায়/কিসের দ্বারা/কোথা থেকে ঘটছে তা জানাচ্ছে।`;
+      case MB: return `${ph} — মুবতাদা ও তার মুযাফ ইলাইহি/সিফা মিলে একটি অংশ; এই পুরো অংশ সম্পর্কেই খবর দেওয়া হচ্ছে।`;
+      case KH: return `${ph} — মুবতাদা সম্পর্কে যা বলা হয়েছে তার পুরো অংশ (হরফে জার + মাজরুর বা সিফাসহ খবর)।`;
+    }
+    return "";
+  }
+
+  // ---- স্টেট ----
+  const grid = document.getElementById("grid"), why = document.getElementById("why");
+  let cur = 0, step = 0, total = 0, N = 0, G = 0, A = null, timer = null, playing = false;
+
+  function termSet(s) {
+    const set = new Set();
+    s.k.forEach((t) => t[2].split(" وَ").forEach((p) => set.add(p)));
+    s.g.forEach((g) => g[2] && set.add(g[2]));
+    set.add(s.t === "i" ? JI : JF);
+    return set;
+  }
+  const tsize = (t) => { const L = t.replace(/ /g, "").length; return L <= 9 ? 22 : L <= 15 ? 19 : L <= 22 ? 16 : 14; };
+
+  function build() {
+    const s = S[cur]; A = analyze(s); const T = s.k; N = T.length;
+    const jumla = s.t === "i" ? JI : JF;
+    document.getElementById("jxTitle").innerHTML = `${bn(cur + 1)}. ${s.t === "i" ? "জুমলা ইসমিইয়্যাহ" : "জুমলা ফি’লিইয়্যাহ"}`;
+    document.getElementById("jxMeta").textContent = `ব্যবহৃত টার্ম: ${bn(termSet(s).size)}টি`;
+    document.getElementById("jxTrans").textContent = "অনুবাদ: " + s.tr;
+    grid.style.setProperty("--n", N);
+
+    let h = "";
+    T.forEach((t, i) => {
+      const col = colorOf(t[2]);
+      h += `<div class="w ar" style="grid-row:1;grid-column:${i + 1};--d:${i * 90}ms" data-th="0" data-tok="${i}">${esc(t[0])}</div>`;
+      h += `<div class="m" style="grid-row:2;grid-column:${i + 1};color:${col}" data-th="${i + 1}" data-tok="${i}">${esc(t[1])}</div>`;
+      h += `<div class="arr" style="grid-row:3;grid-column:${i + 1};--c:${col}" data-th="${i + 1}" data-tok="${i}"></div>`;
+      h += `<div class="t ar ${i % 2 ? "mint" : "cream"}" style="grid-row:4;grid-column:${i + 1};font-size:${tsize(t[2])}px" data-th="${i + 1}" data-tok="${i}">${esc(t[2])}</div>`;
+    });
+    G = 0;
+    const cs = [0.5];
+    s.g.forEach(([a, b, lab]) => {
+      cs.push(((a + b + 1) / 2) / N);
+      if (!lab || a === b) {
+        h += `<div class="sline" style="grid-row:5/span 2;grid-column:${a + 1};align-self:stretch" data-th="${a + 1}"></div>`;
+      } else {
+        const span = b - a + 1, th = N + 1 + G;
+        h += `<div class="brk" style="grid-row:5;grid-column:${a + 1}/span ${span};--k:${span}" data-th="${th}" data-grp="${G}"></div>`;
+        h += `<div class="labc" style="grid-row:6;grid-column:${a + 1}/span ${span}" data-th="${th}" data-grp="${G}"><i class="v"></i><div class="lab ar ${lab === MUT ? "mut" : ""}">${esc(lab)}</div><i class="v"></i></div>`;
+        G++;
+      }
+    });
+    total = N + G + 1;
+    const mn = Math.min(...cs), mx = Math.max(...cs);
+    h += `<div class="bus" style="grid-row:7;grid-column:1/-1" data-th="${total}"><i class="bl" style="right:${mn * 100}%;left:${(1 - mx) * 100}%"></i><i class="bd"></i></div>`;
+    h += `<div class="fin ar" style="grid-row:8;grid-column:1/-1" data-th="${total}" data-fin="1">${jumla}</div>`;
+    grid.innerHTML = h;
+    void grid.offsetWidth;
+    document.querySelectorAll("#picker button").forEach((b, i) => b.classList.toggle("on", i === cur));
+    history.replaceState(null, "", "#" + (cur + 1));
+  }
+
+  function whyHtml() {
+    const s = S[cur], T = s.k;
+    if (step === 0) {
+      return `<div class="jx-why-t">ধাপ ০ — আগে বাক্যটি পড়ো</div><p class="big ar">${esc(sentenceText(s))}</p><p>অর্থ: ${esc(s.tr)}</p><p class="hint">▶ চালাও বা «পরের ধাপ» চাপলে প্রতিটি শব্দের টার্ম ও কারণ আসবে।</p>`;
+    }
+    if (step <= N) {
+      const i = step - 1, t = T[i], parts = A.P[i];
+      const title = parts.map((p) => `${TB[p]}`).join(" + ");
+      const items = parts.map((p) => `<p><span class="pt">${TB[p]}</span> (<span class="ar">${p}</span>): ${reasonOf(s, A, i, p)}</p>`).join("");
+      return `<div class="jx-why-t">শব্দ ${bn(step)}/${bn(N)}: <span class="ar">${esc(t[0])}</span> (${esc(t[1])}) ⟶ <b>${title}</b></div>${items}`;
+    }
+    if (step < total) {
+      const gs = s.g.filter((g) => g[2] && g[0] !== g[1])[step - N - 1];
+      const words = T.slice(gs[0], gs[1] + 1).map((x) => x[0]).join(" ").replace("بِ ", "بِ");
+      return `<div class="jx-why-t">অংশ: <span class="ar">${esc(gs[2])}</span> (${TB[gs[2]]})</div><p>${groupReason(gs[2], words)}</p>`;
+    }
+    const fiy = s.t === "f";
+    return `<div class="jx-why-t">বাক্যের ধরন: <span class="ar">${fiy ? JF : JI}</span> (${TB[fiy ? JF : JI]})</div><p>${fiy
+      ? `বাক্যটি ফি'ল <span class="ar">${esc(T[A.verb][0])}</span> দিয়ে শুরু হয়েছে এবং এতে ফা'ইল আছে — তাই এটি জুমলা ফি'লিইয়্যাহ।`
+      : `বাক্যটি ইসম (মুবতাদা) <span class="ar">${esc(T[A.mb][0])}</span> দিয়ে শুরু হয়েছে এবং খবর দিয়ে পূর্ণ হয়েছে — তাই এটি জুমলা ইসমিইয়্যাহ।`}</p><p>অনুবাদ: ${esc(s.tr)}</p>`;
+  }
+
+  function apply(animateWhy = true) {
+    grid.querySelectorAll("[data-th]").forEach((e) => e.classList.toggle("on", +e.dataset.th <= step));
+    grid.querySelectorAll(".cur").forEach((e) => e.classList.remove("cur"));
+    if (step >= 1 && step <= N) grid.querySelectorAll(`[data-tok="${step - 1}"]`).forEach((e) => e.classList.add("cur"));
+    else if (step > N && step < total) grid.querySelectorAll(`[data-grp="${step - N - 1}"]`).forEach((e) => e.classList.add("cur"));
+    else if (step === total) grid.querySelectorAll("[data-fin]").forEach((e) => e.classList.add("cur"));
+    why.innerHTML = whyHtml();
+    if (animateWhy) { why.style.animation = "none"; void why.offsetWidth; why.style.animation = ""; }
+    document.getElementById("pbar").style.width = (step / total) * 100 + "%";
+    document.getElementById("bPrev").disabled = step === 0;
+    document.getElementById("bNext").disabled = step === total;
+    document.getElementById("sPrev").disabled = cur === 0;
+    document.getElementById("sNext").disabled = cur === S.length - 1;
+    // কারেন্ট কলাম দেখা যায় এমন জায়গায় স্ক্রল
+    const el = grid.querySelector(".cur");
+    if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {} }
+  }
+
+  function go(i) {
+    cur = Math.max(0, Math.min(S.length - 1, i)); step = 0;
+    build(); apply();
+    document.getElementById("scroll").scrollLeft = 0;
+  }
+  const setStep = (v) => { step = Math.max(0, Math.min(total, v)); apply(); };
+
+  function pause() { clearInterval(timer); timer = null; playing = false; document.getElementById("bPlay").textContent = "▶ চালাও"; }
+  function tick() {
+    if (step < total) { setStep(step + 1); return; }
+    if (document.getElementById("auto").checked && cur < S.length - 1) go(cur + 1);
+    else pause();
+  }
+  function play() {
+    if (playing) return;
+    if (step >= total) setStep(0);
+    playing = true; document.getElementById("bPlay").textContent = "⏸ থামাও";
+    timer = setInterval(tick, +document.getElementById("speed").value);
+    if (step === 0) setStep(1);
+  }
+
+  // ---- ইভেন্ট ----
+  document.getElementById("bPlay").onclick = () => (playing ? pause() : play());
+  document.getElementById("bNext").onclick = () => { pause(); setStep(step + 1); };
+  document.getElementById("bPrev").onclick = () => { pause(); setStep(step - 1); };
+  document.getElementById("bReset").onclick = () => { pause(); setStep(0); };
+  document.getElementById("bAll").onclick = () => { pause(); setStep(total); };
+  document.getElementById("sNext").onclick = () => { const p = playing; go(cur + 1); if (p) { /* চলতে থাকবে */ } };
+  document.getElementById("sPrev").onclick = () => { go(cur - 1); };
+  document.getElementById("speed").onchange = () => { if (playing) { clearInterval(timer); timer = setInterval(tick, +document.getElementById("speed").value); } };
+  document.getElementById("bFull").onclick = () => {
+    const card = document.getElementById("card");
+    try { if (document.fullscreenElement) document.exitFullscreen(); else card.requestFullscreen(); } catch (e) {}
+  };
+  document.addEventListener("keydown", (e) => {
+    if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ""))) return;
+    if (e.key === "ArrowRight") { pause(); setStep(step + 1); }
+    if (e.key === "ArrowLeft") { pause(); setStep(step - 1); }
+  });
+
+  // ---- পিকার ও লেজেন্ড ----
+  const picker = document.getElementById("picker");
+  picker.innerHTML = S.map((s, i) => `<button type="button" title="${esc(s.tr)}">${bn(i + 1)}</button>`).join("");
+  picker.querySelectorAll("button").forEach((b, i) => (b.onclick = () => { pause(); go(i); }));
+
+  const counts = new Map();
+  S.forEach((s) => {
+    const used = new Set();
+    s.k.forEach((t) => t[2].split(" وَ").forEach((p) => used.add(p)));
+    s.g.forEach((g) => g[2] && used.add(g[2]));
+    used.add(s.t === "i" ? JI : JF);
+    used.forEach((p) => counts.set(p, (counts.get(p) || 0) + 1));
+  });
+  document.getElementById("legend").innerHTML = [MA, MU, FA, MF, HJ, MJ, SF, MW, MD, MI, MB, KH, MUT, JF, JI]
+    .map((p) => `<span class="cast-chip"><b class="ar">${p}</b> ${TB[p]} — ${bn(counts.get(p) || 0)}টি বাক্যে</span>`).join("");
+
+  const start = parseInt((location.hash || "").slice(1), 10);
+  go(start >= 1 && start <= S.length ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
