@@ -12,19 +12,26 @@
   <script src="nav.js"></script>
   <script src="font-scale.js"></script>
   <style>
-    .jx-picker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+    .jx-picker{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
     .jx-picker button{background:#fff;color:var(--teal);border:1.5px solid var(--mint-b);border-radius:9px;min-width:40px;padding:5px 9px;font-weight:700;font-size:14px}
     .jx-picker button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-    .jx-card{background:var(--card);border:1.5px solid var(--mint-b);border-radius:16px;padding:16px 14px}
+    .jx-card{background:var(--card);border:1.5px solid var(--mint-b);border-radius:16px;padding:14px 14px 16px}
     .jx-card:fullscreen{background:var(--bg);overflow:auto;padding:24px 28px}
-    .jx-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
-    .jx-head h2{margin:0;font-size:19px;color:var(--ink)}
-    .jx-meta{color:var(--teal);font-size:13px;font-weight:700;background:var(--mint);border:1px solid var(--mint-b);border-radius:999px;padding:2px 11px}
-    .jx-trans{color:var(--slate);font-size:15px;margin:6px 0 4px}
+    .jx-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:2px}
+    .jx-cnt{color:var(--slate);font-size:13px;font-weight:700}
+    .jx-tg{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;user-select:none}
+    .jx-tg input{display:none}
+    .jx-tg i{width:40px;height:23px;border-radius:99px;background:#cbd5e1;position:relative;transition:background .2s;flex:none}
+    .jx-tg i::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .2s}
+    .jx-tg input:checked+i{background:var(--teal)}
+    .jx-tg input:checked+i::after{left:20px}
+    .jx-card:not(.bn-on) .m,.jx-card:not(.bn-on) .bnl{display:none}
     .jx-scroll{overflow-x:auto;padding:10px 2px 12px}
     .jx-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(104px,1fr));min-width:calc(var(--n)*104px);justify-items:center;align-items:start}
-    .jx-grid .w{font-size:27px;font-weight:700;line-height:1.7;opacity:0;transform:translateY(12px);transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms),color .3s}
-    .jx-grid .w.on{opacity:1;transform:none}
+    .jx-grid [data-th]:not(.on){pointer-events:none}
+    .jx-grid .w.on,.jx-grid .m.on,.jx-grid .t.on,.jx-grid .labc.on,.jx-grid .fin.on{cursor:pointer}
+    .jx-grid .w{font-size:27px;font-weight:700;line-height:1.7;opacity:0;transition:opacity .4s ease,color .3s}
+    .jx-grid .w.on{opacity:1}
     .jx-grid .w.cur{color:var(--teal)}
     .jx-grid .m{direction:ltr;font-size:15px;font-weight:700;text-align:center;opacity:0;transform:translateY(-6px);transition:all .45s ease}
     .jx-grid .m.on{opacity:1;transform:none}
@@ -53,12 +60,13 @@
     .jx-grid .fin{justify-self:center;min-width:240px;background:#fff;border:2.5px solid var(--teal);border-radius:16px;padding:12px 26px;font-size:28px;font-weight:700;color:var(--ink);text-align:center;opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.3,1.5,.5,1) .2s}
     .jx-grid .fin.on{opacity:1;transform:scale(1)}
     .jx-grid .fin.cur{box-shadow:0 0 0 5px rgba(15,118,110,.25)}
-    .jx-why{margin-top:12px;background:var(--cream);border:1.5px solid var(--cream-b);border-radius:12px;padding:12px 16px;min-height:110px;animation:jxfade .4s ease}
+    .jx-why{margin-top:12px;background:var(--cream);border:1.5px solid var(--cream-b);border-radius:12px;padding:12px 16px;min-height:120px;animation:jxfade .4s ease;cursor:pointer}
     @keyframes jxfade{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
     .jx-why-t{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
     .jx-why-t .ar{font-size:24px;color:var(--teal)}
     .jx-why p{margin:4px 0;font-size:15px;line-height:1.65}
-    .jx-why .big{font-size:25px;font-weight:700;text-align:right;color:var(--ink)}
+    .jx-why .big{font-size:26px;font-weight:700;text-align:center;color:var(--ink);line-height:1.9}
+    .jx-why .sw{display:inline-block}
     .jx-why .pt{color:var(--amber);font-weight:700}
     .jx-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
     .jx-controls button{padding:7px 14px;font-size:14px}
@@ -66,8 +74,9 @@
     .jx-controls label{font-size:13.5px;color:var(--slate);display:inline-flex;gap:4px;align-items:center}
     .jx-prog{margin-top:10px}
     .jx-prog .bar{min-width:0}
-    .jx-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-    @media (max-width:600px){.jx-grid .w{font-size:23px}.jx-grid .fin{font-size:23px;min-width:200px}}
+    .jx-touchhint{display:none;text-align:center;margin-top:8px}
+    @media (pointer:coarse){.jx-controls{display:none}.jx-touchhint{display:block}}
+    @media (max-width:600px){.jx-grid .w{font-size:23px}.jx-grid .fin{font-size:23px;min-width:200px}.jx-why .big{font-size:23px}}
   </style>
 </head>
 <body>
@@ -81,14 +90,15 @@
       <div class="dlg-hero-ar ar">الْجُمْلَةُ وَالْإِعْرَابُ</div>
     </header>
 
-    <div class="jx-picker" id="picker"></div>
-
     <section class="jx-card" id="card">
-      <div class="jx-head"><h2 id="jxTitle"></h2><span class="jx-meta" id="jxMeta"></span></div>
-      <div class="jx-trans" id="jxTrans"></div>
+      <div class="jx-top">
+        <label class="jx-tg"><input type="checkbox" id="bnTog"><i></i><span>বাংলা অর্থ</span></label>
+        <span class="jx-cnt" id="jxCnt"></span>
+      </div>
       <div class="jx-scroll" dir="rtl" id="scroll"><div class="jx-grid" id="grid"></div></div>
       <div class="jx-why" id="why"></div>
       <div class="jx-prog"><div class="bar"><i id="pbar"></i></div></div>
+      <div class="jx-touchhint hint">বাঁয়ে সোয়াইপ বা ট্যাপ = পরের ধাপ • ডানে সোয়াইপ = আগের ধাপ • শব্দ/টার্মে ট্যাপ = বিস্তারিত</div>
       <div class="jx-controls">
         <button type="button" class="alt" id="bReset">⟲ শুরু থেকে</button>
         <button type="button" class="alt" id="bPrev">← আগের ধাপ</button>
@@ -106,12 +116,11 @@
       <div class="jx-controls" style="margin-top:8px">
         <button type="button" class="alt" id="sPrev">« আগের বাক্য</button>
         <button type="button" class="alt" id="sNext">পরের বাক্য »</button>
-        <span class="hint">কিবোর্ড: ← → ধাপ</span>
+        <span class="hint">কিবোর্ড ← → • শব্দ/টার্মে ক্লিক = বিস্তারিত</span>
       </div>
     </section>
 
-    <h2 class="sec-title" style="margin-top:22px">এই ২০ বাক্যে ব্যবহৃত টার্ম</h2>
-    <div class="jx-legend" id="legend"></div>
+    <div class="jx-picker" id="picker"></div>
 
     <div class="page-nav-bottom">
       <a href="index.html" class="alt">← হোমপেজ</a>
@@ -256,30 +265,27 @@
   }
 
   // ---- স্টেট ----
-  const grid = document.getElementById("grid"), why = document.getElementById("why");
-  let cur = 0, step = 0, total = 0, N = 0, G = 0, A = null, timer = null, playing = false;
+  const grid = document.getElementById("grid"), why = document.getElementById("why"),
+        card = document.getElementById("card"), scrollEl = document.getElementById("scroll"),
+        bnTog = document.getElementById("bnTog");
+  let cur = 0, step = 0, total = 0, N = 0, G = 0, A = null, timer = null, playing = false, pin = null;
+  const BNKEY = "jx_bn_v1";
+  try { bnTog.checked = localStorage.getItem(BNKEY) === "1"; } catch (e) {}
+  card.classList.toggle("bn-on", bnTog.checked);
+  bnTog.onchange = () => { card.classList.toggle("bn-on", bnTog.checked); try { localStorage.setItem(BNKEY, bnTog.checked ? "1" : "0"); } catch (e) {} };
 
-  function termSet(s) {
-    const set = new Set();
-    s.k.forEach((t) => t[2].split(" وَ").forEach((p) => set.add(p)));
-    s.g.forEach((g) => g[2] && set.add(g[2]));
-    set.add(s.t === "i" ? JI : JF);
-    return set;
-  }
   const tsize = (t) => { const L = t.replace(/ /g, "").length; return L <= 9 ? 22 : L <= 15 ? 19 : L <= 22 ? 16 : 14; };
 
   function build() {
     const s = S[cur]; A = analyze(s); const T = s.k; N = T.length;
     const jumla = s.t === "i" ? JI : JF;
-    document.getElementById("jxTitle").innerHTML = `${bn(cur + 1)}. ${s.t === "i" ? "জুমলা ইসমিইয়্যাহ" : "জুমলা ফি’লিইয়্যাহ"}`;
-    document.getElementById("jxMeta").textContent = `ব্যবহৃত টার্ম: ${bn(termSet(s).size)}টি`;
-    document.getElementById("jxTrans").textContent = "অনুবাদ: " + s.tr;
+    document.getElementById("jxCnt").textContent = `${bn(cur + 1)} / ${bn(S.length)}`;
     grid.style.setProperty("--n", N);
 
     let h = "";
     T.forEach((t, i) => {
       const col = colorOf(t[2]);
-      h += `<div class="w ar" style="grid-row:1;grid-column:${i + 1};--d:${i * 90}ms" data-th="0" data-tok="${i}">${esc(t[0])}</div>`;
+      h += `<div class="w ar" style="grid-row:1;grid-column:${i + 1}" data-th="1" data-tok="${i}">${esc(t[0])}</div>`;
       h += `<div class="m" style="grid-row:2;grid-column:${i + 1};color:${col}" data-th="${i + 1}" data-tok="${i}">${esc(t[1])}</div>`;
       h += `<div class="arr" style="grid-row:3;grid-column:${i + 1};--c:${col}" data-th="${i + 1}" data-tok="${i}"></div>`;
       h += `<div class="t ar ${i % 2 ? "mint" : "cream"}" style="grid-row:4;grid-column:${i + 1};font-size:${tsize(t[2])}px" data-th="${i + 1}" data-tok="${i}">${esc(t[2])}</div>`;
@@ -307,52 +313,97 @@
     history.replaceState(null, "", "#" + (cur + 1));
   }
 
-  function whyHtml() {
+  // ---- ব্যাখ্যা বক্সের কনটেন্ট ----
+  function introHtml(s) {
+    const sp = s.k.map((t, i) => `<span class="sw" data-i="${i}">${esc(t[0])}</span>` + (t[0] === "بِ" ? "" : " ")).join("");
+    return `<div class="jx-why-t">আগে বাক্যটি পড়ো</div><p class="big ar">${sp}</p><p class="bnl">অর্থ: ${esc(s.tr)}</p>`;
+  }
+  function tokHtml(i) {
+    const s = S[cur], t = s.k[i], parts = A.P[i];
+    const title = parts.map((p) => TB[p]).join(" + ");
+    const items = parts.map((p) => `<p><span class="pt">${TB[p]}</span> (<span class="ar">${p}</span>): ${reasonOf(s, A, i, p)}</p>`).join("");
+    return `<div class="jx-why-t">শব্দ ${bn(i + 1)}/${bn(N)}: <span class="ar">${esc(t[0])}</span> <span class="bnl">(${esc(t[1])})</span> ⟶ <b>${title}</b></div>${items}`;
+  }
+  function grpHtml(g) {
     const s = S[cur], T = s.k;
-    if (step === 0) {
-      return `<div class="jx-why-t">ধাপ ০ — আগে বাক্যটি পড়ো</div><p class="big ar">${esc(sentenceText(s))}</p><p>অর্থ: ${esc(s.tr)}</p><p class="hint">▶ চালাও বা «পরের ধাপ» চাপলে প্রতিটি শব্দের টার্ম ও কারণ আসবে।</p>`;
-    }
-    if (step <= N) {
-      const i = step - 1, t = T[i], parts = A.P[i];
-      const title = parts.map((p) => `${TB[p]}`).join(" + ");
-      const items = parts.map((p) => `<p><span class="pt">${TB[p]}</span> (<span class="ar">${p}</span>): ${reasonOf(s, A, i, p)}</p>`).join("");
-      return `<div class="jx-why-t">শব্দ ${bn(step)}/${bn(N)}: <span class="ar">${esc(t[0])}</span> (${esc(t[1])}) ⟶ <b>${title}</b></div>${items}`;
-    }
-    if (step < total) {
-      const gs = s.g.filter((g) => g[2] && g[0] !== g[1])[step - N - 1];
-      const words = T.slice(gs[0], gs[1] + 1).map((x) => x[0]).join(" ").replace("بِ ", "بِ");
-      return `<div class="jx-why-t">অংশ: <span class="ar">${esc(gs[2])}</span> (${TB[gs[2]]})</div><p>${groupReason(gs[2], words)}</p>`;
-    }
-    const fiy = s.t === "f";
+    const gs = s.g.filter((x) => x[2] && x[0] !== x[1])[g];
+    const words = T.slice(gs[0], gs[1] + 1).map((x) => x[0]).join(" ").replace("بِ ", "بِ");
+    return `<div class="jx-why-t">অংশ: <span class="ar">${esc(gs[2])}</span> (${TB[gs[2]]})</div><p>${groupReason(gs[2], words)}</p>`;
+  }
+  function finHtml() {
+    const s = S[cur], T = s.k, fiy = s.t === "f";
     return `<div class="jx-why-t">বাক্যের ধরন: <span class="ar">${fiy ? JF : JI}</span> (${TB[fiy ? JF : JI]})</div><p>${fiy
       ? `বাক্যটি ফি'ল <span class="ar">${esc(T[A.verb][0])}</span> দিয়ে শুরু হয়েছে এবং এতে ফা'ইল আছে — তাই এটি জুমলা ফি'লিইয়্যাহ।`
-      : `বাক্যটি ইসম (মুবতাদা) <span class="ar">${esc(T[A.mb][0])}</span> দিয়ে শুরু হয়েছে এবং খবর দিয়ে পূর্ণ হয়েছে — তাই এটি জুমলা ইসমিইয়্যাহ।`}</p><p>অনুবাদ: ${esc(s.tr)}</p>`;
+      : `বাক্যটি ইসম (মুবতাদা) <span class="ar">${esc(T[A.mb][0])}</span> দিয়ে শুরু হয়েছে এবং খবর দিয়ে পূর্ণ হয়েছে — তাই এটি জুমলা ইসমিইয়্যাহ।`}</p><p class="bnl">অনুবাদ: ${esc(s.tr)}</p>`;
+  }
+  function focusOf() {
+    if (pin) return pin;
+    if (step === 0) return null;
+    if (step <= N) return { k: "t", i: step - 1 };
+    if (step < total) return { k: "g", g: step - N - 1 };
+    return { k: "f" };
+  }
+  function whyHtml(f) {
+    if (!f) return introHtml(S[cur]);
+    if (f.k === "t") return tokHtml(f.i);
+    if (f.k === "g") return grpHtml(f.g);
+    return finHtml();
   }
 
-  function apply(animateWhy = true) {
+  // শব্দগুলো বাক্যের জায়গা থেকে ছড়িয়ে নিজ নিজ কলামে যাবে
+  function flyWords(src) {
+    const ws = [...grid.querySelectorAll(".w")];
+    ws.forEach((el, i) => {
+      const a = src[i]; if (!a) return;
+      const b = el.getBoundingClientRect();
+      const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+      const sc = b.width ? a.width / b.width : 1;
+      el.style.transition = "none";
+      el.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
+      void el.offsetWidth;
+      el.style.transition = `transform .9s cubic-bezier(.2,.8,.2,1) ${i * 45}ms, opacity .3s ease ${i * 45}ms, color .3s`;
+      el.style.transform = "";
+    });
+    setTimeout(() => ws.forEach((el) => { el.style.transition = ""; }), 1600);
+  }
+
+  function revealCur() {
+    const el = grid.querySelector(".w.cur");
+    if (!el || scrollEl.scrollWidth <= scrollEl.clientWidth + 2) return;
+    const r = el.getBoundingClientRect(), s = scrollEl.getBoundingClientRect();
+    scrollEl.scrollBy({ left: (r.left + r.width / 2) - (s.left + s.width / 2), behavior: "smooth" });
+  }
+
+  function apply(prev) {
+    const flip = prev === 0 && step >= 1;
+    const src = flip ? [...why.querySelectorAll(".sw")].map((e) => e.getBoundingClientRect()) : null;
     grid.querySelectorAll("[data-th]").forEach((e) => e.classList.toggle("on", +e.dataset.th <= step));
     grid.querySelectorAll(".cur").forEach((e) => e.classList.remove("cur"));
-    if (step >= 1 && step <= N) grid.querySelectorAll(`[data-tok="${step - 1}"]`).forEach((e) => e.classList.add("cur"));
-    else if (step > N && step < total) grid.querySelectorAll(`[data-grp="${step - N - 1}"]`).forEach((e) => e.classList.add("cur"));
-    else if (step === total) grid.querySelectorAll("[data-fin]").forEach((e) => e.classList.add("cur"));
-    why.innerHTML = whyHtml();
-    if (animateWhy) { why.style.animation = "none"; void why.offsetWidth; why.style.animation = ""; }
+    const f = focusOf();
+    if (f) {
+      const sel = f.k === "t" ? `[data-tok="${f.i}"]` : f.k === "g" ? `[data-grp="${f.g}"]` : "[data-fin]";
+      grid.querySelectorAll(sel).forEach((e) => e.classList.add("cur"));
+    }
+    why.innerHTML = whyHtml(f);
+    why.style.animation = "none"; void why.offsetWidth; why.style.animation = "";
     document.getElementById("pbar").style.width = (step / total) * 100 + "%";
-    document.getElementById("bPrev").disabled = step === 0;
-    document.getElementById("bNext").disabled = step === total;
+    document.getElementById("bPrev").disabled = step === 0 && cur === 0;
+    document.getElementById("bNext").disabled = step === total && cur === S.length - 1;
     document.getElementById("sPrev").disabled = cur === 0;
     document.getElementById("sNext").disabled = cur === S.length - 1;
-    // কারেন্ট কলাম দেখা যায় এমন জায়গায় স্ক্রল
-    const el = grid.querySelector(".cur");
-    if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {} }
+    if (flip && src) flyWords(src); else revealCur();
   }
 
-  function go(i) {
-    cur = Math.max(0, Math.min(S.length - 1, i)); step = 0;
-    build(); apply();
-    document.getElementById("scroll").scrollLeft = 0;
+  function go(i, toEnd) {
+    cur = Math.max(0, Math.min(S.length - 1, i)); step = 0; pin = null;
+    build();
+    if (toEnd) step = total;
+    apply();
+    scrollEl.scrollLeft = 0;
   }
-  const setStep = (v) => { step = Math.max(0, Math.min(total, v)); apply(); };
+  const setStep = (v) => { const prev = step; step = Math.max(0, Math.min(total, v)); pin = null; apply(prev); };
+  const nextStep = () => { if (step < total) setStep(step + 1); else if (cur < S.length - 1) go(cur + 1); };
+  const prevStep = () => { if (step > 0) setStep(step - 1); else if (cur > 0) go(cur - 1, true); };
 
   function pause() { clearInterval(timer); timer = null; playing = false; document.getElementById("bPlay").textContent = "▶ চালাও"; }
   function tick() {
@@ -365,43 +416,54 @@
     if (step >= total) setStep(0);
     playing = true; document.getElementById("bPlay").textContent = "⏸ থামাও";
     timer = setInterval(tick, +document.getElementById("speed").value);
-    if (step === 0) setStep(1);
   }
 
   // ---- ইভেন্ট ----
   document.getElementById("bPlay").onclick = () => (playing ? pause() : play());
-  document.getElementById("bNext").onclick = () => { pause(); setStep(step + 1); };
-  document.getElementById("bPrev").onclick = () => { pause(); setStep(step - 1); };
+  document.getElementById("bNext").onclick = () => { pause(); nextStep(); };
+  document.getElementById("bPrev").onclick = () => { pause(); prevStep(); };
   document.getElementById("bReset").onclick = () => { pause(); setStep(0); };
   document.getElementById("bAll").onclick = () => { pause(); setStep(total); };
-  document.getElementById("sNext").onclick = () => { const p = playing; go(cur + 1); if (p) { /* চলতে থাকবে */ } };
+  document.getElementById("sNext").onclick = () => { go(cur + 1); };
   document.getElementById("sPrev").onclick = () => { go(cur - 1); };
   document.getElementById("speed").onchange = () => { if (playing) { clearInterval(timer); timer = setInterval(tick, +document.getElementById("speed").value); } };
   document.getElementById("bFull").onclick = () => {
-    const card = document.getElementById("card");
     try { if (document.fullscreenElement) document.exitFullscreen(); else card.requestFullscreen(); } catch (e) {}
   };
   document.addEventListener("keydown", (e) => {
     if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ""))) return;
-    if (e.key === "ArrowRight") { pause(); setStep(step + 1); }
-    if (e.key === "ArrowLeft") { pause(); setStep(step - 1); }
+    if (e.key === "ArrowRight") { pause(); nextStep(); }
+    if (e.key === "ArrowLeft") { pause(); prevStep(); }
   });
 
-  // ---- পিকার ও লেজেন্ড ----
+  // শব্দ / টার্ম / অংশে ক্লিক বা ট্যাপ করলে তার বিস্তারিত
+  grid.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-tok],[data-grp],[data-fin]");
+    if (!el || !el.classList.contains("on")) return;
+    pause();
+    const f = el.dataset.tok != null ? { k: "t", i: +el.dataset.tok } : el.dataset.grp != null ? { k: "g", g: +el.dataset.grp } : { k: "f" };
+    pin = (pin && pin.k === f.k && pin.i === f.i && pin.g === f.g) ? null : f;
+    apply();
+  });
+  // ব্যাখ্যা বক্সে ট্যাপ = পরের ধাপ
+  why.addEventListener("click", () => { pause(); nextStep(); });
+  // সোয়াইপ: বাঁয়ে = পরের ধাপ, ডানে = আগের ধাপ
+  let tx = 0, ty = 0, tt = 0, tOk = false;
+  card.addEventListener("touchstart", (e) => {
+    const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now();
+    const inScroll = e.target.closest("#scroll");
+    tOk = e.touches.length === 1 && !(inScroll && scrollEl.scrollWidth > scrollEl.clientWidth + 2);
+  }, { passive: true });
+  card.addEventListener("touchend", (e) => {
+    if (!tOk) return;
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - tt < 700) { pause(); if (dx < 0) nextStep(); else prevStep(); }
+  }, { passive: true });
+
+  // ---- বাক্য বাছাই (নিচে) ----
   const picker = document.getElementById("picker");
-  picker.innerHTML = S.map((s, i) => `<button type="button" title="${esc(s.tr)}">${bn(i + 1)}</button>`).join("");
+  picker.innerHTML = S.map((s, i) => `<button type="button">${bn(i + 1)}</button>`).join("");
   picker.querySelectorAll("button").forEach((b, i) => (b.onclick = () => { pause(); go(i); }));
-
-  const counts = new Map();
-  S.forEach((s) => {
-    const used = new Set();
-    s.k.forEach((t) => t[2].split(" وَ").forEach((p) => used.add(p)));
-    s.g.forEach((g) => g[2] && used.add(g[2]));
-    used.add(s.t === "i" ? JI : JF);
-    used.forEach((p) => counts.set(p, (counts.get(p) || 0) + 1));
-  });
-  document.getElementById("legend").innerHTML = [MA, MU, FA, MF, HJ, MJ, SF, MW, MD, MI, MB, KH, MUT, JF, JI]
-    .map((p) => `<span class="cast-chip"><b class="ar">${p}</b> ${TB[p]} — ${bn(counts.get(p) || 0)}টি বাক্যে</span>`).join("");
 
   const start = parseInt((location.hash || "").slice(1), 10);
   go(start >= 1 && start <= S.length ? start - 1 : 0);
