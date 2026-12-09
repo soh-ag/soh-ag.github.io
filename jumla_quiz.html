@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>জুমলা ই'রাব কুইজ — আরবি কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script src="font-scale.js"></script>
+  <script src="quiz-common.js"></script>
+</head>
+<body>
+  <div class="dlg-wrap">
+    <header class="dlg-hero">
+      <div>
+        <span class="dlg-badge">জুমলা কুইজ</span>
+        <h1 id="heroTitle">জুমলা ই'রাব কুইজ</h1>
+        <p id="heroSub">জুমলা অ্যানিমেশনের ২০টি বাক্য থেকে কঠিন প্রশ্ন। উত্তর দিলে পরের প্রশ্ন নিজে থেকেই আসবে; আইকন বাটন বা সোয়াইপ করেও আগে-পিছে যাওয়া যায়।</p>
+      </div>
+      <div class="dlg-hero-ar ar">اِخْتِبَارُ الْجُمْلَةِ</div>
+    </header>
+
+    <div id="contentArea"><div class="panel"><p class="hint">প্রশ্ন লোড হচ্ছে…</p></div></div>
+
+    <div class="page-nav-bottom">
+      <a href="jumla_irab.html" class="alt">← ই'রাব অ্যানিমেশন</a>
+      <a href="quizzes.html">সকল কুইজ →</a>
+    </div>
+  </div>
+
+  <script>
+  (async function () {
+    const bd = "০১২৩৪৫৬৭৮৯";
+    const toBn = (n) => String(n).replace(/[0-9]/g, (d) => bd[d]);
+    const area = document.getElementById("contentArea");
+    try {
+      const resp = await fetch("jumla_quiz.json?v=" + Date.now());
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const db = await resp.json();
+      const questions = Array.isArray(db) ? db : (db.questions || []);
+      document.getElementById("heroTitle").textContent = `জুমলা ই'রাব কুইজ — ${toBn(questions.length)}টি কঠিন প্রশ্ন`;
+      ArQuiz.run({
+        container: area,
+        questions: questions,
+        title: "জুমলা কুইজ",
+        scoreTitle: "জুমলা ই'রাব কুইজ (কঠিন)",
+        profile: true
+      });
+    } catch (err) {
+      area.innerHTML = '<div class="panel"><p class="msg"><b>jumla_quiz.json লোড করা যায়নি।</b> GitHub Pages-এ আপলোড করলে কাজ করবে; কম্পিউটারে দেখতে হলে লোকাল সার্ভার (Live Server) ব্যবহার করো এবং ফাইলটি একই ফোল্ডারে রাখো।</p></div>';
+    }
+  })();
+  </script>
+</body>
+</html>
