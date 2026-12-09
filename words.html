@@ -19,8 +19,8 @@
   <script src="arkb.js"></script>
   <script src="check-files.js" data-need="content-core,sarf-core,sarf-anim,word-view,arkb"></script>
   <style>
-    .dc-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 6px; }
-    .dc-tools input[type=search] { flex: 1; min-width: 200px; font: inherit; font-size: 20px; padding: 8px 14px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; }
+    .dc-tools { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; margin: 12px 0 6px; }
+    .dc-tools input[type=search] { flex: 1 1 0; min-width: 0; width: 100%; font: inherit; font-size: 20px; padding: 8px 14px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; }
     .dc-hk { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 8px; }
     .dc-hk button { font-size: 22px; min-width: 38px; min-height: 36px; border: 1.5px solid var(--mint-b); border-radius: 10px; background: #fff; cursor: pointer; color: var(--ink); }
     .dc-tabs, .dc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
@@ -57,6 +57,7 @@
     .dc-letters button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
     .dc-tabs[hidden], .dc-letters[hidden], .dc-hk[hidden], .dc-more[hidden] { display: none; }
     .dc-sbtn { font: inherit; font-size: 15px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; cursor: pointer; white-space: nowrap; }
+    @media (max-width: 480px) { .dc-tools input[type=search] { font-size: 17px; padding: 7px 10px; } .dc-sbtn { font-size: 14px; padding: 0 11px; min-height: 44px; } .dc-hkb { font-size: 19px; min-width: 42px; min-height: 44px; padding: 0; } }
     .dc-hkb.on { background: var(--teal); color: #fff; }
     .dc-hkb { font-size: 22px; min-width: 48px; min-height: 48px; border: 1.5px solid var(--mint-b); border-radius: 12px; background: #fff; color: var(--teal); cursor: pointer; }
     .dc-gh { font-size: 15.5px; margin: 16px 0 2px; color: var(--teal); grid-column: 1 / -1; }
