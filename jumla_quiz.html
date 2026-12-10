@@ -17,9 +17,7 @@
   <div class="dlg-wrap">
     <header class="dlg-hero">
       <div>
-        <span class="dlg-badge">জুমলা কুইজ</span>
-        <h1 id="heroTitle">জুমলা ই'রাব কুইজ</h1>
-        <p id="heroSub">জুমলা অ্যানিমেশনের ২০টি বাক্য থেকে কঠিন প্রশ্ন। উত্তর দিলে পরের প্রশ্ন নিজে থেকেই আসবে; আইকন বাটন বা সোয়াইপ করেও আগে-পিছে যাওয়া যায়।</p>
+        <h1 id="heroTitle">জুমলা ই'রাব কুইজ — ৫০টি</h1>
       </div>
       <div class="dlg-hero-ar ar">اِخْتِبَارُ الْجُمْلَةِ</div>
     </header>
@@ -42,19 +40,18 @@
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       const db = await resp.json();
       const questions = Array.isArray(db) ? db : (db.questions || []);
-      document.getElementById("heroTitle").textContent = `জুমলা ই'রাব কুইজ — ${toBn(questions.length)}টি কঠিন প্রশ্ন`;
       ArQuiz.run({
         container: area,
         questions: questions,
         title: "জুমলা কুইজ",
         scoreTitle: "জুমলা ই'রাব কুইজ (কঠিন)",
-        profile: true
+        profile: true,
+        bnToggle: true
       });
     } catch (err) {
       area.innerHTML = '<div class="panel"><p class="msg"><b>jumla_quiz.json লোড করা যায়নি।</b> GitHub Pages-এ আপলোড করলে কাজ করবে; কম্পিউটারে দেখতে হলে লোকাল সার্ভার (Live Server) ব্যবহার করো এবং ফাইলটি একই ফোল্ডারে রাখো।</p></div>';
     }
   })();
   </script>
-  <script src="quiz-common.js"></script><script>ArQuiz.deck({host:"#quiz"});</script>
 </body>
 </html>
