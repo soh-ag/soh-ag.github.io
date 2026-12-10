@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="auth.js"></script>
+  <script src="quiz-common.js"></script>
   <script src="nav.js"></script>
 </head>
 <body>
@@ -83,6 +84,16 @@
           </div>
         </header>
 
+        <h2 class="sec-title" id="quizsettings">কুইজ সেটিংস</h2>
+        <section class="panel" style="margin-bottom:22px">
+          <label for="autoDelay"><b>উত্তর দেওয়ার পর পরের প্রশ্ন আসার সময়</b></label>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px">
+            <input type="range" id="autoDelay" min="0" max="10" step="0.5" style="flex:1;min-width:200px;accent-color:var(--teal)">
+            <b id="autoDelayVal" style="min-width:90px"></b>
+          </div>
+          <p class="hint">০ দিলে অটো-নেক্সট বন্ধ। ডিফল্ট ১ সেকেন্ড। সব কুইজে প্রযোজ্য।</p>
+        </section>
+
         <h2 class="sec-title">কুইজের স্কোর / হিস্ট্রি</h2>
         <section class="panel" style="margin-bottom:22px">${scoresHtml}</section>
 
@@ -99,6 +110,11 @@
           ${notesHtml}
         </section>
       `;
+
+      const rng = document.getElementById("autoDelay"), val = document.getElementById("autoDelayVal");
+      rng.value = window.ArQuizPrefs.getDelay() / 1000;
+      val.textContent = window.ArQuizPrefs.label(rng.value * 1000);
+      rng.addEventListener("input", () => { val.textContent = window.ArQuizPrefs.label(window.ArQuizPrefs.setDelay(rng.value * 1000)); });
 
       document.getElementById("dashLogout").addEventListener("click", () => {
         window.ArAuth.logout();
