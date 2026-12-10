@@ -1,0 +1,8 @@
+{
+  "jumla":  { "title": "জুমলা ই'রাব কুইজ", "src": "jumla_quiz.json", "format": "std" },
+  "irab":   { "title": "ই'রাব কুইজ", "src": "irab_quiz.json", "format": "irab" },
+  "kataba": { "title": "কা-তা-বা কুইজ", "src": "kataba_quiz.json", "format": "irab" },
+  "sarf2":  { "title": "সরফ কুইজ ২", "src": "sarf_quiz_2.json", "format": "irab" },
+  "ism":    { "title": "ইসম কুইজ", "src": "data/{id}.json", "format": "dialogue", "field": "nounQuiz", "optAr": false },
+  "fil":    { "title": "ফি'ল কুইজ", "src": "data/{id}.json", "format": "dialogue", "field": "verbQuiz", "optAr": true }
+}
