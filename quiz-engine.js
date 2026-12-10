@@ -24,7 +24,10 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var Store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    set: function (k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      if (window.ArCloud && window.ArCloud.touch) { try { window.ArCloud.touch(k); } catch (e) {} }
+    },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -82,6 +85,23 @@
     }) };
   }
 
+  /* ---------- সাইটের নিচের নেভিগেশন (ফিক্সড) থাকলে আমাদের বার তার ওপরে বসাই ---------- */
+  var dockLast = 0;
+  function measureDock(force) {
+    var now = Date.now(); if (!force && now - dockLast < 400) return; dockLast = now;
+    var vh = window.innerHeight, h = 0, list = [];
+    [].forEach.call(document.body.children, function (c) { list.push(c); [].forEach.call(c.children || [], function (d) { list.push(d); }); });
+    list.forEach(function (e) {
+      if (e.id === "quizApp" || (e.classList && e.classList.contains("qe-modal"))) return;
+      var cs = getComputedStyle(e);
+      if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return;
+      var r = e.getBoundingClientRect();
+      if (r.height > 20 && r.height < 180 && r.top > vh * 0.5 && r.bottom >= vh - 2) h = Math.max(h, Math.round(vh - r.top));
+    });
+    var st = document.documentElement.style;
+    st.setProperty("--qe-dock", h + "px"); st.setProperty("--qe-safe", h ? "0px" : "env(safe-area-inset-bottom)");
+  }
+
   /* ---------- পপআপ ---------- */
   function modal(o) {
     var ov = document.createElement("div"); ov.className = "qe-modal";
@@ -137,6 +157,16 @@
       if (sess && (sess.v !== 2 || sess.n !== Q.length)) sess = null;
       view = "start"; render();
       bindGlobal();
+      measureDock(true); setTimeout(function () { measureDock(true); }, 500); setTimeout(function () { measureDock(true); }, 1800);
+      window.addEventListener("resize", function () { measureDock(true); });
+      if (window.ArCloud) {
+        window.ArCloud.onChange(function () { if (view === "start") renderStart(); });
+        window.addEventListener("arCloudSynced", function () {
+          var s2 = Store.get(skey, null);
+          if (view !== "quiz") { sess = s2 && s2.v === 2 && s2.n === Q.length ? s2 : null; }
+          if (view === "start") renderStart();
+        });
+      }
     }).catch(function () {
       root.innerHTML = '<div class="qe"><div class="qe-sec"><b>কুইজ লোড করা যায়নি।</b><p class="qe-muted">GitHub Pages-এ আপলোড করলে চলবে; কম্পিউটারে দেখতে লোকাল সার্ভার (Live Server) লাগবে। <code>quiz-sets.json</code> ও ডেটা ফাইল একই জায়গায় আছে কিনা দেখো।</p><a class="qe-ghost" href="quizzes.html">← সব কুইজ</a></div></div>';
     });
@@ -292,6 +322,7 @@
     function render() {
       stopAuto();
       if (view === "start") renderStart(); else if (view === "quiz") renderQuiz(); else renderResult();
+      measureDock();
     }
 
     function renderStart() {
@@ -318,8 +349,11 @@
       if (weak.length) h += '<div class="qe-sec"><h2>দুর্বল প্রশ্ন (' + bn(weak.length) + 'টি)</h2><p class="qe-muted">আগে যেগুলো ভুল করেছো আর এখনো পাকা হয়নি।</p><button type="button" class="qe-ghost qe-weak-btn">শুধু এগুলো অনুশীলন করো</button></div>';
       if (hist.length) h += '<div class="qe-sec"><h2>সাম্প্রতিক চেষ্টা</h2>' + hist.map(function (x) {
         return '<div class="qe-hist"><span>' + new Date(x.date).toLocaleDateString("bn-BD") + " · " + (x.mode === "exam" ? "পরীক্ষা" : "অনুশীলন") + (x.round && x.round !== "all" ? " (" + (x.round === "retry" ? "ভুল-রাউন্ড" : "দুর্বল") + ")" : "") + "</span><b>" + bn(x.score) + "/" + bn(x.total) + "</b></div>"; }).join("") + "</div>";
+      h += cloudHtml();
       h += "</div>";
       root.innerHTML = h;
+      var si = $(".qe-signin", root); if (si) si.onclick = function () { var m = $(".qe-cloud-msg", root); if (m) m.textContent = "সাইন-ইন হচ্ছে…"; window.ArCloud.signIn().catch(function (e) { var mm = $(".qe-cloud-msg", root); if (mm) mm.textContent = "সাইন-ইন হয়নি (" + ((e && (e.code || e.message)) || "ত্রুটি") + ")। পপআপ ব্লক করা থাকলে অনুমতি দাও।"; }); };
+      var so = $(".qe-signout", root); if (so) so.onclick = function () { window.ArCloud.signOut(); };
       $(".qe-gear", root).onclick = openSettings;
       $$(".qe-mode", root).forEach(function (b) { b.onclick = function () { begin(b.dataset.m); }; });
       $$(".qe-chip.btn", root).forEach(function (b) { b.onclick = function () { cfg.count = Number(b.dataset.c); renderStart(); }; });
@@ -327,6 +361,16 @@
       var rb = $(".qe-resume-btn", root); if (rb) rb.onclick = function () { sess.tick = Date.now(); view = "quiz"; render(); };
       var lb = $(".qe-last-btn", root); if (lb) lb.onclick = function () { view = "result"; render(); };
       var wb = $(".qe-weak-btn", root); if (wb) wb.onclick = function () { begin("practice", weak, "weak"); };
+    }
+
+    function cloudHtml() {
+      var C = window.ArCloud; if (!C || !C.enabled) return "";
+      var s = C.state();
+      if (!s.user) return '<div class="qe-sec qe-cloud"><h2>☁ সব ডিভাইসে অগ্রগতি</h2><p class="qe-muted">Google দিয়ে সাইন-ইন করলে অগ্রগতি, দুর্বল প্রশ্ন ও সেটিং ফোন-কম্পিউটার সবখানে মিলবে। সাইন-ইন ছাড়াও কুইজ দেওয়া যায়।</p>' +
+        '<button type="button" class="qe-primary qe-signin">Google দিয়ে সাইন-ইন</button><div class="qe-muted qe-cloud-msg" style="margin-top:8px"></div></div>';
+      var stx = s.status === "syncing" ? "সিঙ্ক হচ্ছে…" : s.status === "error" ? "সিঙ্ক হয়নি (" + esc(s.err) + ")" : s.last ? "সিঙ্ক হয়েছে ✓" : "";
+      return '<div class="qe-sec qe-cloud"><h2>☁ সিঙ্ক চালু</h2><div class="qe-hist"><span>' + esc(s.user.name || s.user.email) + '</span><span class="qe-muted">' + stx + '</span></div>' +
+        '<button type="button" class="qe-ghost qe-signout" style="margin-top:6px">সাইন-আউট</button></div>';
     }
 
     function dotClass(p) {
@@ -344,7 +388,7 @@
       var bnOn = Prefs.get("showBn"), useToggle = q.promptBn && !q.bnShow;
       var animCls = !inPlace && dir ? (dir > 0 ? " qe-in-next" : " qe-in-prev") : "";
       var long = (q.promptAr || "").length > 22;
-      var h = '<div class="qe"><div class="qe-top"><button type="button" class="qe-ghost qe-exit" aria-label="বাইরে যাও">←</button><div class="qe-title">' + esc(meta.title) + "</div>" +
+      var h = '<div class="qe"><div class="qe-top"><button type="button" class="qe-ghost qe-exit" aria-label="বাইরে যাও">←</button><div class="qe-title qe-hide-sm">' + esc(meta.title) + "</div>" +
         '<button type="button" class="qe-ghost qe-gear" aria-label="সেটিং">⚙</button>' +
         (sess.submitted ? '<button type="button" class="qe-primary qe-fin">ফলাফল</button>' : '<button type="button" class="qe-primary qe-fin">' + (sess.mode === "exam" ? "জমা দাও" : "শেষ করো") + "</button>") + "</div>";
       h += '<div class="qe-prog"><i style="width:' + (answeredN / total * 100) + '%"></i></div>';

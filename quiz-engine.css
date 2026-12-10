@@ -1,9 +1,10 @@
 /* quiz-engine.css — নতুন কুইজ সিস্টেমের স্টাইল (সাইটের styles.css-এর রঙ ব্যবহার করে) */
-.qe{max-width:760px;margin:0 auto;padding:14px 14px 40px;color:var(--ink,#0F2922)}
+.qe{max-width:760px;margin:0 auto;padding:14px 14px calc(30px + var(--qe-dock,0px));color:var(--ink,#0F2922)}
 .qe *{box-sizing:border-box}
 .qe button{font:inherit}
 .qe-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .qe-title{flex:1;font-size:18px;font-weight:700;line-height:1.3;min-width:0}
+.qe-top .qe-ghost,.qe-top .qe-primary{padding:6px 12px;font-size:14px;flex:none}
 .qe-ghost{background:#fff;color:var(--teal,#0F766E);border:1.5px solid var(--mint-b,#8AB6B0);border-radius:10px;padding:6px 11px;cursor:pointer;text-decoration:none;font-size:14px;white-space:nowrap}
 .qe-ghost:hover{border-color:var(--teal,#0F766E)}
 .qe-primary{background:var(--teal,#0F766E);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:700;cursor:pointer;font-size:15px}
@@ -29,7 +30,8 @@
 /* কুইজ */
 .qe-prog{height:6px;border-radius:9px;background:var(--mint,#EEF6F5);overflow:hidden;margin-bottom:8px}
 .qe-prog i{display:block;height:100%;background:var(--teal,#0F766E);transition:width .25s}
-.qe-dots{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.qe-dots{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qe-dots::-webkit-scrollbar{display:none}
 .qe-dot{flex:none;width:32px;height:32px;border-radius:50%;padding:0;border:1.5px solid var(--mint-b,#8AB6B0);background:#fff;color:var(--slate,#475569);font-size:12.5px;cursor:pointer;position:relative}
 .qe-dot.ans{background:var(--mint,#EEF6F5);border-color:var(--teal,#0F766E);color:var(--teal,#0F766E);font-weight:700}
 .qe-dot.ok{background:#dcfce7;border-color:#16a34a;color:#166534;font-weight:700}
@@ -52,7 +54,8 @@
 .qe-opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:10px 12px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc;color:var(--ink,#0F2922);cursor:pointer;transition:border-color .12s,background .12s;touch-action:manipulation}
 .qe-opt:hover:not(:disabled){border-color:var(--teal,#0F766E);background:#f0fdfa}
 .qe-opt:disabled{cursor:default}
-.qe-opt.ar{font-size:1.5em;line-height:1.7}
+.qe-opt.ar{font-size:1.5em;line-height:1.7;direction:ltr}
+.qe-opt.ar .qe-opt-t{direction:rtl;unicode-bidi:isolate}
 .qe-key{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal,#0F766E);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
 .qe-opt-t{flex:1;text-align:center}
 .qe-opt.sel{border-color:var(--teal,#0F766E);background:#e6f6f4;box-shadow:0 0 0 2px rgba(15,118,110,.2)}
@@ -74,7 +77,7 @@
 .qe-tok:disabled{opacity:.25;cursor:default}
 .qe-line .qe-tok{background:var(--cream,#FDF8F0)}
 /* নিচের বার */
-.qe-bar{position:sticky;bottom:0;margin-top:14px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg,#F6F9F8) 75%,transparent)}
+.qe-bar{position:sticky;bottom:var(--qe-dock,0px);z-index:5;margin-top:14px;padding:10px 0 calc(10px + var(--qe-safe,env(safe-area-inset-bottom)));background:linear-gradient(to top,var(--bg,#F6F9F8) 75%,transparent)}
 .qe-bar-in{display:flex;align-items:center;gap:12px}
 .qe-ic{flex:none;width:52px;height:52px;border-radius:50%;padding:0;background:var(--teal,#0F766E);color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .qe-ic:disabled{opacity:.3;cursor:default}
@@ -112,6 +115,7 @@
 .qe-in-next{animation:qeNext .2s ease-out}.qe-in-prev{animation:qePrev .2s ease-out}
 @media (prefers-reduced-motion:reduce){.qe-in-next,.qe-in-prev{animation:none}.qe-opt,.qe-prog i{transition:none}}
 @media (max-width:560px){
+  .qe-hide-sm{visibility:hidden;white-space:nowrap;overflow:hidden;height:1px}
   .qe-opts{grid-template-columns:1fr}
   .qe-modes{grid-template-columns:1fr}
   .qe-prompt{font-size:26px}.qe-prompt.long{font-size:22px}
