@@ -67,21 +67,28 @@
   // টোকেন → ডিকশনারির শব্দ ও রূপ। শুধু সংলাপে সংরক্ষিত মিল (given = শব্দের id) বিশ্বাস করা হয়;
   // নিজে নিজে অনুমান করে মেলানো হয় না, কারণ তাতে ভুল মিল হয় (যেমন الْقَدَمِ "পা" কে قَدِمَ "আসা" ভাবা)।
   // ফেরত: { w, pick:{key,idx}|null, label } অথবা null
-  function resolve(tok, words, given) {
+  // sfx: শেষে যুক্ত সর্বনাম (যেমন 'ي'); থাকলে সেটি বাদ দিয়ে মূল অংশ বিশ্লেষণ হয়
+  function dropSfx(tok, sfx) {
+    if (!sfx) return tok;
+    const us = S.units(tok), n = sfx.length;
+    return us.length > n ? S.str(us.slice(0, us.length - n)) : tok;
+  }
+  function resolve(tok, words, given, sfx) {
     if (!given) return null;
     const w = words.filter((x) => x.id === given)[0];
     if (!w) return null;
-    const cands = variants(String(tok).replace(/[.,!?؟،:;"“”()]/g, ''));
+    const base = dropSfx(String(tok).replace(/[.,!?؟،:;"“”()]/g, ''), sfx);
+    const cands = variants(base).concat(sfx && /ت$/.test(S.strip(base)) ? variants(base.replace(/(ت)([\u064B-\u0652]*)$/, 'ة')) : []);
     for (const c of cands) {
       if (w.type === 'fil') {
         const v = S.analyze(c, [w]).filter((r) => r.wordId)[0];
-        if (v) return { w, pick: { key: v.key, idx: v.idx }, label: v.label };
+        if (v) return { w, pick: { key: v.key, idx: v.idx }, label: v.label, sfx };
       } else {
         const n = S.analyzeNoun(c, [w])[0];
-        if (n) return { w, pick: null, label: n.label };
+        if (n) return { w, pick: null, label: n.label, sfx };
       }
     }
-    return { w, pick: null, label: '' };
+    return { w, pick: null, label: '', sfx };
   }
 
   root.WordView = { gen, storyFor, buildAnim, resolve, variants };

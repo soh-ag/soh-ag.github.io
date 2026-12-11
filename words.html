@@ -39,6 +39,7 @@
     .dc-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -2px 0 2px; min-height: 36px; }
     .dc-bar .l, .dc-bar .r { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .dc-bar button { font: inherit; font-size: 13.5px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+    .dc-bar .dc-tag { font-size: 13.5px; min-height: 34px; padding: 0 12px; display: inline-flex; align-items: center; box-sizing: border-box; line-height: 1; }
     .dc-bar button.ok { border-color: #8fd1a6; color: #14532d; background: #e3f6ea; }
     .dc-card { position: relative; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .dc-card.xp { cursor: pointer; }
@@ -100,7 +101,6 @@
 <main class="sx-wrap">
   <h1 style="margin:0 0 4px;font-size:24px">শব্দ</h1>
   <p class="sx-hello" style="margin-bottom:4px">আরবি শব্দ বা বাংলা অর্থ লিখে খুঁজুন (হরকতসহ বা ছাড়া)। খোঁজার সময় সব ধরন একসাথে আসে, না খুঁজলে ধরন ও বর্ণ ধরে ঘুরে দেখা যায়।</p>
-  <div class="dc-lnks"><a href="quizzes.html">কুইজ দিন</a></div>
 
   <div class="dc-tools"><input type="search" id="q" placeholder="আরবি বা বাংলা অর্থ লিখুন…" autocomplete="off" dir="auto"><button type="button" class="dc-sbtn" id="sbtn" aria-label="খুঁজুন">খুঁজুন</button><button type="button" class="dc-hkb" id="hkb" aria-label="আরবি কিবোর্ড" title="আরবি কিবোর্ড (হরকতসহ)">⌨</button></div>
   <div id="kbbox"></div>
@@ -124,7 +124,7 @@
   const open = {};   // কার্ডের খোলা অবস্থা: id → {more, detail}
 
   const doSearch = () => { shown = 40; render(); if (kb.isOpen() && window.innerWidth < 900) kb.toggle(false); $('q').blur(); const t = $('count') || $('list'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  const kb = ArKb.mount($('kbbox'), $('q'), { onToggle: (on) => $('hkb').classList.toggle('on', on), onEnter: doSearch });
+  const kb = ArKb.mount($('kbbox'), $('q'), { onToggle: (on) => $('hkb').classList.toggle('on', on), onEnter: doSearch, ignore: [$('hkb')] });
   $('sbtn').onclick = doSearch;
   $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doSearch(); } });
   $('hkb').onclick = () => kb.toggle();
@@ -261,7 +261,7 @@
     return chip === 'all' || (chip === 'new' && !st) || chip === st || (chip === 'unv' && !w.v);
   }
   function drawChips() {
-    const defs = [['all', 'সব'], ['new', 'নতুন'], ['tikrar', 'তাকরারে'], ['known', 'জানি'], ['master', 'মাস্টার'], ['unv', 'যাচাই বাকি']];
+    const defs = [['all', 'সব'], ['unv', 'যাচাই বাকি']];
     $('chips').innerHTML = defs.map((d) => '<button type="button" data-c="' + d[0] + '" class="' + (chip === d[0] ? 'on' : '') + '">' + d[1] + '</button>').join('');
   }
 

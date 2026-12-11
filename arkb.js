@@ -23,10 +23,10 @@
     '.ak-r button{flex:1 1 0;min-width:0;height:40px;border:1px solid #cfe0dd;border-radius:8px;background:#fff;color:var(--ink,#0F2922);font-family:"AppFont","KFGQPC Uthman Taha Naskh","Amiri",serif;font-size:21px;line-height:1;padding:0;cursor:pointer}',
     '.ak-r button:active{background:var(--mint,#EEF6F5)}',
     '.ak-r.m button{background:#fff8e8;border-color:#ecd9a8;font-size:24px}',
-    '.ak-r.f button{font-family:inherit;font-size:14px}',
-    '.ak-r .sp{flex:5 1 0}','.ak-r .sh{flex:1.5 1 0;font-family:inherit;font-size:15px}','.ak-r .sh.on{background:var(--teal,#0F766E);color:#fff}','.ak-r .go{flex:2 1 0;background:var(--teal,#0F766E);border-color:var(--teal,#0F766E);color:#fff;font-family:inherit;font-size:15px}','.ak-r .cl{font-family:inherit;font-size:14px}',
-    '.ak-r .bk{flex:1.6 1 0;background:#fdecec;border-color:#f0b9b9}',
-    '.ak-r .cl{flex:1.6 1 0;background:var(--teal,#0F766E);border-color:var(--teal,#0F766E);color:#fff}',
+    
+    '.ak-r .sp{flex:5 1 0}','.ak-r .sh{flex:1.5 1 0;display:flex;align-items:center;justify-content:center}.ak-r button svg{pointer-events:none}.ak-r.d button{font-family:inherit}.ak-r[hidden]{display:none}','.ak-r .sh.on{background:var(--teal,#0F766E);color:#fff}','.ak-r .go{flex:2 1 0;display:flex;align-items:center;justify-content:center;background:var(--teal,#0F766E);border-color:var(--teal,#0F766E);color:#fff}',
+    '.ak-r .bk{flex:1.6 1 0;display:flex;align-items:center;justify-content:center;background:#fdecec;border-color:#f0b9b9;color:#9b1c1c}',
+    '.ak-r .cl{flex:1.6 1 0;display:flex;align-items:center;justify-content:center;background:#fff;border-color:var(--teal,#0F766E);color:var(--teal,#0F766E)}',
     '@media (max-width:899px){.ak.fix{position:fixed;left:6px;right:6px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:55;box-shadow:0 -6px 20px rgba(0,0,0,.18)}',
     ' body.ak-open{padding-bottom:calc(64px + 300px + env(safe-area-inset-bottom))!important}}',
     '@media (min-width:900px){.ak{max-width:620px;margin:6px 0}.ak-r button{height:40px}}'
@@ -51,29 +51,42 @@
     once(); opt = opt || {};
     var kb = document.createElement('div'); kb.className = 'ak fix'; kb.hidden = true; kb.setAttribute('aria-label', 'আরবি কিবোর্ড');
     function row(cls) { var r = document.createElement('div'); r.className = 'ak-r ' + (cls || ''); kb.appendChild(r); return r; }
-    function key(r, label, txt, cls, aria) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; if (aria) b.setAttribute('aria-label', aria);
+    var ICON = {
+      shift: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-7 8h4v7h6v-7h4z"/></svg>',
+      back: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>',
+      down: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 8h.01M11 8h.01M15 8h.01M8 12h8M9 19l3 2 3-2"/></svg>',
+      find: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>'
+    };
+    function key(r, label, txt, cls, aria, icon) {
+      var b = document.createElement('button'); b.type = 'button';
+      if (icon) b.innerHTML = ICON[icon]; else b.textContent = label;
+      if (cls) b.className = cls; if (aria) { b.setAttribute('aria-label', aria); b.title = aria; }
       b.addEventListener('mousedown', function (e) { e.preventDefault(); });   // ইনপুটের ফোকাস না হারাতে
       b.addEventListener('click', function () { if (typeof txt === 'function') txt(); else { insert(input, txt); } });
       r.appendChild(b); return b;
     }
-    var shift = false, shiftBtn, letterKeys = [];
-    function setShift(on) { shift = on; shiftBtn.classList.toggle('on', on); letterKeys.forEach(function (k) { var t = on ? k.s : k.n; k.b.textContent = COMB.test(t) ? 'ـ' + t : t; k.b.dataset.v = t; }); }
+    var shift = false, shiftBtn, letterKeys = [], rm, rd;
+    function setShift(on) {
+      shift = on; shiftBtn.classList.toggle('on', on);
+      rm.hidden = on; rd.hidden = !on;                       // শিফটে হরকতের সারির জায়গায় আরবি সংখ্যা
+      letterKeys.forEach(function (k) { var t = on && k.s && !COMB.test(k.s) ? k.s : k.n; k.b.textContent = t; k.b.dataset.v = t; });
+    }
+    rm = row('m'); MARKS.forEach(function (m) { key(rm, 'ـ' + m[0], m[0], '', m[1]); });
+    rd = row('m d'); rd.hidden = true; '١٢٣٤٥٦٧٨٩٠'.split('').forEach(function (d) { key(rd, d, function () { insert(input, d); setShift(false); }); });
     ROWS.forEach(function (rw, i) {
       var r = row();
-      if (i === 2) { shiftBtn = key(r, 'Shift', function () { setShift(!shift); }, 'sh', 'শিফট'); }
+      if (i === 2) { shiftBtn = key(r, '', function () { setShift(!shift); }, 'sh', 'শিফট (আরবি সংখ্যা)', 'shift'); }
       rw.forEach(function (c) {
         var b = key(r, c[0], function () { insert(input, b.dataset.v || c[0]); if (shift) setShift(false); });
         b.dataset.v = c[0]; letterKeys.push({ b: b, n: c[0], s: c[1] });
       });
-      if (i === 2) key(r, '⌫', function () { back(input); }, 'bk', 'মুছুন');
+      if (i === 2) key(r, '', function () { back(input); }, 'bk', 'মুছুন', 'back');
     });
-    var rm = row('m'); MARKS.forEach(function (m) { key(rm, 'ـ' + m[0], m[0], '', m[1]); });
     var re = row('f');
-    key(re, 'বন্ধ', function () { toggle(false); input.focus(); }, 'cl', 'কিবোর্ড বন্ধ');
+    key(re, '', function () { toggle(false); input.focus(); }, 'cl', 'কিবোর্ড বন্ধ', 'down');
     ['أ', 'إ', 'آ'].forEach(function (c) { key(re, c, c); });
     key(re, '', ' ', 'sp', 'স্পেস');
-    key(re, '🔍 খুঁজুন', function () { if (opt.onEnter) opt.onEnter(); }, 'go', 'খুঁজুন');
+    key(re, '', function () { if (opt.onEnter) opt.onEnter(); }, 'go', 'খুঁজুন', 'find');
     box.appendChild(kb);
 
     var coarse = !!(root.matchMedia && root.matchMedia('(pointer:coarse)').matches);
@@ -86,6 +99,13 @@
       if (opt.onToggle) opt.onToggle(!kb.hidden);
     }
     root.addEventListener('resize', sync);
+    // কিবোর্ডের বাইরে (ইনপুট ও ignore-তালিকার বাইরে) চাপলে বন্ধ। স্ক্রল করলে 'click' হয় না, তাই নিরাপদ।
+    if (opt.outsideClose !== false) document.addEventListener('click', function (e) {
+      if (kb.hidden) return;
+      var t = e.target;
+      if (kb.contains(t) || t === input || (opt.ignore || []).some(function (x) { return x && x.contains(t); })) return;
+      toggle(false);
+    });
     return { toggle: toggle, el: kb, isOpen: function () { return !kb.hidden; } };
   }
   root.ArKb = { mount: mount };

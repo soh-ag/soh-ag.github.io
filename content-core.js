@@ -202,6 +202,36 @@
     return null;
   }
 
+
+  // ---- যুক্ত সর্বনাম (أَبِي = أَبٌ + ي) ----
+  var SFX = ['كما', 'هما', 'كم', 'كن', 'هم', 'هن', 'ها', 'نا', 'ني', 'ي', 'ك', 'ه'];
+  var SFX_BN = { 'ي': 'আমার', 'ني': 'আমাকে', 'ك': 'তোমার / তোমাকে', 'ه': 'তার / তাকে', 'ها': 'তার (স্ত্রী) / তাকে', 'هم': 'তাদের', 'هن': 'তাদের (স্ত্রী)', 'كم': 'তোমাদের', 'كن': 'তোমাদের (স্ত্রী)', 'كما': 'তোমাদের দুজনের', 'هما': 'তাদের দুজনের', 'نا': 'আমাদের / আমাদেরকে' };
+  // টোকেনের শেষে সর্বনাম থাকলে সেটি বাদ দিয়ে ডিকশনারিতে খোঁজে। ফল {w, s, weak} বা null।
+  // weak = মূল অংশ ২ অক্ষরের (ভুল মিলের ঝুঁকি বেশি), তাই ডিফল্টে টিক দেওয়া হয় না।
+  function matchSuffix(tok, idx) {
+    var s = strip(tok).replace(/[.,!?؟،:;"“”()]/g, '');
+    if (!s) return null;
+    for (var i = 0; i < SFX.length; i++) {
+      var f = SFX[i];
+      if (s.length > f.length + 1 && s.slice(-f.length) === f) {
+        var base = s.slice(0, -f.length), tries = [base];
+        if (/ت$/.test(base)) tries.push(base.slice(0, -1) + 'ة');
+        for (var k = 0; k < tries.length; k++) {
+          var w = matchToken(tries[k], idx);
+          if (w) return { w: w, s: f, weak: base.replace(/^(ال|و|ف|ب|ل|ك)+/, '').length < 3 };
+        }
+      }
+    }
+    return null;
+  }
+  // টোকেন থেকে ক্লিটিক উপসর্গ (و ف ب ل ك ال) সরানো, হারাকাত রেখে। ডিকশনারিতে যোগের প্রস্তাবের জন্য।
+  var PRE_RE = /^(?:[وفبلك][ً-ْ]*)?ا[ً-ْ]*ل[ً-ْ]*(?=[ء-ي])/;   // শুধু "ال"-সহ উপসর্গ (ভুল কাটার ঝুঁকি কম)
+  function cleanCore(tok) {
+    var t = String(tok || '').replace(/[.,!?؟،:;"“”()]/g, '').trim();
+    var n = t.replace(PRE_RE, '');
+    return n && strip(n).length >= 3 ? n : t;
+  }
+
   // "বক্তা: কথা" থেকে বক্তা আলাদা করা (বক্তার নাম সর্বোচ্চ ৩ শব্দ)
   function splitSpeaker(t) {
     var m = /^([^:：]{1,40}?)\s*[:：]\s*(.+)$/.exec(t);
@@ -237,6 +267,6 @@
   return {
     COLUMNS: COLUMNS, KEYS: KEYS, strip: strip, normType: normType, makeId: makeId,
     isHeaderRow: isHeaderRow, splitSpeaker: splitSpeaker, normalizeWord: normalizeWord, parseTable: parseTable, parseDelimited: parseDelimited,
-    upsert: upsert, shard: shard, buildIndex: buildIndex, matchToken: matchToken, parseDialogue: parseDialogue
+    upsert: upsert, shard: shard, buildIndex: buildIndex, matchToken: matchToken, matchSuffix: matchSuffix, cleanCore: cleanCore, SFX_BN: SFX_BN, parseDialogue: parseDialogue
   };
 });

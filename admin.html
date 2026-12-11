@@ -70,6 +70,8 @@
       <div class="sx-msg" id="dMsg"></div>
       <div id="dUn"></div>
       <h2 style="margin-top:18px;font-size:15px">সংরক্ষিত সংলাপ</h2>
+      <div class="ad-row"><button type="button" class="sx-btn alt" id="dMissBtn">অনুপস্থিত শব্দের তালিকা (সব সংলাপ মিলিয়ে)</button></div>
+      <div id="dMiss"></div>
       <ul class="sx-list" id="dList"></ul>
       <div id="dRe"></div>
     </section>
@@ -256,20 +258,74 @@
     const d = await Content.dialogue(id); if (!d) return;
     const ws = curWords(), idx = CC.buildIndex(ws), byId = {}; ws.forEach((w) => { byId[w.id] = w; });
     const cand = [];
-    d.lines.forEach((ln, li) => (ln.tokens || []).forEach((tk, tj) => { if (!tk.w) { const m = CC.matchToken(tk.t, idx); if (m && byId[m]) cand.push({ li, tj, m }); } }));
+    d.lines.forEach((ln, li) => (ln.tokens || []).forEach((tk, tj) => { if (!tk.w) { const m = CC.matchToken(tk.t, idx); if (m && byId[m]) cand.push({ li, tj, m }); else { const x = CC.matchSuffix(tk.t, idx); if (x && byId[x.w]) cand.push({ li, tj, m: x.w, s: x.s, weak: x.weak }); } } }));
     const box = $('dRe');
     if (!cand.length) { box.innerHTML = '<p class="ad-warn" style="margin-top:10px">"' + esc(d.title || id) + '": নতুন কোনো মিল পাওয়া যায়নি।</p>'; return; }
-    box.innerHTML = '<h2 style="margin-top:14px;font-size:15px">নতুন মিল: ' + esc(d.title || id) + '</h2><p>ঠিক মিলেছে এমনগুলোয় টিক রাখুন। ভুল হলে টিক তুলে দিন।</p><ul class="sx-list">' +
+    box.innerHTML = '<h2 style="margin-top:14px;font-size:15px">নতুন মিল: ' + esc(d.title || id) + '</h2><p>ঠিক মিলেছে এমনগুলোয় টিক রাখুন। ভুল হলে টিক তুলে দিন। <b>+ ي</b> ধরনের মানে শব্দের শেষে যুক্ত সর্বনাম; মূল অংশ খুব ছোট হলে (ভুলের ঝুঁকি) টিক দেওয়া থাকে না, দেখে দিন।</p><ul class="sx-list">' +
       cand.map((c, i) => { const tk = d.lines[c.li].tokens[c.tj], w = byId[c.m];
-        return '<li><label style="display:flex;gap:10px;align-items:center;width:100%"><input type="checkbox" data-i="' + i + '" checked><span class="ar" style="font-size:22px">' + esc(tk.t) + '</span><span>→ ' + esc(w.bn) + ' <small>(' + ({ ism: 'ইসম', fil: 'ফি\'ল', harf: 'হরফ', zamir: 'সর্বনাম', nam: 'নাম' }[w.type] || '') + ')</small></span></label></li>'; }).join('') +
+        return '<li><label style="display:flex;gap:10px;align-items:center;width:100%"><input type="checkbox" data-i="' + i + '"' + (c.weak ? '' : ' checked') + '><span class="ar" style="font-size:22px">' + esc(tk.t) + '</span><span>→ ' + esc(w.bn) + (c.s ? ' <b>+ ' + esc(c.s) + '</b> <small>(' + esc(CC.SFX_BN[c.s]) + ')</small>' : '') + ' <small>(' + ({ ism: 'ইসম', fil: 'ফি\'ল', harf: 'হরফ', zamir: 'সর্বনাম', nam: 'নাম' }[w.type] || '') + ')</small></span></label></li>'; }).join('') +
       '</ul><div class="ad-row"><button type="button" class="sx-btn" id="reApply">টিক-দেওয়াগুলো প্রয়োগ করে সংরক্ষণ করুন</button></div><div class="sx-msg" id="reMsg"></div>';
     $('reApply').onclick = async () => {
       let n = 0;
-      box.querySelectorAll('input[data-i]:checked').forEach((cb) => { const c = cand[+cb.dataset.i]; d.lines[c.li].tokens[c.tj].w = c.m; n++; });
+      box.querySelectorAll('input[data-i]:checked').forEach((cb) => { const c = cand[+cb.dataset.i]; d.lines[c.li].tokens[c.tj].w = c.m; if (c.s) d.lines[c.li].tokens[c.tj].s = c.s; n++; });
       try { await Content.saveDialogue({ id: d.id, title: d.title, order: d.order || 0, lines: d.lines, v: d.v || 0 }); say('reMsg', n + 'টি শব্দ যুক্ত হয়েছে।'); }
       catch (e) { console.error(e); say('reMsg', 'সংরক্ষণ হয়নি।', true); }
     };
   }
+
+  // ---- অনুপস্থিত শব্দের তালিকা: সব সংলাপ ঘেঁটে ডিকশনারিতে যা নেই ----
+  // সাধারণ হরফ ও সর্বনামের প্রস্তাবিত অর্থ (আপনি যাচাই করে নেবেন)
+  const COMMON = {
+    'في': ['harf', 'মধ্যে, ভেতরে'], 'من': ['harf', 'থেকে'], 'الي': ['harf', 'দিকে, পর্যন্ত'], 'علي': ['harf', 'উপরে'], 'عن': ['harf', 'সম্পর্কে, থেকে'], 'مع': ['harf', 'সাথে'],
+    'لا': ['harf', 'না'], 'نعم': ['harf', 'হ্যাঁ'], 'هل': ['harf', 'কি (প্রশ্নসূচক)'], 'ما': ['harf', 'কী'], 'ماذا': ['harf', 'কী'], 'كيف': ['harf', 'কেমন, কীভাবে'],
+    'اين': ['harf', 'কোথায়'], 'متي': ['harf', 'কখন'], 'لماذا': ['harf', 'কেন'], 'كم': ['harf', 'কত'], 'لكن': ['harf', 'কিন্তু'], 'او': ['harf', 'অথবা'], 'ثم': ['harf', 'তারপর'],
+    'هذا': ['harf', 'এটি (পুং)'], 'هذه': ['harf', 'এটি (স্ত্রী)'], 'ذلك': ['harf', 'ওটি (পুং)'], 'تلك': ['harf', 'ওটি (স্ত্রী)'], 'هنا': ['harf', 'এখানে'], 'هناك': ['harf', 'ওখানে'],
+    'ايضا': ['harf', 'ও, আরও'], 'جدا': ['harf', 'খুব'], 'شكرا': ['harf', 'ধন্যবাদ'], 'اهلا': ['harf', 'স্বাগতম'], 'مرحبا': ['harf', 'স্বাগতম, হ্যালো'],
+    'انا': ['zamir', 'আমি'], 'انت': ['zamir', 'তুমি'], 'هو': ['zamir', 'সে (পুং)'], 'هي': ['zamir', 'সে (স্ত্রী)'], 'نحن': ['zamir', 'আমরা'],
+    'هم': ['zamir', 'তারা (পুং)'], 'هن': ['zamir', 'তারা (স্ত্রী)'], 'انتم': ['zamir', 'তোমরা (পুং)'], 'انتن': ['zamir', 'তোমরা (স্ত্রী)'], 'هما': ['zamir', 'তারা দুজন']
+  };
+  const TYPE_OPTS = [['ism', 'ইসম'], ['fil', "ফি'ল"], ['harf', 'হরফ'], ['zamir', 'সর্বনাম'], ['nam', 'নাম']];
+  $('dMissBtn').onclick = async () => {
+    const box = $('dMiss'); box.innerHTML = '<p>সংলাপ ঘেঁটে দেখা হচ্ছে…</p>';
+    const L = await Content.load(true), ws = curWords(), idx = CC.buildIndex(ws), seen = {}, order = [];
+    let fixable = 0, total = 0;
+    for (const dd of (L.dialogues || [])) {
+      const d = await Content.dialogue(dd.id); if (!d) continue;
+      (d.lines || []).forEach((ln) => (ln.tokens || []).forEach((tk) => {
+        const plain = String(tk.t).replace(/[.,!?؟،:;"“”()]/g, ''); if (!CC.strip(plain)) return;
+        total++; if (tk.w) return;
+        if (CC.matchToken(tk.t, idx) || CC.matchSuffix(tk.t, idx)) { fixable++; return; }   // "আবার মিলান" দিয়ে মিলবে
+        const core = CC.cleanCore(tk.t), key = CC.strip(core);
+        if (!seen[key]) { seen[key] = { ar: core, n: 0, ex: ln.ar, bn: ln.bn }; order.push(key); }
+        seen[key].n++;
+      }));
+    }
+    const items = order.map((k) => seen[k]).sort((a, b) => b.n - a.n);
+    const head = '<div class="sx-box"><h3 style="margin:0 0 6px">অনুপস্থিত শব্দ</h3><p style="margin:0 0 8px">সব সংলাপে ' + total + 'টি শব্দের মধ্যে ডিকশনারিতে নেই এমন আলাদা শব্দ <b>' + items.length + '</b>টি।' +
+      (fixable ? ' আরও ' + fixable + 'টি ডিকশনারিতে আছে, শুধু সংলাপে বসেনি: সংরক্ষিত সংলাপের পাশের "আবার মিলান" চাপুন।' : '') + '</p>';
+    if (!items.length) { box.innerHTML = head + '<p>কোনো অনুপস্থিত শব্দ নেই।</p></div>'; return; }
+    box.innerHTML = head + '<p style="margin:0 0 8px">বেশিবার আসা শব্দ আগে। আরবি ঘরে শব্দের মূল রূপ লিখুন (ক্রিয়া হলে মাদী, যেমন كَتَبَ; ইসম হলে একবচন)। অর্থ নিচের বাক্যের বাংলা দেখে লিখুন। হরফ ও সর্বনামে আমার প্রস্তাবিত অর্থ বসানো আছে, <b>ভুল থাকলে ঠিক করুন</b>। অর্থ ফাঁকা থাকলে শব্দটি যোগ হবে না।</p>' +
+      '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%">' + items.map((x, k) => {
+        const c = COMMON[CC.strip(x.ar)] || ['ism', ''];
+        return '<tr style="border-top:1px solid #dbe8e5;vertical-align:top"><td style="padding:6px"><input type="checkbox" data-m="' + k + '"' + (c[1] ? ' checked' : '') + ' aria-label="যোগ করুন"></td>' +
+          '<td style="padding:6px"><input type="text" class="ar" data-ar="' + k + '" value="' + esc(x.ar) + '" size="9" style="font-size:22px;text-align:center"><div><small>' + x.n + 'বার</small></div></td>' +
+          '<td style="padding:6px"><select data-ty="' + k + '">' + TYPE_OPTS.map((o) => '<option value="' + o[0] + '"' + (o[0] === c[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></td>' +
+          '<td style="padding:6px"><input type="text" data-bn="' + k + '" value="' + esc(c[1]) + '" placeholder="অর্থ" size="14"></td>' +
+          '<td style="padding:6px;min-width:200px"><div class="ar" style="font-size:17px;direction:rtl">' + esc(x.ex) + '</div><small>' + esc(x.bn) + '</small></td></tr>';
+      }).join('') + '</table></div><div class="ad-row"><button type="button" class="sx-btn" id="msAdd">টিক-দেওয়াগুলো শব্দ-গ্রিডে যোগ করুন</button></div><div class="sx-msg" id="msMsg"></div></div>';
+    $('msAdd').onclick = () => {
+      const add = []; let skip = 0;
+      box.querySelectorAll('input[data-m]:checked').forEach((cb) => {
+        const k = cb.dataset.m, ar = box.querySelector('[data-ar="' + k + '"]').value.trim(), bn = box.querySelector('[data-bn="' + k + '"]').value.trim(), ty = box.querySelector('[data-ty="' + k + '"]').value;
+        if (!ar || !bn) { skip++; return; }
+        const r = CC.normalizeWord({ type: ty, ar, bn, v: 0 }); if (r.word) add.push(r.word);
+      });
+      if (!add.length) return say('msMsg', 'কিছু যোগ হয়নি' + (skip ? ' (' + skip + 'টিতে অর্থ ফাঁকা)' : '') + '।', true);
+      grid.setRows(CC.upsert(curWords(), add).list);
+      say('msMsg', add.length + 'টি শব্দ গ্রিডে যোগ হয়েছে' + (skip ? ', ' + skip + 'টি অর্থ ফাঁকা বলে বাদ' : '') + '। এখন "শব্দ" ট্যাবে গিয়ে "সংরক্ষণ ও প্রকাশ" চাপুন, তারপর এখানে সংলাপের পাশে "আবার মিলান" চাপুন।');
+    };
+  };
+
   function drawDialogues(L) {
     $('dList').innerHTML = (L.dialogues || []).map((d) => '<li><span>' + esc(d.title) + '<br><small>' + esc(d.id) + ' · ' + d.lines + ' লাইন</small></span><span><button class="sx-btn alt" data-r="' + esc(d.id) + '">আবার মিলান</button> <button class="sx-btn alt" data-e="' + esc(d.id) + '">সম্পাদনা</button> <button class="sx-btn alt" data-x="' + esc(d.id) + '">মুছুন</button></span></li>').join('') || '<li class="sx-empty">এখনো কোনো সংলাপ নেই।</li>';
     $('dList').querySelectorAll('[data-e]').forEach((b) => b.onclick = async () => {

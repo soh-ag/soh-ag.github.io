@@ -30,6 +30,9 @@
     .vw-w { font: inherit; font-size: inherit; line-height: inherit; color: var(--ink); background: none; border: 1.5px solid transparent; border-radius: 10px; padding: 0 6px; cursor: pointer;
             text-decoration: underline dotted #94A3B8; text-decoration-thickness: 1px; text-underline-offset: 9px; min-height: 44px; }
     .vw-w.sel { background: var(--mint); border-color: var(--teal); text-decoration: none; color: var(--teal); }
+    .vw-tk { display: inline-flex; flex-direction: column; align-items: center; }
+    .vw-g { direction: ltr; font-size: 12.5px; line-height: 1.25; color: var(--slate); max-width: 8.5em; text-align: center; margin-top: -4px; padding-bottom: 2px; overflow-wrap: anywhere; }
+    .vw-g[hidden] { display: none; }
     .vw-bn { font-size: 15.5px; color: var(--slate); margin-top: 2px; }
     .hide-bn .vw-bn { display: none; }
     .vw-panel { margin-top: 10px; border-top: 1.5px dashed var(--mint-b); padding-top: 10px; }
@@ -53,7 +56,8 @@
   <a class="vw-back" href="dialogues.html">← সব সংলাপ</a>
   <h1 id="title" style="margin:6px 0 2px;font-size:24px">…</h1>
   <p class="vw-hint">যেকোনো আরবি শব্দে ট্যাপ করুন।</p>
-  <div class="vw-bar"><button type="button" id="tgBn" class="on">বাংলা অনুবাদ</button></div>
+  <div class="vw-bar"><button type="button" id="tgBn" class="on">বাংলা অনুবাদ</button><button type="button" id="tgGl" aria-pressed="false">অর্থ দেখান</button></div>
+  <p class="vw-hint" id="glHint" hidden>যে শব্দ আপনি "জানি" বা "মাস্টার" করেননি, শুধু তার নিচে অর্থ দেখানো হচ্ছে।</p>
   <div class="vw-lines" id="lines"></div>
   <button type="button" class="sx-btn vw-done" id="done">পড়া শেষ হয়েছে</button>
 </main>
@@ -75,17 +79,37 @@
     const p = window.Store.get('dialogues', id);
     window.Store.put('dialogues', id, { done: !(p && p.done), at: Date.now() }); paintDone();
   };
+  // শব্দের নিচে অর্থ: ডিফল্ট বন্ধ, পছন্দ এই ফোনে মনে থাকে
+  const GL = 'soh_vw_gloss';
+  function glOn() { return $('tgGl').classList.contains('on'); }
+  function paintGloss() {
+    const on = glOn();
+    $('glHint').hidden = !on;
+    document.querySelectorAll('.vw-g').forEach((g) => { const st = stat(g.dataset.wid); g.hidden = !on || st === 'known' || st === 'master'; });
+  }
+  $('tgGl').onclick = () => {
+    const on = $('tgGl').classList.toggle('on'); $('tgGl').setAttribute('aria-pressed', on);
+    try { localStorage.setItem(GL, on ? '1' : '0'); } catch (e) {}
+    paintGloss();
+  };
+  try { if (localStorage.getItem(GL) === '1') { $('tgGl').classList.add('on'); $('tgGl').setAttribute('aria-pressed', 'true'); } } catch (e) {}
   $('tgBn').onclick = () => { const on = $('tgBn').classList.toggle('on'); $('lines').classList.toggle('hide-bn', !on); };
 
+  function glossOf(t) {
+    const w = t.w && words.filter((x) => x.id === t.w)[0];
+    if (!w || !w.bn) return '';
+    const first = String(w.bn).split(/[,،;]/)[0].trim(), sf = t.s ? ' + ' + String(CC.SFX_BN[t.s] || '').split(' / ')[0] : '';
+    return '<span class="vw-g" data-wid="' + esc(w.id) + '" hidden>' + esc(first + sf) + '</span>';
+  }
   function render() {
     $('title').textContent = dlg.title || id;
     $('lines').innerHTML = dlg.lines.map((ln, i) =>
       '<article class="vw-line' + (i % 2 ? ' alt' : '') + '" data-i="' + i + '">' +
       (ln.speakerBn || ln.speaker ? '<div class="vw-sp">' + esc(ln.speakerBn || ln.speaker) + '</div>' : '') +
       '<div class="vw-ar ar">' + (ln.tokens && ln.tokens.length ? ln.tokens : String(ln.ar || '').split(/\s+/).map((t) => ({ t }))).map((t, j) =>
-        '<button type="button" class="vw-w" data-j="' + j + '">' + esc(t.t) + '</button>').join('') + '</div>' +
+        '<span class="vw-tk"><button type="button" class="vw-w" data-j="' + j + '">' + esc(t.t) + '</button>' + glossOf(t) + '</span>').join('') + '</div>' +
       '<div class="vw-bn">' + esc(ln.bn || '') + '</div><div class="vw-panel" hidden></div></article>').join('');
-    paintDone();
+    paintDone(); paintGloss();
   }
 
   function closePanel() {
@@ -102,14 +126,14 @@
     const tk = (dlg.lines[i].tokens && dlg.lines[i].tokens[j]) || { t: btn.textContent };
     openAt = { i, j }; btn.classList.add('sel');
     const panel = line.querySelector('.vw-panel'); panel.hidden = false;
-    const r = WV.resolve(tk.t, words, tk.w);
+    const r = WV.resolve(tk.t, words, tk.w, tk.s);
     const word = tk.t.replace(/[.,!?؟،:;"“”()]/g, '');
     if (!r) {
       panel.innerHTML = '<div class="vw-ph"><div class="vw-a ar">' + esc(word) + '</div></div><div class="vw-miss">এই শব্দটি এখনো শব্দ-ভান্ডারে নেই।</div><div class="vw-act"><button type="button" data-x="close">বন্ধ করুন</button></div>';
     } else {
       const w = r.w;
       panel.innerHTML = '<div class="vw-ph"><div class="vw-a ar">' + esc(word) + '</div><div class="vw-m">' + esc(w.bn) + '</div></div>' +
-        (r.label ? '<p class="vw-form">এই রূপ: ' + esc(r.label) + '</p>' : '') +
+        ((r.label || r.sfx) ? '<p class="vw-form">' + (r.label ? 'এই রূপ: ' + esc(r.label) : '') + (r.sfx ? (r.label ? ' · ' : '') + 'শেষে যুক্ত সর্বনাম <b class="ar">' + esc(r.sfx) + '</b> (' + esc(CC.SFX_BN[r.sfx] || '') + ')' : '') + '</p>' : '') +
         '<div class="vw-anim"></div>' +
         '<div class="vw-act" data-id="' + esc(w.id) + '"><button type="button" data-x="add"></button><a href="words.html?q=' + encodeURIComponent(S.strip(w.type === 'ism' ? (w.sing || w.ar) : w.type === 'fil' ? (w.madi || w.ar) : w.ar)) + '">শব্দ-ভান্ডারে দেখুন</a><button type="button" data-x="close">বন্ধ করুন</button></div>';
       const an = panel.querySelector('.vw-anim');
@@ -150,7 +174,7 @@
     dlg = id ? await Content.dialogue(id, (d) => { dlg = d; closePanel(); render(); }) : null;
     if (!dlg || !dlg.lines) { $('title').textContent = 'সংলাপ পাওয়া যায়নি'; $('done').hidden = true; return; }
     render();
-    ['store-change', 'store-ready'].forEach((ev) => window.addEventListener(ev, paintDone));
+    ['store-change', 'store-ready'].forEach((ev) => window.addEventListener(ev, () => { paintDone(); paintGloss(); }));
   })();
 </script>
 </body>

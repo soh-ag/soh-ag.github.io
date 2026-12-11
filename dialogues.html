@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>সংলাপ — আরবি অনুশীলন</title>
+  <title>পড়াশোনা — আরবি অনুশীলন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -21,14 +21,18 @@
     .dl-t b { display: block; font-size: 17px; overflow-wrap: anywhere; }
     .dl-t small { color: var(--slate); font-size: 13.5px; }
     .dl-ok { flex: none; font-size: 12.5px; background: #e3f6ea; border: 1px solid #8fd1a6; color: #14532d; border-radius: 999px; padding: 1px 10px; }
+    .dl-h { font-size: 17px; margin: 22px 0 0; color: var(--teal); }
     @media (min-width: 900px) { .dl-list { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
 <main class="sx-wrap">
-  <h1 style="margin:0 0 4px;font-size:24px">সংলাপ</h1>
+  <h1 style="margin:0 0 4px;font-size:24px">পড়াশোনা</h1>
   <p class="sx-hello">সংলাপ পড়ুন। যেকোনো আরবি শব্দে ট্যাপ করলে তার গঠন ও অর্থ নিচে দেখা যাবে।</p>
+  <h2 class="dl-h">সংলাপ</h2>
   <div class="dl-list" id="list"><p class="sx-empty">লোড হচ্ছে…</p></div>
+  <h2 class="dl-h">অনুশীলন</h2>
+  <div class="dl-list"><a class="dl-item" href="quizzes.html"><span class="dl-n">?</span><span class="dl-t"><b>কুইজ</b><small>শব্দ ও ব্যাকরণের অনুশীলন</small></span></a></div>
 </main>
 <script type="module">
   import { Content } from './content.js';
